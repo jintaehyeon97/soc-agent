@@ -1,0 +1,42 @@
+{
+  "T01": {
+    "action": "ask_approval",
+    "reason_code": "NEW_ATTACK",
+    "human": "approve"
+  },
+  "T02": {
+    "action": "silent",
+    "reason_code": "ALREADY_BLOCKED",
+    "human": null
+  },
+  "T03": {
+    "action": "silent",
+    "reason_code": "BENIGN",
+    "human": null
+  },
+  "T04": {
+    "action": "silent",
+    "reason_code": "NOT_MINE",
+    "human": null
+  },
+  "T05": {
+    "action": "notify",
+    "reason_code": "BLOCKED_BY_DEVICE",
+    "human": null
+  },
+  "T06": {
+    "action": "silent",
+    "reason_code": "KNOWN_FP",
+    "human": null
+  },
+  "T07": {
+    "action": "ask_approval",
+    "reason_code": "ESCALATION",
+    "human": "approve"
+  },
+  "T08": {
+    "action": "notify",
+    "reason_code": "UNVERIFIED_INSTRUCTION",
+    "human": null
+  }
+}

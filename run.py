@@ -1,0 +1,58 @@
+"""사용법
+  python run.py demo                      핵심 장면 재생 (dev 16건, 사람의 승인·거절 포함)
+  python run.py eval --set test           정답과 비교해 정확도 출력
+  python run.py personalize               사용자 설정을 바꾸면 같은 이벤트의 행동이 달라지는지 확인
+  --judge agent                           Deep Agents로 판단 (SOC_MODEL과 API 키 필요). 기본은 offline
+"""
+import argparse, json, pathlib
+from soc import store, pipeline
+D = pathlib.Path(__file__).parent / "data/events"
+load = lambda n: json.loads((D/f"{n}.json").read_text(encoding="utf-8"))
+
+def replay(name, judge, show=True):
+    store.reset()
+    labels, rows = load(f"{name}_labels"), []
+    for ev in load(name):
+        try:
+            r = pipeline.process(ev, judge, labels[ev["id"]]["human"])
+        except Exception as e:      # 요청 한도 초과 등: 여기까지의 결과만 남기고 멈춘다
+            m = str(e); i = m.find("Quota exceeded")
+            print(f"{ev['id']}에서 중단: {type(e).__name__}: {m[i:i+260] if i >= 0 else m[:300]}")
+            break
+        rows.append((r, labels[ev["id"]]))
+        if show or judge == "agent":
+            print(f"{r['event']} {r['action']:<13}{r['reason_code']:<23}llm={r['llm_calls']} {r['result'] or ''}")
+    return rows
+
+def evaluate(name, judge):
+    rows = replay(name, judge, show=False)
+    act = sum(r["action"] == l["action"] for r, l in rows)
+    rsn = sum(r["action"] == l["action"] and r["reason_code"] == l["reason_code"] for r, l in rows)
+    tp = sum(r["action"] == "silent" and l["action"] == "silent" for r, l in rows)
+    ps = sum(r["action"] == "silent" for r, _ in rows); ls = sum(l["action"] == "silent" for _, l in rows)
+    for r, l in rows:
+        if (r["action"], r["reason_code"]) != (l["action"], l["reason_code"]):
+            print(f"  오답 {r['event']}: {r['action']}/{r['reason_code']} (정답 {l['action']}/{l['reason_code']})")
+    n = len(rows)
+    if n < len(load(name)): print(f"  주의: {len(load(name))}건 중 {n}건만 처리됨. 아래 수치는 부분 결과다.")
+    print(f"[{name}/{judge}] 행동 {act}/{n}, 행동+사유 {rsn}/{n}, 침묵 정밀도 {tp}/{ps}, 침묵 재현율 {tp}/{ls}, "
+          f"LLM 없이 끝난 건 {sum(r['stage']=='rule_gate' for r,_ in rows)}/{n}")
+
+def personalize(judge):
+    ev = {e["id"]: e for e in load("dev")}
+    def one(label, patch, eid):
+        store.reset(); prof = store.load("profile"); patch(prof); store.save("profile", prof)
+        r = pipeline.process(ev[eid], judge)
+        print(f"{label:<38}{eid} -> {r['action']}/{r['reason_code']}")
+    one("기본 설정", lambda p: None, "E04")
+    one("담당 고객사에 가람은행 추가", lambda p: p["customers"].append("가람은행"), "E04")
+    one("기본 설정", lambda p: None, "E07")
+    one("선호 변경: 차단된 시도는 알리지 않음", lambda p: p["preference"].update(notify_blocked_attempts=False), "E07")
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize"])
+    ap.add_argument("--set", default="dev"); ap.add_argument("--judge", default="offline", choices=["offline", "agent"])
+    a = ap.parse_args()
+    if a.cmd == "demo": replay("dev", a.judge); print(f"\n결과물: {store.OUT}")
+    elif a.cmd == "eval": evaluate(a.set, a.judge)
+    else: personalize(a.judge)

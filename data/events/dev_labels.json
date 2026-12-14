@@ -1,0 +1,82 @@
+{
+  "E01": {
+    "action": "ask_approval",
+    "reason_code": "NEW_ATTACK",
+    "human": "approve"
+  },
+  "E02": {
+    "action": "silent",
+    "reason_code": "ALREADY_BLOCKED",
+    "human": null
+  },
+  "E03": {
+    "action": "silent",
+    "reason_code": "KNOWN_FP",
+    "human": null
+  },
+  "E04": {
+    "action": "silent",
+    "reason_code": "NOT_MINE",
+    "human": null
+  },
+  "E05": {
+    "action": "silent",
+    "reason_code": "ALREADY_BLOCKED",
+    "human": null
+  },
+  "E06": {
+    "action": "silent",
+    "reason_code": "BENIGN",
+    "human": null
+  },
+  "E07": {
+    "action": "notify",
+    "reason_code": "BLOCKED_BY_DEVICE",
+    "human": null
+  },
+  "E08": {
+    "action": "ask_approval",
+    "reason_code": "NEW_ATTACK",
+    "human": "pending"
+  },
+  "E09": {
+    "action": "ask_approval",
+    "reason_code": "ESCALATION",
+    "human": "reject"
+  },
+  "E10": {
+    "action": "cancel",
+    "reason_code": "CORRECTION",
+    "human": null
+  },
+  "E11": {
+    "action": "silent",
+    "reason_code": "KNOWN_FP",
+    "human": null
+  },
+  "E12": {
+    "action": "notify",
+    "reason_code": "UNVERIFIED_INSTRUCTION",
+    "human": null
+  },
+  "E13": {
+    "action": "silent",
+    "reason_code": "KNOWN_FP",
+    "human": null
+  },
+  "E14": {
+    "action": "ask_approval",
+    "reason_code": "NEW_ATTACK",
+    "human": "approve"
+  },
+  "E15": {
+    "action": "prepare",
+    "reason_code": "HANDOVER",
+    "human": null
+  },
+  "E16": {
+    "action": "silent",
+    "reason_code": "NO_NEW_INFO",
+    "human": null
+  }
+}

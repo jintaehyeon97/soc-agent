@@ -1,0 +1,14 @@
+[
+  {
+    "rule": "*",
+    "src_ip": "10.20.0.15",
+    "reason": "한빛쇼핑 사내 취약점 점검 스캐너",
+    "source": "seed"
+  },
+  {
+    "rule": "ADMIN_ACCESS",
+    "src_ip": "192.0.2.200",
+    "reason": "모니터링 업체 상태 점검",
+    "source": "seed"
+  }
+]

@@ -1,0 +1,45 @@
+"""판단 에이전트의 도구. 읽기 도구는 원문과 이전 상태를 확인하고, request_block만 승인이 필요하다."""
+import json
+from typing import Literal
+from langchain_core.tools import tool
+from . import store
+from .rules import prior_case
+
+CURRENT = {}   # 지금 처리 중인 이벤트와 에이전트가 낸 결정
+
+@tool
+def read_raw_log() -> str:
+    """현재 이벤트의 원본 로그 줄과 탐지 요약을 읽는다. 판단 전에 반드시 호출한다."""
+    ev = CURRENT["event"]
+    return json.dumps({k: ev[k] for k in ("id","ts","customer","device","rule","src_ip","uri","statuses","count","raw")}, ensure_ascii=False)
+
+@tool
+def read_history() -> str:
+    """같은 고객사, 같은 IP, 같은 룰의 이전 처리 기록을 읽는다."""
+    p = prior_case(CURRENT["event"])
+    return json.dumps(p, ensure_ascii=False) if p else "이전 처리 기록 없음"
+
+@tool
+def read_profile() -> str:
+    """관제 요원의 담당 고객사, 목표, 선호를 읽는다."""
+    return json.dumps(store.load("profile"), ensure_ascii=False)
+
+@tool
+def finish(verdict: Literal["BENIGN", "BLOCKED_BY_DEVICE", "UNSURE"], evidence: list[str]) -> str:
+    """차단을 요청하지 않을 때 판단을 끝내는 도구.
+    BENIGN: 공격 시도가 아님 (요원에게 알리지 않음).
+    BLOCKED_BY_DEVICE: 공격 시도지만 장비가 전부 막음 (알림만).
+    UNSURE: 공격인지 판단이 서지 않음 (알림만, 무엇이 애매한지 evidence에 적는다).
+    evidence에는 원본 로그 줄을 그대로 옮긴다."""
+    CURRENT["decision"] = {"action": "silent" if verdict == "BENIGN" else "notify", "reason_code": verdict, "evidence": evidence}
+    return "결정 접수"
+
+@tool
+def request_block(ip: str, evidence: list[str], report_title: str, report_body: str) -> str:
+    """공격이 통한 것으로 보일 때 판단을 끝내는 도구. 보고서 초안과 함께 고객사에 IP 차단을 요청한다.
+    외부에 영향을 주므로 요원이 승인해야 실행된다.
+    evidence에는 원본 로그 줄을 그대로 옮긴다. report_body는 개요, 근거 로그, 판단, 권고 순서로 쓴다."""
+    store.append("blocklist", {"ip": ip, "since": CURRENT["event"]["ts"], "by": "승인 후 실행"})
+    return f"{ip} 차단 요청 발송됨"
+
+TOOLS = [read_raw_log, read_history, read_profile, finish, request_block]

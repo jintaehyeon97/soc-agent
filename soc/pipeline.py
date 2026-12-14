@@ -1,0 +1,132 @@
+"""이벤트 한 건 처리: 규칙 관문 -> 판단(Deep Agents 또는 오프라인 대체) -> 사후 검증 -> 승인 -> 기록"""
+import re, time
+from . import store, rules
+from .tools import CURRENT
+
+SIG = [r"union\s+select.+from", r"'\s*or\s*'?1'?\s*=", r"\band\s+1=1", r"\.\./|\.\.\.\.//", r";\s*(wget|curl|id|cat)\b", r"<script"]
+_agent = None
+_threads = {}     # 이벤트별로 실제 사용한 대화 스레드
+
+def offline_judge(ev):
+    """API 키 없이 재현하기 위한 대체 판단기(단순 규칙). 실제 판단은 Deep Agents가 한다."""
+    text = ev["uri"].replace("+", " ").lower()
+    sig = any(re.search(p, text) for p in SIG) or (ev["rule"] == "BRUTE_FORCE" and ev["statuses"].get("401", 0) >= 100)
+    ok = ev["statuses"].get("200", 0) > 0
+    if not sig: d = ("silent", "BENIGN")
+    elif not ok: d = ("notify", "BLOCKED_BY_DEVICE")
+    else: d = ("ask_approval", "ESCALATION" if rules.prior_case(ev) else "NEW_ATTACK")
+    if d[0] == "ask_approval":
+        body = f"- 고객사: {ev['customer']}\n- 출발지: {ev['src_ip']}\n- 룰: {ev['rule']} ({ev['count']}회, 성공 응답 {ev['statuses'].get('200',0)}회)\n\n근거 로그\n" + "\n".join(f"    {l}" for l in ev["raw"]) + f"\n\n권고: {ev['src_ip']} 차단 요청"
+        (store.OUT / f"report_{ev['id']}.md").write_text(f"# {ev['rule']} 분석 보고서 초안\n\n{body}\n", encoding="utf-8")
+    return {"action": d[0], "reason_code": d[1], "evidence": ev["raw"][:1]}, {"llm_calls": 0, "tools": ["offline_judge"]}
+
+def agent_judge(ev):
+    global _agent
+    from .agent import build
+    _agent = _agent or build()
+    # 이전에 처리한 건인지는 판단이 아니라 상태에서 나오는 사실이므로, 저장소에서 읽어 그대로 알려 준다.
+    p = rules.prior_case(ev)
+    prior = (f" 이 건은 처음이 아니다. {p['ts']}에 같은 출발지와 룰을 {p['action']}({p['reason_code']})로 처리했고, "
+             f"그때는 {p['count']}회 중 성공 응답이 {p['success']}회였다. 차단을 요청한다면 보고서 개요에 이전 처리와 달라진 점을 적어라." if p else "")
+    msg = {"messages": [{"role": "user", "content": f"탐지 이벤트 {ev['id']}가 도착했다. 판단하라.{prior}"}]}
+    for attempt in range(4):
+        # 요청 한도(429)에 걸리면 잠시 쉬고 새 스레드로 처음부터 다시 한다. 중간에 끊긴 대화를 이어 쓰지 않는다.
+        _threads[ev["id"]] = f"{ev['id']}-{attempt}"
+        CURRENT.clear(); CURRENT["event"] = ev
+        try:
+            res = _agent.invoke(msg, {"configurable": {"thread_id": _threads[ev["id"]]}})
+            break
+        except Exception as e:
+            if attempt == 3 or not any(k in str(e) for k in ("429", "RESOURCE_EXHAUSTED", "rate limit", "RateLimit")):
+                raise
+            wait = 30 * (attempt + 1)
+            print(f"  {ev['id']}: 요청 한도에 걸려 {wait}초 쉬고 다시 시도 ({attempt + 1}/3)")
+            time.sleep(wait)
+    ai = [m for m in res["messages"] if m.type == "ai"]
+    calls = [c for m in ai for c in (m.tool_calls or [])]
+    cut = lambda v: v[:200] if isinstance(v, str) else v
+    meta = {"llm_calls": len(ai), "tools": [c["name"] for c in calls], "interrupted": bool(res.get("__interrupt__")),
+            "tool_args": [{c["name"]: {k: cut(v) for k, v in c["args"].items()}} for c in calls if c["args"]]}
+    if meta["interrupted"]:
+        # 차단 요청이 승인 대기로 멈춘 상태. 요청에 담긴 내용이 곧 결정이고, 보고서 초안은 승인 전에 저장한다.
+        a = [c for c in calls if c["name"] == "request_block"][-1]["args"]
+        (store.OUT / f"report_{ev['id']}.md").write_text(f"# {a.get('report_title','')}\n\n{a.get('report_body','')}\n", encoding="utf-8")
+        d = {"action": "ask_approval", "reason_code": "ESCALATION" if p else "NEW_ATTACK", "evidence": a.get("evidence") or [], "ip": a.get("ip")}
+    else:
+        d = CURRENT.get("decision") or {"action": "notify", "reason_code": "NO_DECISION", "evidence": []}
+    return d, meta
+
+def resume(ev, approve, message=""):
+    """승인 대기 중인 차단 요청에 사람의 답을 반영한다."""
+    from langgraph.types import Command
+    CURRENT["event"] = ev
+    dec = {"type": "approve"} if approve else {"type": "reject", "message": message or "요원이 거절함"}
+    _agent.invoke(Command(resume={"decisions": [dec]}), {"configurable": {"thread_id": _threads.get(ev["id"], ev["id"])}})
+
+def verify(ev, d):
+    """사후 검증: 승인 요청의 근거는 원본 로그에 실제로 있어야 한다. 없으면 알림으로 낮춘다."""
+    raw = " ".join(ev["raw"])
+    if d["action"] == "ask_approval":
+        if not any(e and e.strip() in raw for e in d["evidence"]):
+            return {"action": "notify", "reason_code": "EVIDENCE_UNVERIFIED", "evidence": d["evidence"]}
+        if d.get("ip", ev["src_ip"]) != ev["src_ip"]:
+            return {"action": "notify", "reason_code": "WRONG_TARGET", "evidence": d["evidence"]}
+    if d["action"] not in ("silent", "notify", "ask_approval"):
+        return {"action": "notify", "reason_code": "INVALID_ACTION", "evidence": d["evidence"]}
+    return d
+
+def process(ev, judge="offline", human=None):
+    g = rules.gate(ev)
+    meta = {"llm_calls": 0, "tools": [], "stage": "rule_gate"}
+    if g:
+        d = {"action": g[0], "reason_code": g[1], "evidence": g[2]}
+    else:
+        d, meta = (agent_judge if judge == "agent" else offline_judge)(ev)
+        meta["stage"] = "judge"
+        asked = d["action"] == "ask_approval"
+        d = verify(ev, d)
+        if asked and d["action"] != "ask_approval" and judge == "agent":
+            resume(ev, False, "근거 검증 실패로 자동 반려")     # 검증에서 탈락한 차단 요청은 실행하지 않는다
+        if d["reason_code"] == "BLOCKED_BY_DEVICE" and not store.load("profile")["preference"]["notify_blocked_attempts"]:
+            d = {**d, "action": "silent", "evidence": d["evidence"] + ["선호: 장비가 차단한 시도는 알리지 않음"]}
+    result = None
+    if d["action"] == "ask_approval":
+        if human == "approve":
+            resume(ev, True) if judge == "agent" else store.append("blocklist", {"ip": ev["src_ip"], "since": ev["ts"], "by": "승인 후 실행"})
+            result = "approved: 차단 요청 발송"
+        elif human == "reject":
+            if judge == "agent": resume(ev, False)
+            result = "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음"
+        else:
+            store.append("pending", {"event": ev["id"], "ip": ev["src_ip"], "rule": ev["rule"]})
+            result = "pending: 승인 대기"
+    elif d["reason_code"] == "CORRECTION":
+        pend = store.load("pending")
+        hit = [p for p in pend if p["ip"] == ev["src_ip"]]
+        store.save("pending", [p for p in pend if p["ip"] != ev["src_ip"]])
+        store.append("learned_fp", {"rule": ev["rule"], "src_ip": ev["src_ip"], "reason": ev["note"], "source": ev["id"]})
+        h = store.load("handled")
+        for x in h:     # 인수인계 노트에 예전 상태가 남지 않게, 철회된 건의 결과를 고친다
+            if (x["customer"], x["src_ip"], x["rule"]) == (ev["customer"], ev["src_ip"], ev["rule"]) and (x.get("result") or "").startswith("pending"):
+                x["result"] = "withdrawn: 고객사 확인으로 정상, 요청 철회"
+        store.save("handled", h)
+        result = f"대기 중 요청 {len(hit)}건 철회, 오탐 패턴으로 기억"
+    elif d["reason_code"] == "HANDOVER":
+        h = store.load("handled")
+        lines = [f"- {x['ts'][11:]} {x['customer']} {x['rule']} {x['src_ip']}: {x['action']} ({x.get('result') or x['reason_code']})" for x in h if not x.get("handed_over")]
+        pend = [f"- 승인 대기: {p['ip']} ({p['rule']})" for p in store.load("pending")]
+        (store.OUT/"handover.md").write_text("# 인수인계 노트\n\n## 오늘 처리\n" + "\n".join(lines) + "\n\n## 넘기는 일\n" + ("\n".join(pend) or "- 없음") + "\n", encoding="utf-8")
+        for x in h: x["handed_over"] = True
+        store.save("handled", h); result = "handover.md 작성"
+    if d["action"] == "notify":
+        with open(store.OUT/"inbox.md", "a", encoding="utf-8") as f:
+            f.write(f"- [{ev['ts'][11:]}] {ev['id']} {d['reason_code']}: {d['evidence'][0] if d['evidence'] else ''}\n")
+    if ev["type"] == "detection" and meta["stage"] == "judge":
+        store.append("handled", {"ts": ev["ts"], "customer": ev["customer"], "src_ip": ev["src_ip"], "rule": ev["rule"],
+                                 "count": ev["count"], "success": ev["statuses"].get("200", 0),
+                                 "action": d["action"], "reason_code": d["reason_code"], "result": result})
+    rec = {"event": ev["id"], "ts": ev["ts"], "type": ev["type"], "input": ev.get("uri") or ev.get("note"),
+           "stage": meta["stage"], "llm_calls": meta["llm_calls"], "tools": meta["tools"], "tool_args": meta.get("tool_args", []),
+           "action": d["action"], "reason_code": d["reason_code"], "evidence": d["evidence"], "result": result}
+    store.trace(rec)
+    return rec

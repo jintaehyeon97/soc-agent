@@ -1,0 +1,13 @@
+{
+  "user": "관제 요원 A",
+  "shift": "주간 09:00~18:00",
+  "customers": [
+    "누리통신",
+    "한빛쇼핑"
+  ],
+  "goal": "진짜 공격만 빠르게 보고한다",
+  "preference": {
+    "notify_blocked_attempts": true,
+    "dedup_minutes": 60
+  }
+}
