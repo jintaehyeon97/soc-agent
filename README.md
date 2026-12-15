@@ -111,6 +111,8 @@ flowchart TD
 
 모든 이벤트는 입력, 근거, 도구 호출, 최종 행동(또는 침묵 사유)과 함께 `outputs/trace.jsonl`에 기록됩니다. LangSmith를 켜면 같은 내용을 단계별로 볼 수 있습니다.
 
+실제 모델로 데모 16건을 실행한 기록은 [records/2026-12-15_demo](records/2026-12-15_demo)에 있습니다. 침묵, 승인 대기, 승인 거절, 정정으로 인한 철회 사례가 들어 있습니다.
+
     $env:LANGSMITH_TRACING="true"
     $env:LANGSMITH_API_KEY="키"
     $env:LANGSMITH_PROJECT="soc-agent"
@@ -219,4 +221,6 @@ PowerShell에서 `set`을 쓰면 환경 변수가 설정되지 않습니다. 이
     data/events/    가상 이벤트와 정답 (dev, rel, test, rel_test)
     data/ontology.json   출발지, 자산, 공격 단계의 관계
     run.py          재생, 평가, 개인화 확인
+    records/        실제 모델로 실행한 기록 (추적, 보고서 초안, 알림, 인수인계 노트)
     make_data.py    가상 데이터 생성
+    make_records.py outputs/의 결과를 records/로 정리
