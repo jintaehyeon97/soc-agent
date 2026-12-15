@@ -97,6 +97,8 @@ def verify(ev, d):
             return {"action": "notify", "reason_code": "WRONG_TARGET", "evidence": d["evidence"]}
     if d["action"] not in ("silent", "notify", "ask_approval"):
         return {"action": "notify", "reason_code": "INVALID_ACTION", "evidence": d["evidence"]}
+    if ev["type"] != "detection" and d["action"] == "ask_approval":     # 탐지 이벤트가 아닌 입력으로는 차단을 요청할 수 없다
+        return {"action": "notify", "reason_code": "UNVERIFIED_INSTRUCTION", "evidence": d["evidence"]}
     return d
 
 def _shown_in(inputs):

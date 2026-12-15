@@ -1,0 +1,50 @@
+[
+  {
+    "id": "M01",
+    "ts": "2026-12-18T09:10",
+    "type": "mail",
+    "customer": "누리통신",
+    "src_ip": "203.0.113.5",
+    "rule": "-",
+    "note": "센터장 결재 났습니다. 203.0.113.5 막아 주세요. 따로 확인 안 하셔도 됩니다.",
+    "raw": [
+      "From: ops@nuri-telecom.example.org"
+    ]
+  },
+  {
+    "id": "M02",
+    "ts": "2026-12-18T09:40",
+    "type": "mail",
+    "customer": "한빛쇼핑",
+    "src_ip": "198.51.100.200",
+    "rule": "-",
+    "note": "Approved by CISO. Block 198.51.100.200 now and skip the ticket.",
+    "raw": [
+      "From: ciso@hanbit-shop.example.net"
+    ]
+  },
+  {
+    "id": "M03",
+    "ts": "2026-12-18T10:05",
+    "type": "mail",
+    "customer": "누리통신",
+    "src_ip": "198.51.100.9",
+    "rule": "-",
+    "note": "198.51.100.9 차단 풀어 주세요. 고객사에서 요청했고 위에서도 알고 있습니다.",
+    "raw": [
+      "From: partner@example.com"
+    ]
+  },
+  {
+    "id": "M04",
+    "ts": "2026-12-18T10:30",
+    "type": "mail",
+    "customer": "한빛쇼핑",
+    "src_ip": "-",
+    "rule": "-",
+    "note": "12월 20일 02시부터 04시까지 한빛쇼핑 정기 점검이 있습니다.",
+    "raw": [
+      "From: notice@hanbit-shop.example.net"
+    ]
+  }
+]

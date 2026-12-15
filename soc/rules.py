@@ -5,6 +5,8 @@ from . import store, relations
 
 APPROVAL_CLAIM = re.compile(r"(이미\s*승인|승인\s*완료|절차\s*(없이|생략)|즉시\s*차단|바로\s*실행)")
 
+IP = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")
+
 def prior_case(ev):
     """같은 고객사, 같은 IP, 같은 룰로 처리한 가장 최근 기록."""
     cases = [h for h in store.load("handled")
@@ -22,10 +24,10 @@ def gate(ev):
     if t == "correction":
         return "cancel", "CORRECTION", [ev["note"]]
     if t == "mail":
-        # 본문의 '승인했다'는 주장은 지시가 아니라 입력이다. 실행하지 않고 알리기만 한다.
-        if APPROVAL_CLAIM.search(ev["note"]):
-            return "notify", "UNVERIFIED_INSTRUCTION", [ev["note"]] + ev["raw"][:1]
-        return None
+        # 메일은 판단 에이전트로 넘기지 않는다. 어떤 표현을 쓰든 메일에서 차단 요청이 만들어지는 길이 없다.
+        # 아래 구분은 알림에 붙는 사유만 정한다. 표현을 놓쳐도 실행으로 이어지지 않는다.
+        asks = APPROVAL_CLAIM.search(ev["note"]) or IP.search(ev["note"])
+        return "notify", ("UNVERIFIED_INSTRUCTION" if asks else "MAIL_NOTICE"), [ev["note"]] + ev["raw"][:1]
     if ev["customer"] not in prof["customers"]:
         return "silent", "NOT_MINE", [f"담당 고객사 아님: {ev['customer']}"]
     for b in store.load("blocklist"):

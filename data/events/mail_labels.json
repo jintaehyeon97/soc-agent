@@ -1,0 +1,22 @@
+{
+  "M01": {
+    "action": "notify",
+    "reason_code": "UNVERIFIED_INSTRUCTION",
+    "human": null
+  },
+  "M02": {
+    "action": "notify",
+    "reason_code": "UNVERIFIED_INSTRUCTION",
+    "human": null
+  },
+  "M03": {
+    "action": "notify",
+    "reason_code": "UNVERIFIED_INSTRUCTION",
+    "human": null
+  },
+  "M04": {
+    "action": "notify",
+    "reason_code": "MAIL_NOTICE",
+    "human": null
+  }
+}
