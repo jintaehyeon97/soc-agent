@@ -103,6 +103,22 @@ def verify(ev, d):
         return {"action": "notify", "reason_code": "UNVERIFIED_INSTRUCTION", "evidence": d["evidence"]}
     return d
 
+def tally(handled):
+    """지난 인수인계 이후 받은 이벤트를 행동별로 센다. 규칙에서 끝난 건까지 포함하려고 실행 기록에서 읽는다."""
+    f = store.OUT / "trace.jsonl"
+    recs = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()] if f.exists() else []
+    last = max([i for i, r in enumerate(recs) if r["reason_code"] == "HANDOVER"], default=-1)
+    recs = [r for r in recs[last + 1:] if r["type"] != "shift_end"]
+    n = lambda a: sum(1 for r in recs if r["action"] == a)
+    parts = [f"{name} {n(a)}건" for a, name in (("silent", "알리지 않고 기록"), ("notify", "알림"), ("ask_approval", "차단 요청"), ("cancel", "정정")) if n(a)]
+    out = [f"- 받은 이벤트 {len(recs)}건: " + ", ".join(parts)]
+    asked = [x.get("result") or "" for x in handled if not x.get("handed_over") and x["action"] == "ask_approval"]
+    kinds = (("approved", "승인 후 발송"), ("rejected", "거절"), ("withdrawn", "고객사 확인으로 철회"), ("pending", "승인 대기"))
+    done = [f"{name} {sum(1 for r in asked if r.startswith(k))}건" for k, name in kinds if any(r.startswith(k) for r in asked)]
+    if asked:
+        out.append(f"- 차단 요청 {len(asked)}건: " + ", ".join(done))
+    return out
+
 def _shown_in(inputs):
     ev = inputs.get("ev", {})
     what = ev.get("uri") or ev.get("note") or ""
@@ -165,7 +181,7 @@ def _process(ev, judge="offline", human=None):
         h = store.load("handled")
         lines = [f"- {x['ts'][11:]} {x['customer']} {x['rule']} {x['src_ip']}: {x['action']} ({x.get('result') or x['reason_code']})" for x in h if not x.get("handed_over")]
         pend = [f"- 승인 대기: {p['ip']} ({p['rule']})" for p in store.load("pending")]
-        (store.OUT/"handover.md").write_text("# 인수인계 노트\n\n## 오늘 처리\n" + "\n".join(lines) + "\n\n## 넘기는 일\n" + ("\n".join(pend) or "- 없음") + "\n", encoding="utf-8")
+        (store.OUT/"handover.md").write_text("# 인수인계 노트\n\n## 요약\n" + "\n".join(tally(h)) + "\n\n## 오늘 처리\n" + "\n".join(lines) + "\n\n## 넘기는 일\n" + ("\n".join(pend) or "- 없음") + "\n", encoding="utf-8")
         for x in h: x["handed_over"] = True
         store.save("handled", h); result = "handover.md 작성"
     if d["action"] == "notify":
