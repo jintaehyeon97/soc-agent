@@ -30,7 +30,7 @@
     "human": null
   },
   "E07": {
-    "action": "notify",
+    "action": "silent",
     "reason_code": "BLOCKED_BY_DEVICE",
     "human": null
   },

@@ -3,3 +3,4 @@ state/
 outputs/
 __pycache__/
 .env
+debug/

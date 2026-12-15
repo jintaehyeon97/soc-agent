@@ -7,7 +7,11 @@
   ],
   "goal": "진짜 공격만 빠르게 보고한다",
   "preference": {
-    "notify_blocked_attempts": true,
-    "dedup_minutes": 60
+    "notify_blocked_attempts": false,
+    "dedup_minutes": 60,
+    "campaign_minutes": 30,
+    "campaign_sources": 3,
+    "chain_minutes": 120,
+    "growth_factor": 5
   }
 }

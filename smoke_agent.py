@@ -10,7 +10,7 @@ tc = lambda i, n, a: {"id": f"c{i}", "name": n, "args": a, "type": "tool_call"}
 ev = json.load(open("data/events/dev.json", encoding="utf-8"))[0]
 script = iter([
     AIMessage(content="", tool_calls=[tc(1, "read_raw_log", {}), tc(2, "read_history", {}), tc(3, "read_profile", {})]),
-    AIMessage(content="", tool_calls=[tc(4, "request_block", {"ip": ev["src_ip"], "evidence": [ev["raw"][0]],
+    AIMessage(content="", tool_calls=[tc(4, "request_block", {"ip": ev["src_ip"], "evidence_lines": [1],
                                                               "report_title": "SQL Injection 분석", "report_body": "근거: " + ev["raw"][0]})]),
     AIMessage(content="처리 완료"),
 ])

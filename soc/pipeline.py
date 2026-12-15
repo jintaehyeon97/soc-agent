@@ -1,7 +1,7 @@
 """이벤트 한 건 처리: 규칙 관문 -> 판단(Deep Agents 또는 오프라인 대체) -> 사후 검증 -> 승인 -> 기록"""
-import re, time
+import re, time, json
 from . import store, rules, relations
-from .tools import CURRENT
+from .tools import CURRENT, lines
 
 SIG = [r"union\s+select.+from", r"'\s*or\s*'?1'?\s*=", r"\band\s+1=1", r"\.\./|\.\.\.\.//", r";\s*(wget|curl|id|cat)\b", r"<script"]
 _agent = None
@@ -42,11 +42,14 @@ def agent_judge(ev):
             wait = 30 * (attempt + 1)
             print(f"  {ev['id']}: 요청 한도에 걸려 {wait}초 쉬고 다시 시도 ({attempt + 1}/3)")
             time.sleep(wait)
-    if not res.get("__interrupt__") and "decision" not in CURRENT:
-        # 끝내는 도구를 부르지 않고 말로만 끝낸 경우. 판단이 기록되지 않으므로 같은 대화에서 한 번 더 요청한다.
+    for _ in range(2):
+        if res.get("__interrupt__") or "decision" in CURRENT: break
+        # 끝내는 도구를 부르지 않고 끝난 경우. 판단이 기록되지 않으므로 같은 대화에서 다시 요청한다.
         res = _agent.invoke({"messages": [{"role": "user", "content":
               "아직 판단이 기록되지 않았다. 알리지 않는 것이 맞더라도 finish를, 차단이 필요하면 request_block을 지금 호출하라."}]},
               {"configurable": {"thread_id": _threads[ev["id"]]}})
+    if not res.get("__interrupt__") and "decision" not in CURRENT:
+        dump(ev, res)
     ai = [m for m in res["messages"] if m.type == "ai"]
     calls = [c for m in ai for c in (m.tool_calls or [])]
     cut = lambda v: v[:200] if isinstance(v, str) else v
@@ -56,10 +59,20 @@ def agent_judge(ev):
         # 차단 요청이 승인 대기로 멈춘 상태. 요청에 담긴 내용이 곧 결정이고, 보고서 초안은 승인 전에 저장한다.
         a = [c for c in calls if c["name"] == "request_block"][-1]["args"]
         (store.OUT / f"report_{ev['id']}.md").write_text(f"# {a.get('report_title','')}\n\n{a.get('report_body','')}\n", encoding="utf-8")
-        d = {"action": "ask_approval", "reason_code": "ESCALATION" if p else "NEW_ATTACK", "evidence": a.get("evidence") or [], "ip": a.get("ip")}
+        d = {"action": "ask_approval", "reason_code": "ESCALATION" if p else "NEW_ATTACK", "evidence": lines(a.get("evidence_lines") or []), "ip": a.get("ip")}
     else:
         d = CURRENT.get("decision") or {"action": "notify", "reason_code": "NO_DECISION", "evidence": []}
     return d, meta
+
+def dump(ev, res):
+    """판단이 끝내 기록되지 않은 대화를 남긴다. 원인을 찾기 위한 기록이라 outputs와 달리 지워지지 않는다."""
+    d = store.ROOT / "debug"; d.mkdir(exist_ok=True)
+    out = []
+    for m in res["messages"]:
+        calls = [{c["name"]: c["args"]} for c in (getattr(m, "tool_calls", None) or [])]
+        out.append({"type": m.type, "text": str(m.content)[:400], "tool_calls": calls,
+                    "meta": {k: v for k, v in (getattr(m, "response_metadata", None) or {}).items() if k in ("finish_reason", "model_name")}})
+    (d / f"no_decision_{ev['id']}.json").write_text(json.dumps(out, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
 
 def resume(ev, approve, message=""):
     """승인 대기 중인 차단 요청에 사람의 답을 반영한다."""
@@ -70,9 +83,8 @@ def resume(ev, approve, message=""):
 
 def verify(ev, d):
     """사후 검증: 승인 요청의 근거는 원본 로그에 실제로 있어야 한다. 없으면 알림으로 낮춘다."""
-    raw = " ".join(ev["raw"])
     if d["action"] == "ask_approval":
-        if not any(e and e.strip() in raw for e in d["evidence"]):
+        if not any(e in ev["raw"] for e in d["evidence"]):     # 근거로 가리킨 줄이 원본 로그에 하나도 없으면 반려
             return {"action": "notify", "reason_code": "EVIDENCE_UNVERIFIED", "evidence": d["evidence"]}
         if d.get("ip", ev["src_ip"]) != ev["src_ip"]:
             return {"action": "notify", "reason_code": "WRONG_TARGET", "evidence": d["evidence"]}
@@ -94,10 +106,10 @@ def process(ev, judge="offline", human=None):
             resume(ev, False, "근거 검증 실패로 자동 반려")     # 검증에서 탈락한 차단 요청은 실행하지 않는다
         if d["reason_code"] == "BLOCKED_BY_DEVICE" and not store.load("profile")["preference"]["notify_blocked_attempts"]:
             asset = relations.asset_of(ev)
-            if asset["criticality"] == "high":    # 차단된 시도를 알리지 않는 선호여도, 중요한 자산이면 알린다
+            if asset["criticality"] == "high":    # 차단된 시도는 기록만 하는 것이 기본이지만, 중요한 자산이면 알린다
                 d = {**d, "reason_code": "CRITICAL_ASSET", "evidence": d["evidence"] + [f"대상 자산 중요도 높음: {asset['name']}"]}
             else:
-                d = {**d, "action": "silent", "evidence": d["evidence"] + ["선호: 장비가 차단한 시도는 알리지 않음"]}
+                d = {**d, "action": "silent", "evidence": d["evidence"] + ["장비가 전부 차단한 시도라 기록만 함"]}
     result = None
     if d["action"] == "ask_approval":
         if human == "approve":

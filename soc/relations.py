@@ -23,20 +23,23 @@ def remember(ev, action):
                                  "rule": ev["rule"], "stage": stage_of(ev["rule"])[0], "asset": a["prefix"],
                                  "success": ev["statuses"].get("200", 0), "action": action})
 
-def same_source(ev, minutes=120):
+def pref(key):
+    return store.load("profile")["preference"][key]
+
+def same_source(ev):
     """같은 출발지가 다른 룰로 탐지된 최근 이벤트."""
     if OFF: return []
     return [e for e in store.load("events_seen")
             if e["customer"] == ev["customer"] and e["src_ip"] == ev["src_ip"] and e["rule"] != ev["rule"]
-            and store.minutes_between(e["ts"], ev["ts"]) <= minutes]
+            and store.minutes_between(e["ts"], ev["ts"]) <= pref("chain_minutes")]
 
-def same_asset(ev, minutes=30):
+def same_asset(ev):
     """다른 출발지가 같은 자산을 같은 룰로 두드린 최근 이벤트."""
     a = asset_of(ev)["prefix"]
     if a is None: return []
     return [e for e in store.load("events_seen")
             if e["customer"] == ev["customer"] and e["asset"] == a and e["rule"] == ev["rule"]
-            and e["src_ip"] != ev["src_ip"] and store.minutes_between(e["ts"], ev["ts"]) <= minutes]
+            and e["src_ip"] != ev["src_ip"] and store.minutes_between(e["ts"], ev["ts"]) <= pref("campaign_minutes")]
 
 def earlier_stage(ev):
     """같은 출발지가 더 낮은 단계로 먼저 탐지됐으면 그 이벤트. (정찰 뒤 침투 같은 흐름)"""

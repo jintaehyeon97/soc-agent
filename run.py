@@ -46,12 +46,11 @@ def personalize(judge):
         print(f"{label:<38}{eid} -> {r['action']}/{r['reason_code']}")
     one("기본 설정", lambda p: None, "E04")
     one("담당 고객사에 가람은행 추가", lambda p: p["customers"].append("가람은행"), "E04")
-    one("기본 설정", lambda p: None, "E07")
-    one("선호 변경: 차단된 시도는 알리지 않음", lambda p: p["preference"].update(notify_blocked_attempts=False), "E07")
     ev.update({e["id"]: e for e in load("rel")})
-    quiet = lambda p: p["preference"].update(notify_blocked_attempts=False)
-    one("같은 선호, 중요도 낮은 자산(상품 검색)", quiet, "R08")
-    one("같은 선호, 중요도 높은 자산(인증 API)", quiet, "R03")
+    one("기본 설정 (차단된 시도는 기록만)", lambda p: None, "E07")
+    one("선호 변경: 차단된 시도도 알림", lambda p: p["preference"].update(notify_blocked_attempts=True), "E07")
+    one("기본 설정, 중요도 낮은 자산(상품 검색)", lambda p: None, "R08")
+    one("기본 설정, 중요도 높은 자산(인증 API)", lambda p: None, "R03")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize"])

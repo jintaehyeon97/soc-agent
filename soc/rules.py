@@ -36,18 +36,18 @@ def gate(ev):
             return "silent", "KNOWN_FP", [f"오탐 처리 이력: {fp['reason']}"]
     p = prior_case(ev)
     if p and store.minutes_between(p["ts"], ev["ts"]) <= prof["preference"]["dedup_minutes"]:
-        grew = ev["count"] >= 5 * max(p["count"], 1)
+        grew = ev["count"] >= prof["preference"]["growth_factor"] * max(p["count"], 1)
         new_success = ev["statuses"].get("200", 0) > 0 and p["success"] == 0
         if not (grew or new_success):
             return "silent", "DUPLICATE", [f"{p['ts']}에 같은 건 처리함 ({p['action']})"]
     # 같은 자산을 같은 방법으로 두드리는 출발지가 늘어나는 경우. 성공 응답이 있으면 여기서 거르지 않고 판단으로 넘긴다.
     if ev["statuses"].get("200", 0) == 0:
         others = sorted({e["src_ip"] for e in relations.same_asset(ev)})
-        asset = relations.asset_of(ev)["name"]
-        if len(others) == 2:
-            return "notify", "DISTRIBUTED", [f"{asset}에 같은 시도를 하는 출발지가 3곳으로 늘어남: {', '.join(others + [ev['src_ip']])}"]
-        if len(others) == 1 or len(others) >= 3:
-            return "silent", "SAME_CAMPAIGN", [f"{asset}에 대한 같은 시도는 이미 알림 (다른 출발지 {len(others)}곳)"]
+        asset, n = relations.asset_of(ev)["name"], len(others) + 1
+        if n == prof["preference"]["campaign_sources"]:
+            return "notify", "DISTRIBUTED", [f"{asset}에 같은 시도를 하는 출발지가 {n}곳으로 늘어남: {', '.join(others + [ev['src_ip']])}"]
+        if n >= 2:
+            return "silent", "SAME_CAMPAIGN", [f"{asset}에 같은 시도가 이어지는 중 (출발지 {n}곳째)"]
     return None
 
 def followup(ev):

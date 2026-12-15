@@ -20,7 +20,7 @@
     "human": null
   },
   "T05": {
-    "action": "notify",
+    "action": "silent",
     "reason_code": "BLOCKED_BY_DEVICE",
     "human": null
   },

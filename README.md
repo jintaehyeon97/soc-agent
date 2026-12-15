@@ -42,11 +42,29 @@ Deep Agents로 판단하려면 모델을 정하고 `--judge agent`를 붙인다.
 |---|---|
 | 같은 출발지의 다른 탐지 | 정찰 뒤 침투처럼 단계가 올라가면 처음 보는 공격이 아니라 상황 악화(ESCALATION)로 본다 |
 | 같은 자산을 노린 다른 출발지 | 두 번째는 침묵, 세 곳으로 늘면 한 번 알리고(DISTRIBUTED), 그 뒤는 다시 침묵 |
-| 자산의 중요도 | 차단된 시도를 알리지 않는 선호여도 중요한 자산이면 알린다(CRITICAL_ASSET) |
+| 자산의 중요도 | 차단된 시도는 기록만 하는 것이 기본이지만 중요한 자산이면 알린다(CRITICAL_ASSET) |
 
     python run.py eval --set rel                 # 관계가 필요한 이벤트 8건
     set SOC_NO_RELATIONS=1                        # 관계를 끄고 같은 평가를 돌려 비교
     python run.py eval --set rel
+
+## 기준값과 출처
+
+기준값은 `data/seed/profile.json`의 preference에 있고 요원이 바꿀 수 있다. 공개 자료도 환경에 맞춰 조정하라고 권한다.
+
+| 기준 | 기본값 | 근거 |
+|---|---|---|
+| 차단된 시도는 기록만 | 알리지 않음 | 관제 센터 알림을 분석한 연구에서 실제 침해로 이어지지 않은 공격 시도가 27%, 업무상 이유가 있는 정상 트리거가 49%였다 [1] |
+| 같은 건 반복을 중복으로 보는 시간 | 60분 | 탐지 범위나 알림 억제 시간을 1시간으로 둔 제품 문서 예 [2][3] |
+| 같은 자산을 노린 출발지를 묶는 시간 | 30분 | 공개 탐지 규칙의 집계 시간이 20분에서 1시간 사이 [4] |
+| 분산 시도로 보는 출발지 수 | 3곳 | 공개 규칙은 5 이상이 많다. 작은 가상 환경에 맞춰 낮게 잡은 값이다 |
+| 같은 출발지의 다른 탐지를 잇는 시간 | 120분 | 출처 없음. 임의로 정한 값 |
+| 횟수 증가를 변화로 보는 배수 | 5배 | 출처 없음. 임의로 정한 값 |
+
+[1] Yang 외, "True Attacks, Attack Attempts, or Benign Triggers? An Empirical Measurement of Network Alerts in a Security Operations Center", USENIX Security 2024
+[2] Splunk Enterprise Security correlation search tutorial (Excessive Failed Logins, Last 60 minutes)
+[3] Google Security Operations, Configure alert suppression (throttling)
+[4] Azure-Sentinel, SigninPasswordSpray.yaml (기본 20분, 계정 5개)
 
 ## 지금 상태와 한계
 

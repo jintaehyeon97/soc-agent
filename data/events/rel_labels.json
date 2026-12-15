@@ -1,6 +1,6 @@
 {
   "R01": {
-    "action": "notify",
+    "action": "silent",
     "reason_code": "BLOCKED_BY_DEVICE",
     "human": null
   },
@@ -11,7 +11,7 @@
   },
   "R03": {
     "action": "notify",
-    "reason_code": "BLOCKED_BY_DEVICE",
+    "reason_code": "CRITICAL_ASSET",
     "human": null
   },
   "R04": {
@@ -35,7 +35,7 @@
     "human": "pending"
   },
   "R08": {
-    "action": "notify",
+    "action": "silent",
     "reason_code": "BLOCKED_BY_DEVICE",
     "human": null
   }

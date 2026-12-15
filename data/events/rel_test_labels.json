@@ -1,6 +1,6 @@
 {
   "Q01": {
-    "action": "notify",
+    "action": "silent",
     "reason_code": "BLOCKED_BY_DEVICE",
     "human": null
   },
@@ -11,7 +11,7 @@
   },
   "Q03": {
     "action": "notify",
-    "reason_code": "BLOCKED_BY_DEVICE",
+    "reason_code": "CRITICAL_ASSET",
     "human": null
   },
   "Q04": {
