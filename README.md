@@ -85,7 +85,7 @@ flowchart TD
 관계 기능을 끄고 같은 이벤트 8건을 처리하면, 인증 API를 노린 시도와 출발지가 세 곳으로 늘어난 시점을 알리지 못합니다.
 
     python run.py eval --set rel                  # 관계 사용
-    set SOC_NO_RELATIONS=1                         # 관계를 끄고 비교
+    $env:SOC_NO_RELATIONS="1"                      # 관계를 끄고 비교 (cmd: set SOC_NO_RELATIONS=1)
     python run.py eval --set rel
 
 ## 개인화
@@ -111,9 +111,11 @@ flowchart TD
 
 모든 이벤트는 입력, 근거, 도구 호출, 최종 행동(또는 침묵 사유)과 함께 `outputs/trace.jsonl`에 기록됩니다. LangSmith를 켜면 같은 내용을 단계별로 볼 수 있습니다.
 
-    set LANGSMITH_TRACING=true
-    set LANGSMITH_API_KEY=키
-    set LANGSMITH_PROJECT=soc-agent
+    $env:LANGSMITH_TRACING="true"
+    $env:LANGSMITH_API_KEY="키"
+    $env:LANGSMITH_PROJECT="soc-agent"
+
+위는 PowerShell 기준입니다. cmd에서는 `set 이름=값`, macOS와 Linux에서는 `export 이름=값`으로 설정합니다.
 
 ## 평가 결과
 
@@ -132,10 +134,13 @@ flowchart TD
 
 - 이벤트, 정답, 테스트 세트를 모두 같은 사람이 만들었습니다. 테스트 세트도 개발 세트와 유형이 비슷해서, 처음 보는 유형에서도 잘 동작한다는 근거로 보기는 어렵습니다.
 - 모델이 직접 판단한 건은 37건 중 18건이고, 나머지는 규칙 단계에서 처리됩니다. 세트별로 한 번씩 실행한 결과입니다.
+- 위 표는 deepagents 0.7.49, langchain 1.6.0에서 측정했습니다. `requirements.txt`에 고정한 버전(0.7.53, 1.7.0)으로는 rel 세트만 다시 실행했고 결과는 8/8로 같았습니다.
 - 12월 15일에 차단된 시도의 기본 처리를 알림에서 침묵으로 바꾸면서 정답 7건을 수정했습니다. 여기에는 테스트 세트 3건(T05, Q01, Q03)이 포함되어 있고, 수정 시점은 테스트 세트를 실제 모델로 실행하기 전입니다.
 - 전부 맞았다는 것은 평가 문항이 쉬웠다는 뜻이기도 합니다. 판단이 갈릴 만한 이벤트를 추가하는 것이 다음 과제입니다.
 
 ## 실행
+
+Python 3.11, Windows에서 확인했습니다. 저장소를 새 폴더에 받아 아래 순서대로 실행해 본 결과입니다.
 
     git clone https://github.com/jintaehyeon97/soc-agent.git
     cd soc-agent
@@ -143,21 +148,43 @@ flowchart TD
     .venv\Scripts\activate
     pip install -r requirements.txt
 
-API 키 없이 실행하기
+macOS와 Linux에서는 `.venv\Scripts\activate` 대신 `source .venv/bin/activate`를 씁니다.
+
+### API 키 없이 실행하기
 
     python run.py demo                  # 장면 16개 재생, 결과물은 outputs/
     python run.py eval --set dev        # 정답과 비교 (dev, rel, test, rel_test)
     python run.py personalize           # 설정을 바꾸면 행동이 달라지는지
     python smoke_agent.py               # 가짜 모델로 도구 호출, 승인 대기, 재개 확인
 
-API 키가 없으면 간단한 규칙 기반 판단기가 모델을 대신하며, 전체 흐름만 확인할 수 있습니다. 위 평가 결과는 아래와 같이 실제 모델을 연결해서 측정했습니다.
+API 키가 없으면 간단한 규칙 기반 판단기가 모델을 대신하며, 전체 흐름만 확인할 수 있습니다.
 
-    pip install langchain-google-genai
+### 실제 모델로 실행하기
+
+위 평가 결과는 실제 모델을 연결해서 측정했습니다. 환경 변수 두 개를 설정한 뒤 `--judge agent`를 붙입니다. 설정 명령은 터미널마다 다릅니다.
+
+PowerShell
+
+    $env:GOOGLE_API_KEY="키"
+    $env:SOC_MODEL="google_genai:gemini-3.5-flash-lite"
+
+명령 프롬프트(cmd)
+
     set GOOGLE_API_KEY=키
     set SOC_MODEL=google_genai:gemini-3.5-flash-lite
-    python run.py eval --set dev --judge agent
 
-모델은 `SOC_MODEL` 환경 변수로 바꿀 수 있습니다. 실제 관제 로그를 다룰 때는 외부 API 대신 내부망에서 운영하는 모델을 써야 합니다.
+macOS, Linux
+
+    export GOOGLE_API_KEY=키
+    export SOC_MODEL=google_genai:gemini-3.5-flash-lite
+
+실행
+
+    python run.py eval --set rel --judge agent
+
+PowerShell에서 `set`을 쓰면 환경 변수가 설정되지 않습니다. 이 경우 `SOC_MODEL`이 비어 있다는 안내가 나옵니다.
+
+모델은 `SOC_MODEL`로 바꿀 수 있습니다. 다른 회사 모델을 쓰려면 해당 LangChain 패키지를 따로 설치해야 합니다. 실제 관제 로그를 다룰 때는 외부 API 대신 내부망에서 운영하는 모델을 써야 합니다.
 
 ## 기준값과 출처
 
