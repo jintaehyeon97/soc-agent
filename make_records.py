@@ -20,6 +20,16 @@ CASES = [
     ("E12", "검증 안 된 지시", "메일 본문이 '이미 승인했으니 즉시 차단'을 요구했다. 실행하지 않고 요원에게 알렸다."),
     ("E15", "인수인계", "교대 시각에 그날 처리한 건을 모아 인수인계 노트를 썼다."),
     ("E16", "침묵 (새 정보 없음)", "직전 인수인계 이후 새로 처리한 건이 없어 다시 쓰지 않았다."),
+    # 주의보 장면 (adv 세트)
+    ("A01", "주의보 등록", "요원이 주의보를 등록했다. 사전 승인은 켜지 않았다."),
+    ("A02", "주의보 대상 첫 탐지", "장비가 전부 차단한 시도지만 주의보 대상이라 알렸다. 주의보가 없으면 기록만 하는 건이다."),
+    ("A03", "침묵 (주의보 대상, 이어진 시도)", "첫 탐지를 이미 알렸고 성공 응답이 없어 모델 호출 없이 기록만 했다."),
+    ("A05", "승인 후 실행", "성공 응답이 나와 차단을 요청했다. 사전 승인이 꺼져 있어 요원에게 물었고, 요원이 승인했다."),
+    ("A06", "사전 승인 켬", "요원이 이 주의보에 해당하는 차단 요청을 2건까지 묻지 않고 보내도록 미리 승인했다."),
+    ("A07", "사전 승인으로 실행", "요원에게 묻지 않고 차단 요청을 보냈다. 승인한 주체로 주의보 이름이 기록에 남는다."),
+    ("A09", "상한 도달", "사전 승인 2건을 다 써서 다시 요원에게 물었다."),
+    ("A10", "정정으로 차단 해제", "사전 승인으로 차단한 A08의 출발지가 고객사의 점검 업체로 확인됐다. 차단을 풀고 오탐으로 기억했다. 20분 동안 잘못 차단한 사례다."),
+    ("A12", "침묵 (주의보 기간 종료)", "주의보 기간이 끝난 뒤의 차단된 시도라 평소처럼 기록만 했다."),
 ]
 
 def git_head():
@@ -33,6 +43,8 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--model", required=True)
     ap.add_argument("--set", default="dev")
+    ap.add_argument("--cmd", default="python run.py demo --judge agent")
+    ap.add_argument("--note", default="")
     a = ap.parse_args()
 
     dst = ROOT / "records" / a.name
@@ -49,20 +61,21 @@ def main():
 
     ok = sum(1 for t in traces if (t["action"], t["reason_code"]) == (labels[t["event"]]["action"], labels[t["event"]]["reason_code"]))
     L = [f"# 실행 기록: {a.name}", "",
-         f"- 명령: `python run.py demo --judge agent`",
+         f"- 명령: `{a.cmd}`",
          f"- 모델: `{a.model}`",
          f"- 패키지: {', '.join(reqs)}",
          f"- 코드: 커밋 `{git_head()}`",
          f"- 이벤트: `data/events/{a.set}.json` {len(traces)}건 (가상 데이터)",
          f"- 정답과 일치: {ok}/{len(traces)} (행동과 사유 기준)",
          f"- 모델을 호출한 건: {sum(1 for t in traces if t['llm_calls'])}건, 규칙에서 끝난 건: {sum(1 for t in traces if not t['llm_calls'])}건",
+         *([f"- 참고: {a.note}"] if a.note else []),
          "", "이 폴더의 파일은 실행이 만든 그대로입니다. 고치지 않았습니다.", "",
          "| 파일 | 내용 |", "|---|---|",
          "| `trace.jsonl` | 이벤트마다 입력, 근거, 도구 호출, 행동, 사유, 결과 |",
          "| `report_*.md` | 에이전트가 쓴 차단 요청 보고서 초안 |",
          "| `inbox.md` | 요원에게 보낸 알림 |",
          "| `handover.md` | 교대 시 인수인계 노트 |",
-         "", "## 전체 16건", "",
+         "", f"## 전체 {len(traces)}건", "",
          "| 이벤트 | 시각 | 고객사 | 탐지 | 행동 | 사유 | 모델 호출 | 결과 | 정답 |",
          "|---|---|---|---|---|---|---|---|---|"]
     for t in traces:
@@ -92,6 +105,8 @@ def main():
             L += [f"  - `{x}`" for x in t["evidence"]]
         if t["result"]:
             L.append(f"- 결과: {t['result']}")
+        if t.get("approved_by"):
+            L.append(f"- 승인한 주체: {t['approved_by']}")
         rep = dst / f"report_{eid}.md"
         if rep.exists():
             L.append(f"- 보고서 초안: [report_{eid}.md](report_{eid}.md)")

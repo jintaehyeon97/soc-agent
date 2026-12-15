@@ -6,7 +6,7 @@
   python run.py live                      요원이 직접 답하는 실행. 차단 요청마다 멈춰서 승인, 거절, 보류를 묻는다
   --judge agent                           Deep Agents로 판단 (SOC_MODEL과 API 키 필요). 기본은 offline
 """
-import argparse, json, pathlib
+import argparse, json, os, pathlib, sys
 from soc import store, pipeline
 D = pathlib.Path(__file__).parent / "data/events"
 load = lambda n: json.loads((D/f"{n}.json").read_text(encoding="utf-8"))
@@ -89,6 +89,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize", "live"])
     ap.add_argument("--set", default="dev"); ap.add_argument("--judge", default="offline", choices=["offline", "agent"])
     a = ap.parse_args()
+    if a.judge == "agent" and not os.environ.get("SOC_MODEL"):     # 중간에 멈추지 않게 시작 전에 확인한다
+        sys.exit("SOC_MODEL 환경 변수가 비어 있습니다. 모델과 API 키를 먼저 설정하세요.\n"
+                 "  cmd:        set SOC_MODEL=google_genai:gemini-3.5-flash-lite\n"
+                 "  PowerShell: $env:SOC_MODEL=\"google_genai:gemini-3.5-flash-lite\"\n"
+                 "API 키(GOOGLE_API_KEY)도 같은 방법으로 설정합니다. 자세한 내용은 README의 '실행'에 있습니다.")
     if a.cmd == "demo": replay(a.set, a.judge); print(f"\n결과물: {store.OUT}")
     elif a.cmd == "eval": evaluate(a.set, a.judge)
     elif a.cmd == "live": live(a.set, a.judge)
