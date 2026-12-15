@@ -123,7 +123,7 @@ def _shown_in(inputs):
     ev = inputs.get("ev", {})
     what = ev.get("uri") or ev.get("note") or ""
     return {"input": f"{ev.get('customer', '')} · {ev.get('rule', '')} · {ev.get('src_ip', '')} · {what}"[:200],
-            "detail": {"event": ev, "judge": inputs.get("judge"), "human": inputs.get("human")}}
+            "detail": {"event": ev, "judge": inputs.get("judge"), "human": "요원에게 직접 물음" if callable(inputs.get("human")) else inputs.get("human")}}
 
 def _shown_out(rec):
     if not isinstance(rec, dict): return rec
@@ -168,6 +168,8 @@ def _process(ev, judge="offline", human=None):
             store.append("blocklist", {"ip": ev["src_ip"], "since": ev["ts"], "by": "승인 후 실행"})
         result = f"auto-approved: 주의보 {adv['name']} 사전 승인으로 차단 요청 발송 ({adv['auto_count'] + 1}/{adv['max_auto']})"
     elif d["action"] == "ask_approval":
+        if callable(human):       # 요원에게 직접 묻는 실행 모드. 보고서 초안은 이미 outputs/에 있다.
+            human = human(ev, d)
         if human == "approve":
             resume(ev, True) if judge == "agent" else store.append("blocklist", {"ip": ev["src_ip"], "since": ev["ts"], "by": "승인 후 실행"})
             result = "approved: 차단 요청 발송"

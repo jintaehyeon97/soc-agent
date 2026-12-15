@@ -3,6 +3,7 @@
   python run.py demo --set adv            주의보 장면 재생 (주의보 등록, 사전 승인, 정정으로 해제)
   python run.py eval --set test           정답과 비교해 정확도 출력 (dev, test, rel, rel_test)
   python run.py personalize               사용자 설정을 바꾸면 같은 이벤트의 행동이 달라지는지 확인
+  python run.py live                      요원이 직접 답하는 실행. 차단 요청마다 멈춰서 승인, 거절, 보류를 묻는다
   --judge agent                           Deep Agents로 판단 (SOC_MODEL과 API 키 필요). 기본은 offline
 """
 import argparse, json, pathlib
@@ -24,6 +25,37 @@ def replay(name, judge, show=True):
         if show or judge == "agent":
             print(f"{r['event']} {r['action']:<13}{r['reason_code']:<23}llm={r['llm_calls']} {r['result'] or ''}")
     return rows
+
+def say(q):
+    try:
+        return input(q).strip().lower()
+    except EOFError:        # 입력을 받을 수 없는 환경이면 보류로 둔다
+        print(); return ""
+
+def ask(ev, d):
+    """차단 요청이 나오면 멈춰서 요원에게 묻는다. 답이 없거나 다른 글자를 넣으면 보류다."""
+    st = ", ".join(f"{k} {v}건" for k, v in ev["statuses"].items())
+    print(f"\n  ┌ 차단 요청 {ev['id']} · {ev['customer']} · {ev['rule']} · 출발지 {ev['src_ip']}")
+    print(f"  │ 대상 {ev['uri']}")
+    print(f"  │ 응답 {st}")
+    for l in d["evidence"][:2]: print(f"  │ 근거 {l}")
+    print(f"  └ 보고서 초안: {store.OUT / ('report_' + ev['id'] + '.md')}")
+    return {"a": "approve", "r": "reject"}.get(say("  승인(a) / 거절(r) / 보류(p) > ")[:1])
+
+def live(name, judge):
+    """요원이 직접 답하는 실행. 주의보 등록과 사전 승인도 요원이 정한다."""
+    store.reset()
+    names = {"silent": "기록만", "notify": "알림", "ask_approval": "차단 요청", "cancel": "정정", "prepare": "준비"}
+    for ev in load(name):
+        if ev["type"] == "advisory":
+            print(f"\n  ┌ 주의보 {ev['name']} · {ev['customer']} {ev['prefix']} · {ev['until'].replace('T', ' ')}까지")
+            print(f"  └ {'사전 승인: 해당하는 차단 요청을 ' + str(ev['max_auto']) + '건까지 묻지 않고 보냄' if ev['auto_block'] else '사전 승인 없음: 차단 요청은 건마다 물음'}")
+            if say("  이대로 적용할까요? 예(y) / 아니오(n) > ")[:1] != "y":
+                print(f"{ev['ts'][11:]} {ev['id']} 적용하지 않음"); continue
+        r = pipeline.process(ev, judge, ask)
+        why = r["evidence"][0] if r["evidence"] and r["action"] != "ask_approval" else ""
+        print(f"{ev['ts'][11:]} {r['event']} {names[r['action']]:<6}{r['reason_code']:<23}{r['result'] or why[:70]}")
+    print(f"\n결과물: {store.OUT}")
 
 def evaluate(name, judge):
     rows = replay(name, judge, show=False)
@@ -54,9 +86,10 @@ def personalize(judge):
     one("기본 설정, 중요도 높은 자산(인증 API)", lambda p: None, "R03")
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize"])
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize", "live"])
     ap.add_argument("--set", default="dev"); ap.add_argument("--judge", default="offline", choices=["offline", "agent"])
     a = ap.parse_args()
     if a.cmd == "demo": replay(a.set, a.judge); print(f"\n결과물: {store.OUT}")
     elif a.cmd == "eval": evaluate(a.set, a.judge)
+    elif a.cmd == "live": live(a.set, a.judge)
     else: personalize(a.judge)

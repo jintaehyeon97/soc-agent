@@ -137,7 +137,7 @@ flowchart TD
 
 ## 승인과 추적
 
-차단 요청은 `interrupt_on`에서 멈춘 상태로 대기하고, 요원이 승인하면 실행됩니다. 아래는 LangSmith에 남은 기록으로, 에이전트가 제출한 차단 대상과 보고서 초안, 근거 줄 번호, 승인 후 실행 결과를 확인할 수 있습니다.
+차단 요청은 `interrupt_on`에서 멈춘 상태로 대기하고, 요원이 승인하면 실행됩니다. `python run.py live`로 실행하면 차단 요청마다 멈춰서 근거와 보고서 초안의 위치를 보여 주고, 요원의 답을 직접 받습니다. `demo`와 `eval`은 같은 흐름을 미리 정해 둔 답으로 재생합니다. 아래는 LangSmith에 남은 기록으로, 에이전트가 제출한 차단 대상과 보고서 초안, 근거 줄 번호, 승인 후 실행 결과를 확인할 수 있습니다.
 
 ![LangSmith에 남은 차단 요청 기록](docs/langsmith_request_block.png)
 
@@ -197,6 +197,8 @@ macOS와 Linux에서는 `.venv\Scripts\activate` 대신 `source .venv/bin/activa
     python run.py demo                  # 장면 16개 재생, 결과물은 outputs/
     python run.py eval --set dev        # 정답과 비교 (dev, rel, test, rel_test)
     python run.py demo --set adv        # 주의보 장면 12개 재생
+    python run.py live                  # 차단 요청마다 멈춰서 승인(a), 거절(r), 보류(p)를 직접 입력
+    python run.py live --set adv        # 주의보 적용과 사전 승인도 직접 정함
     python run.py personalize           # 설정을 바꾸면 행동이 달라지는지
     python smoke_agent.py               # 가짜 모델로 도구 호출, 승인 대기, 재개 확인
 
