@@ -21,6 +21,15 @@ Deep Agents로 판단하려면 모델을 정하고 `--judge agent`를 붙인다.
 
 `python smoke_agent.py`는 가짜 모델로 Deep Agents 연결(도구 호출, 승인 대기, 재개)만 확인한다.
 
+## 추적 (LangSmith)
+
+    set LANGSMITH_TRACING=true
+    set LANGSMITH_API_KEY=키
+    set LANGSMITH_PROJECT=soc-agent
+
+켜 두면 이벤트마다 "이벤트 처리" 기록이 하나씩 남는다. 규칙에서 끝난 건은 침묵 사유만, 모델이 판단한 건은 그 안에 도구 호출과 승인 대기까지 보인다.
+같은 내용은 LangSmith 없이도 `outputs/trace.jsonl`에 남는다.
+
 ## 구조
 
     이벤트 -> 규칙 관문(soc/rules.py, LLM 0회) -> 판단 에이전트(soc/agent.py, Deep Agents)

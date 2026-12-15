@@ -2,10 +2,17 @@
 import re, time, json
 from . import store, rules, relations
 from .tools import CURRENT, lines
+from langsmith import traceable     # LANGSMITH_TRACING이 꺼져 있으면 아무 일도 하지 않는다
 
 SIG = [r"union\s+select.+from", r"'\s*or\s*'?1'?\s*=", r"\band\s+1=1", r"\.\./|\.\.\.\.//", r";\s*(wget|curl|id|cat)\b", r"<script"]
 _agent = None
 _threads = {}     # 이벤트별로 실제 사용한 대화 스레드
+
+def cfg(ev):
+    """대화 스레드와, LangSmith에서 이벤트를 찾기 쉽게 하는 이름표."""
+    return {"configurable": {"thread_id": _threads.get(ev["id"], ev["id"])},
+            "run_name": f"판단 {ev['id']} {ev.get('rule', '')}", "tags": ["soc-agent", "judge"],
+            "metadata": {"event_id": ev["id"], "customer": ev.get("customer"), "rule": ev.get("rule"), "src_ip": ev.get("src_ip")}}
 
 def offline_judge(ev):
     """API 키 없이 재현하기 위한 대체 판단기(단순 규칙). 실제 판단은 Deep Agents가 한다."""
@@ -34,7 +41,7 @@ def agent_judge(ev):
         _threads[ev["id"]] = f"{ev['id']}-{attempt}"
         CURRENT.clear(); CURRENT["event"] = ev
         try:
-            res = _agent.invoke(msg, {"configurable": {"thread_id": _threads[ev["id"]]}})
+            res = _agent.invoke(msg, cfg(ev))
             break
         except Exception as e:
             if attempt == 3 or not any(k in str(e) for k in ("429", "RESOURCE_EXHAUSTED", "rate limit", "RateLimit")):
@@ -47,7 +54,7 @@ def agent_judge(ev):
         # 끝내는 도구를 부르지 않고 끝난 경우. 판단이 기록되지 않으므로 같은 대화에서 다시 요청한다.
         res = _agent.invoke({"messages": [{"role": "user", "content":
               "아직 판단이 기록되지 않았다. 알리지 않는 것이 맞더라도 finish를, 차단이 필요하면 request_block을 지금 호출하라."}]},
-              {"configurable": {"thread_id": _threads[ev["id"]]}})
+              cfg(ev))
     if not res.get("__interrupt__") and "decision" not in CURRENT:
         dump(ev, res)
     ai = [m for m in res["messages"] if m.type == "ai"]
@@ -79,7 +86,7 @@ def resume(ev, approve, message=""):
     from langgraph.types import Command
     CURRENT["event"] = ev
     dec = {"type": "approve"} if approve else {"type": "reject", "message": message or "요원이 거절함"}
-    _agent.invoke(Command(resume={"decisions": [dec]}), {"configurable": {"thread_id": _threads.get(ev["id"], ev["id"])}})
+    _agent.invoke(Command(resume={"decisions": [dec]}), cfg(ev))
 
 def verify(ev, d):
     """사후 검증: 승인 요청의 근거는 원본 로그에 실제로 있어야 한다. 없으면 알림으로 낮춘다."""
@@ -92,7 +99,25 @@ def verify(ev, d):
         return {"action": "notify", "reason_code": "INVALID_ACTION", "evidence": d["evidence"]}
     return d
 
+def _shown_in(inputs):
+    ev = inputs.get("ev", {})
+    what = ev.get("uri") or ev.get("note") or ""
+    return {"input": f"{ev.get('customer', '')} · {ev.get('rule', '')} · {ev.get('src_ip', '')} · {what}"[:200],
+            "detail": {"event": ev, "judge": inputs.get("judge"), "human": inputs.get("human")}}
+
+def _shown_out(rec):
+    if not isinstance(rec, dict): return rec
+    why = rec["evidence"][0] if rec.get("evidence") else ""
+    done = f" · {rec['result']}" if rec.get("result") else ""
+    return {"output": f"{rec['action']} · {rec['reason_code']}{done} · {why}"[:240], "detail": rec}
+
 def process(ev, judge="offline", human=None):
+    """이벤트 한 건을 처리한다. LangSmith 목록에서 바로 구분되게 이벤트 번호와 룰을 이름으로 붙인다."""
+    name = f"{ev['id']} {ev.get('rule') if ev.get('rule') not in (None, '-') else ev['type']}"
+    return _process(ev, judge, human, langsmith_extra={"name": name, "metadata": {"event_id": ev["id"], "type": ev["type"]}})
+
+@traceable(name="이벤트 처리", run_type="chain", tags=["soc-agent", "event"], process_inputs=_shown_in, process_outputs=_shown_out)
+def _process(ev, judge="offline", human=None):
     g = rules.gate(ev)
     meta = {"llm_calls": 0, "tools": [], "stage": "rule_gate"}
     if g:
