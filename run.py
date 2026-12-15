@@ -1,5 +1,6 @@
 """사용법
   python run.py demo                      핵심 장면 재생 (dev 16건, 사람의 승인·거절 포함)
+  python run.py demo --set adv            주의보 장면 재생 (주의보 등록, 사전 승인, 정정으로 해제)
   python run.py eval --set test           정답과 비교해 정확도 출력 (dev, test, rel, rel_test)
   python run.py personalize               사용자 설정을 바꾸면 같은 이벤트의 행동이 달라지는지 확인
   --judge agent                           Deep Agents로 판단 (SOC_MODEL과 API 키 필요). 기본은 offline
@@ -56,6 +57,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize"])
     ap.add_argument("--set", default="dev"); ap.add_argument("--judge", default="offline", choices=["offline", "agent"])
     a = ap.parse_args()
-    if a.cmd == "demo": replay("dev", a.judge); print(f"\n결과물: {store.OUT}")
+    if a.cmd == "demo": replay(a.set, a.judge); print(f"\n결과물: {store.OUT}")
     elif a.cmd == "eval": evaluate(a.set, a.judge)
     else: personalize(a.judge)

@@ -1,0 +1,62 @@
+{
+  "A01": {
+    "action": "prepare",
+    "reason_code": "ADVISORY_ON",
+    "human": null
+  },
+  "A02": {
+    "action": "notify",
+    "reason_code": "ADVISORY_HIT",
+    "human": null
+  },
+  "A03": {
+    "action": "silent",
+    "reason_code": "ADVISORY_SEEN",
+    "human": null
+  },
+  "A04": {
+    "action": "silent",
+    "reason_code": "ADVISORY_SEEN",
+    "human": null
+  },
+  "A05": {
+    "action": "ask_approval",
+    "reason_code": "NEW_ATTACK",
+    "human": "approve"
+  },
+  "A06": {
+    "action": "prepare",
+    "reason_code": "ADVISORY_ON",
+    "human": null
+  },
+  "A07": {
+    "action": "ask_approval",
+    "reason_code": "NEW_ATTACK",
+    "human": null
+  },
+  "A08": {
+    "action": "ask_approval",
+    "reason_code": "NEW_ATTACK",
+    "human": null
+  },
+  "A09": {
+    "action": "ask_approval",
+    "reason_code": "NEW_ATTACK",
+    "human": null
+  },
+  "A10": {
+    "action": "cancel",
+    "reason_code": "CORRECTION",
+    "human": null
+  },
+  "A11": {
+    "action": "prepare",
+    "reason_code": "HANDOVER",
+    "human": null
+  },
+  "A12": {
+    "action": "silent",
+    "reason_code": "BLOCKED_BY_DEVICE",
+    "human": null
+  }
+}

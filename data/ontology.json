@@ -6,22 +6,59 @@
     "자산 -중요도-> high | normal | low : 중요한 자산은 차단된 시도도 알린다",
     "룰 -단계-> 정찰(1) | 침투 시도(2) | 실행(3) : 단계가 올라가면 상황이 나빠진 것이다"
   ],
-  "stages": {"1": "정찰", "2": "침투 시도", "3": "실행"},
+  "stages": {
+    "1": "정찰",
+    "2": "침투 시도",
+    "3": "실행"
+  },
   "rule_stage": {
-    "PORT_SCAN": 1, "ADMIN_ACCESS": 1,
-    "SQL_INJECTION": 2, "XSS": 2, "PATH_TRAVERSAL": 2, "BRUTE_FORCE": 2,
+    "PORT_SCAN": 1,
+    "ADMIN_ACCESS": 1,
+    "SQL_INJECTION": 2,
+    "XSS": 2,
+    "PATH_TRAVERSAL": 2,
+    "BRUTE_FORCE": 2,
     "CMD_INJECTION": 3
   },
   "assets": {
     "누리통신": [
-      {"prefix": "/api/login", "name": "인증 API", "criticality": "high"},
-      {"prefix": "/pay", "name": "결제", "criticality": "high"},
-      {"prefix": "/board", "name": "게시판", "criticality": "low"}
+      {
+        "prefix": "/api/login",
+        "name": "인증 API",
+        "criticality": "high"
+      },
+      {
+        "prefix": "/pay",
+        "name": "결제",
+        "criticality": "high"
+      },
+      {
+        "prefix": "/board",
+        "name": "게시판",
+        "criticality": "low"
+      },
+      {
+        "prefix": "/upload",
+        "name": "파일 업로드",
+        "criticality": "normal"
+      }
     ],
     "한빛쇼핑": [
-      {"prefix": "/checkout", "name": "주문·결제", "criticality": "high"},
-      {"prefix": "/admin", "name": "관리자 화면", "criticality": "high"},
-      {"prefix": "/search", "name": "상품 검색", "criticality": "low"}
+      {
+        "prefix": "/checkout",
+        "name": "주문·결제",
+        "criticality": "high"
+      },
+      {
+        "prefix": "/admin",
+        "name": "관리자 화면",
+        "criticality": "high"
+      },
+      {
+        "prefix": "/search",
+        "name": "상품 검색",
+        "criticality": "low"
+      }
     ]
   }
 }

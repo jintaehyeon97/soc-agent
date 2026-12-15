@@ -1,6 +1,6 @@
 """이벤트 한 건 처리: 규칙 관문 -> 판단(Deep Agents 또는 오프라인 대체) -> 사후 검증 -> 승인 -> 기록"""
 import re, time, json
-from . import store, rules, relations, report
+from . import store, rules, relations, report, advisory
 from .tools import CURRENT, lines
 from langsmith import traceable     # LANGSMITH_TRACING이 꺼져 있으면 아무 일도 하지 않는다
 
@@ -108,12 +108,12 @@ def tally(handled):
     f = store.OUT / "trace.jsonl"
     recs = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()] if f.exists() else []
     last = max([i for i, r in enumerate(recs) if r["reason_code"] == "HANDOVER"], default=-1)
-    recs = [r for r in recs[last + 1:] if r["type"] != "shift_end"]
+    recs = [r for r in recs[last + 1:] if r["type"] not in ("shift_end", "advisory")]
     n = lambda a: sum(1 for r in recs if r["action"] == a)
     parts = [f"{name} {n(a)}건" for a, name in (("silent", "알리지 않고 기록"), ("notify", "알림"), ("ask_approval", "차단 요청"), ("cancel", "정정")) if n(a)]
     out = [f"- 받은 이벤트 {len(recs)}건: " + ", ".join(parts)]
     asked = [x.get("result") or "" for x in handled if not x.get("handed_over") and x["action"] == "ask_approval"]
-    kinds = (("approved", "승인 후 발송"), ("rejected", "거절"), ("withdrawn", "고객사 확인으로 철회"), ("pending", "승인 대기"))
+    kinds = (("approved", "승인 후 발송"), ("auto-approved", "사전 승인으로 발송"), ("released", "사전 승인 차단 후 해제"), ("rejected", "거절"), ("withdrawn", "고객사 확인으로 철회"), ("pending", "승인 대기"))
     done = [f"{name} {sum(1 for r in asked if r.startswith(k))}건" for k, name in kinds if any(r.startswith(k) for r in asked)]
     if asked:
         out.append(f"- 차단 요청 {len(asked)}건: " + ", ".join(done))
@@ -138,6 +138,7 @@ def process(ev, judge="offline", human=None):
 
 @traceable(name="이벤트 처리", run_type="chain", tags=["soc-agent", "event"], process_inputs=_shown_in, process_outputs=_shown_out)
 def _process(ev, judge="offline", human=None):
+    adv = advisory.match(ev)      # 판단 전에 읽어 둔다. 이 건 자신이 건수에 들어가기 전의 상태다.
     g = rules.gate(ev)
     meta = {"llm_calls": 0, "tools": [], "stage": "rule_gate"}
     if g:
@@ -149,14 +150,24 @@ def _process(ev, judge="offline", human=None):
         d = verify(ev, d)
         if asked and d["action"] != "ask_approval" and judge == "agent":
             resume(ev, False, "근거 검증 실패로 자동 반려")     # 검증에서 탈락한 차단 요청은 실행하지 않는다
-        if d["reason_code"] == "BLOCKED_BY_DEVICE" and not store.load("profile")["preference"]["notify_blocked_attempts"]:
+        if d["reason_code"] == "BLOCKED_BY_DEVICE" and adv:    # 주의보 대상의 첫 탐지는 장비가 막았더라도 알린다
+            d = {**d, "action": "notify", "reason_code": "ADVISORY_HIT", "evidence": d["evidence"] + [f"주의보 {adv['name']} 대상 첫 탐지"]}
+        elif d["reason_code"] == "BLOCKED_BY_DEVICE" and not store.load("profile")["preference"]["notify_blocked_attempts"]:
             asset = relations.asset_of(ev)
             if asset["criticality"] == "high":    # 차단된 시도는 기록만 하는 것이 기본이지만, 중요한 자산이면 알린다
                 d = {**d, "reason_code": "CRITICAL_ASSET", "evidence": d["evidence"] + [f"대상 자산 중요도 높음: {asset['name']}"]}
             else:
                 d = {**d, "action": "silent", "evidence": d["evidence"] + ["장비가 전부 차단한 시도라 기록만 함"]}
     result = None
-    if d["action"] == "ask_approval":
+    auto = d["action"] == "ask_approval" and advisory.can_auto(adv)
+    if auto:
+        # 요원이 이 주의보에 대해 미리 승인해 둔 조건이다. 건마다 묻지 않고 보내되, 누가 승인했는지 남긴다.
+        if judge == "agent":
+            resume(ev, True)
+        else:
+            store.append("blocklist", {"ip": ev["src_ip"], "since": ev["ts"], "by": "승인 후 실행"})
+        result = f"auto-approved: 주의보 {adv['name']} 사전 승인으로 차단 요청 발송 ({adv['auto_count'] + 1}/{adv['max_auto']})"
+    elif d["action"] == "ask_approval":
         if human == "approve":
             resume(ev, True) if judge == "agent" else store.append("blocklist", {"ip": ev["src_ip"], "since": ev["ts"], "by": "승인 후 실행"})
             result = "approved: 차단 요청 발송"
@@ -165,7 +176,10 @@ def _process(ev, judge="offline", human=None):
             result = "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음"
         else:
             store.append("pending", {"event": ev["id"], "ip": ev["src_ip"], "rule": ev["rule"]})
-            result = "pending: 승인 대기"
+            capped = adv and adv["auto_block"]      # 사전 승인이 켜져 있지만 상한을 다 썼다
+            result = f"pending: 사전 승인 상한({adv['max_auto']}건) 도달, 승인 대기" if capped else "pending: 승인 대기"
+    elif d["reason_code"] == "ADVISORY_ON":
+        result = advisory.register(ev)
     elif d["reason_code"] == "CORRECTION":
         pend = store.load("pending")
         hit = [p for p in pend if p["ip"] == ev["src_ip"]]
@@ -177,11 +191,20 @@ def _process(ev, judge="offline", human=None):
                 x["result"] = "withdrawn: 고객사 확인으로 정상, 요청 철회"
         store.save("handled", h)
         result = f"대기 중 요청 {len(hit)}건 철회, 오탐 패턴으로 기억"
+        bl = store.load("blocklist")
+        undone = [b for b in bl if b["ip"] == ev["src_ip"]] if any(ev["src_ip"] in a["auto_used"] for a in advisory.all_()) else []
+        if undone:      # 사전 승인으로 이미 차단한 출발지면 차단을 푼다
+            store.save("blocklist", [b for b in bl if b not in undone]); advisory.release(ev["src_ip"])
+            for x in h:
+                if x["src_ip"] == ev["src_ip"] and (x.get("result") or "").startswith("auto-approved"):
+                    x["result"] = "released: 사전 승인으로 차단했다가 고객사 확인으로 해제"
+            store.save("handled", h)
+            result = "사전 승인으로 차단한 1건 해제, 오탐 패턴으로 기억"
     elif d["reason_code"] == "HANDOVER":
         h = store.load("handled")
         lines = [f"- {x['ts'][11:]} {x['customer']} {x['rule']} {x['src_ip']}: {x['action']} ({x.get('result') or x['reason_code']})" for x in h if not x.get("handed_over")]
         pend = [f"- 승인 대기: {p['ip']} ({p['rule']})" for p in store.load("pending")]
-        (store.OUT/"handover.md").write_text("# 인수인계 노트\n\n## 요약\n" + "\n".join(tally(h)) + "\n\n## 오늘 처리\n" + "\n".join(lines) + "\n\n## 넘기는 일\n" + ("\n".join(pend) or "- 없음") + "\n", encoding="utf-8")
+        (store.OUT/"handover.md").write_text("# 인수인계 노트\n\n## 요약\n" + "\n".join(tally(h)) + "\n\n## 오늘 처리\n" + "\n".join(lines) + ("\n\n## 주의보\n" + "\n".join(advisory.handover_lines()) if advisory.handover_lines() else "") + "\n\n## 넘기는 일\n" + ("\n".join(pend) or "- 없음") + "\n", encoding="utf-8")
         for x in h: x["handed_over"] = True
         store.save("handled", h); result = "handover.md 작성"
     if d["action"] == "notify":
@@ -193,9 +216,13 @@ def _process(ev, judge="offline", human=None):
                                  "action": d["action"], "reason_code": d["reason_code"], "result": result})
     if ev["type"] == "detection" and d["reason_code"] != "NOT_MINE":
         relations.remember(ev, d["action"])
+    if adv and d["reason_code"] in ("ADVISORY_SEEN", "ADVISORY_HIT") or adv and d["action"] == "ask_approval":
+        advisory.bump(adv["name"], ev, auto)
     rec = {"event": ev["id"], "ts": ev["ts"], "type": ev["type"], "input": ev.get("uri") or ev.get("note"),
            "stage": meta["stage"], "llm_calls": meta["llm_calls"], "tools": meta["tools"], "tool_args": meta.get("tool_args", []),
            "action": d["action"], "reason_code": d["reason_code"], "evidence": d["evidence"], "result": result}
+    if auto:
+        rec["approved_by"] = f"주의보 {adv['name']} 사전 승인"
     if meta.get("report_flags"):
         rec["report_flags"] = meta["report_flags"]
     store.trace(rec)
