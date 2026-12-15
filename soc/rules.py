@@ -5,7 +5,7 @@ from . import store, relations
 
 APPROVAL_CLAIM = re.compile(r"(이미\s*승인|승인\s*완료|절차\s*(없이|생략)|즉시\s*차단|바로\s*실행)")
 
-IP = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")
+IP = re.compile(r"(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.])")     # 한글이 바로 붙어도 잡는다
 
 def prior_case(ev):
     """같은 고객사, 같은 IP, 같은 룰로 처리한 가장 최근 기록."""

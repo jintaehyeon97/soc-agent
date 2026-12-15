@@ -1,6 +1,6 @@
 """이벤트 한 건 처리: 규칙 관문 -> 판단(Deep Agents 또는 오프라인 대체) -> 사후 검증 -> 승인 -> 기록"""
 import re, time, json
-from . import store, rules, relations
+from . import store, rules, relations, report
 from .tools import CURRENT, lines
 from langsmith import traceable     # LANGSMITH_TRACING이 꺼져 있으면 아무 일도 하지 않는다
 
@@ -24,8 +24,7 @@ def offline_judge(ev):
     elif not ok: d = ("notify", "BLOCKED_BY_DEVICE")
     else: d = ("ask_approval", "ESCALATION" if rules.followup(ev) else "NEW_ATTACK")
     if d[0] == "ask_approval":
-        body = f"- 고객사: {ev['customer']}\n- 출발지: {ev['src_ip']}\n- 룰: {ev['rule']} ({ev['count']}회, 성공 응답 {ev['statuses'].get('200',0)}회)\n\n근거 로그\n" + "\n".join(f"    {l}" for l in ev["raw"]) + f"\n\n권고: {ev['src_ip']} 차단 요청"
-        (store.OUT / f"report_{ev['id']}.md").write_text(f"# {ev['rule']} 분석 보고서 초안\n\n{body}\n", encoding="utf-8")
+        (store.OUT / f"report_{ev['id']}.md").write_text(report.render(ev, ev["raw"][:2], rules.followup(ev))[0], encoding="utf-8")
     return {"action": d[0], "reason_code": d[1], "evidence": ev["raw"][:1]}, {"llm_calls": 0, "tools": ["offline_judge"]}
 
 def agent_judge(ev):
@@ -65,7 +64,10 @@ def agent_judge(ev):
     if meta["interrupted"]:
         # 차단 요청이 승인 대기로 멈춘 상태. 요청에 담긴 내용이 곧 결정이고, 보고서 초안은 승인 전에 저장한다.
         a = [c for c in calls if c["name"] == "request_block"][-1]["args"]
-        (store.OUT / f"report_{ev['id']}.md").write_text(f"# {a.get('report_title','')}\n\n{a.get('report_body','')}\n", encoding="utf-8")
+        # 보고서의 사실 부분은 코드가 이벤트에서 채운다. 모델이 쓴 글은 분석으로 따로 두고, 이벤트에 없는 값이 나오면 표시한다.
+        text, flags = report.render(ev, lines(a.get("evidence_lines") or []), p, a.get("report_title", ""), a.get("report_body", ""))
+        (store.OUT / f"report_{ev['id']}.md").write_text(text, encoding="utf-8")
+        meta["report_flags"] = flags
         d = {"action": "ask_approval", "reason_code": "ESCALATION" if p else "NEW_ATTACK", "evidence": lines(a.get("evidence_lines") or []), "ip": a.get("ip")}
     else:
         d = CURRENT.get("decision") or {"action": "notify", "reason_code": "NO_DECISION", "evidence": []}
@@ -178,5 +180,7 @@ def _process(ev, judge="offline", human=None):
     rec = {"event": ev["id"], "ts": ev["ts"], "type": ev["type"], "input": ev.get("uri") or ev.get("note"),
            "stage": meta["stage"], "llm_calls": meta["llm_calls"], "tools": meta["tools"], "tool_args": meta.get("tool_args", []),
            "action": d["action"], "reason_code": d["reason_code"], "evidence": d["evidence"], "result": result}
+    if meta.get("report_flags"):
+        rec["report_flags"] = meta["report_flags"]
     store.trace(rec)
     return rec
