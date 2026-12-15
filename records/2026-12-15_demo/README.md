@@ -3,7 +3,7 @@
 - 명령: `python run.py demo --judge agent`
 - 모델: `google_genai:gemini-3.5-flash-lite`
 - 패키지: deepagents==0.7.53, langgraph==1.3.3, langchain==1.7.0, langchain-google-genai==4.6.0
-- 코드: 커밋 `020aac4`
+- 코드: 커밋 `1c34c25`
 - 이벤트: `data/events/dev.json` 16건 (가상 데이터)
 - 정답과 일치: 16/16 (행동과 사유 기준)
 - 모델을 호출한 건: 6건, 규칙에서 끝난 건: 10건
