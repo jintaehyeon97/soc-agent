@@ -1,6 +1,6 @@
 """사용법
   python run.py demo                      핵심 장면 재생 (dev 16건, 사람의 승인·거절 포함)
-  python run.py eval --set test           정답과 비교해 정확도 출력
+  python run.py eval --set test           정답과 비교해 정확도 출력 (dev, test, rel, rel_test)
   python run.py personalize               사용자 설정을 바꾸면 같은 이벤트의 행동이 달라지는지 확인
   --judge agent                           Deep Agents로 판단 (SOC_MODEL과 API 키 필요). 기본은 offline
 """
@@ -48,6 +48,10 @@ def personalize(judge):
     one("담당 고객사에 가람은행 추가", lambda p: p["customers"].append("가람은행"), "E04")
     one("기본 설정", lambda p: None, "E07")
     one("선호 변경: 차단된 시도는 알리지 않음", lambda p: p["preference"].update(notify_blocked_attempts=False), "E07")
+    ev.update({e["id"]: e for e in load("rel")})
+    quiet = lambda p: p["preference"].update(notify_blocked_attempts=False)
+    one("같은 선호, 중요도 낮은 자산(상품 검색)", quiet, "R08")
+    one("같은 선호, 중요도 높은 자산(인증 API)", quiet, "R03")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize"])

@@ -1,0 +1,27 @@
+{
+  "_설명": "관제 요원이 머릿속으로 잇는 관계를 적어 둔 작은 도메인 모델. 개념은 이벤트, 출발지, 대상 자산, 룰, 공격 단계다.",
+  "relations": [
+    "이벤트 -출발지-> IP : 같은 IP에서 온 이벤트는 룰이 달라도 한 흐름으로 본다",
+    "이벤트 -대상-> 자산 : 요청 주소로 어느 자산을 노렸는지 정한다",
+    "자산 -중요도-> high | normal | low : 중요한 자산은 차단된 시도도 알린다",
+    "룰 -단계-> 정찰(1) | 침투 시도(2) | 실행(3) : 단계가 올라가면 상황이 나빠진 것이다"
+  ],
+  "stages": {"1": "정찰", "2": "침투 시도", "3": "실행"},
+  "rule_stage": {
+    "PORT_SCAN": 1, "ADMIN_ACCESS": 1,
+    "SQL_INJECTION": 2, "XSS": 2, "PATH_TRAVERSAL": 2, "BRUTE_FORCE": 2,
+    "CMD_INJECTION": 3
+  },
+  "assets": {
+    "누리통신": [
+      {"prefix": "/api/login", "name": "인증 API", "criticality": "high"},
+      {"prefix": "/pay", "name": "결제", "criticality": "high"},
+      {"prefix": "/board", "name": "게시판", "criticality": "low"}
+    ],
+    "한빛쇼핑": [
+      {"prefix": "/checkout", "name": "주문·결제", "criticality": "high"},
+      {"prefix": "/admin", "name": "관리자 화면", "criticality": "high"},
+      {"prefix": "/search", "name": "상품 검색", "criticality": "low"}
+    ]
+  }
+}

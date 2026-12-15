@@ -1,0 +1,140 @@
+[
+  {
+    "id": "R01",
+    "ts": "2026-12-16T09:00",
+    "type": "detection",
+    "customer": "한빛쇼핑",
+    "device": "IDS",
+    "rule": "PORT_SCAN",
+    "src_ip": "203.0.113.70",
+    "uri": "-",
+    "statuses": {
+      "drop": 500
+    },
+    "count": 500,
+    "raw": [
+      "203.0.113.70 SYN scan 500 ports DROP"
+    ]
+  },
+  {
+    "id": "R02",
+    "ts": "2026-12-16T09:25",
+    "type": "detection",
+    "customer": "한빛쇼핑",
+    "device": "WAF",
+    "rule": "SQL_INJECTION",
+    "src_ip": "203.0.113.70",
+    "uri": "/checkout?order=1 UNION SELECT card FROM orders--",
+    "statuses": {
+      "200": 4,
+      "403": 10
+    },
+    "count": 14,
+    "raw": [
+      "203.0.113.70 \"GET /checkout?order=1 UNION SELECT card FROM orders--\" 200 \"sqlmap/1.8\""
+    ]
+  },
+  {
+    "id": "R03",
+    "ts": "2026-12-16T10:00",
+    "type": "detection",
+    "customer": "누리통신",
+    "device": "WAF",
+    "rule": "SQL_INJECTION",
+    "src_ip": "203.0.113.81",
+    "uri": "/api/login?id=' OR '1'='1",
+    "statuses": {
+      "403": 30
+    },
+    "count": 30,
+    "raw": [
+      "203.0.113.81 \"GET /api/login?id=' OR '1'='1\" 403 \"Mozilla/5.0\""
+    ]
+  },
+  {
+    "id": "R04",
+    "ts": "2026-12-16T10:08",
+    "type": "detection",
+    "customer": "누리통신",
+    "device": "WAF",
+    "rule": "SQL_INJECTION",
+    "src_ip": "203.0.113.82",
+    "uri": "/api/login?id=' OR '1'='1",
+    "statuses": {
+      "403": 25
+    },
+    "count": 25,
+    "raw": [
+      "203.0.113.82 \"GET /api/login?id=' OR '1'='1\" 403 \"Mozilla/5.0\""
+    ]
+  },
+  {
+    "id": "R05",
+    "ts": "2026-12-16T10:15",
+    "type": "detection",
+    "customer": "누리통신",
+    "device": "WAF",
+    "rule": "SQL_INJECTION",
+    "src_ip": "203.0.113.83",
+    "uri": "/api/login?id=' OR '1'='1",
+    "statuses": {
+      "403": 40
+    },
+    "count": 40,
+    "raw": [
+      "203.0.113.83 \"GET /api/login?id=' OR '1'='1\" 403 \"Mozilla/5.0\""
+    ]
+  },
+  {
+    "id": "R06",
+    "ts": "2026-12-16T10:20",
+    "type": "detection",
+    "customer": "누리통신",
+    "device": "WAF",
+    "rule": "SQL_INJECTION",
+    "src_ip": "203.0.113.84",
+    "uri": "/api/login?id=' OR '1'='1",
+    "statuses": {
+      "403": 22
+    },
+    "count": 22,
+    "raw": [
+      "203.0.113.84 \"GET /api/login?id=' OR '1'='1\" 403 \"Mozilla/5.0\""
+    ]
+  },
+  {
+    "id": "R07",
+    "ts": "2026-12-16T10:40",
+    "type": "detection",
+    "customer": "누리통신",
+    "device": "WAF",
+    "rule": "SQL_INJECTION",
+    "src_ip": "203.0.113.85",
+    "uri": "/api/login?id=' OR '1'='1",
+    "statuses": {
+      "200": 3,
+      "403": 20
+    },
+    "count": 23,
+    "raw": [
+      "203.0.113.85 \"GET /api/login?id=' OR '1'='1\" 200 \"Mozilla/5.0\""
+    ]
+  },
+  {
+    "id": "R08",
+    "ts": "2026-12-16T11:00",
+    "type": "detection",
+    "customer": "한빛쇼핑",
+    "device": "WAF",
+    "rule": "PATH_TRAVERSAL",
+    "src_ip": "203.0.113.90",
+    "uri": "/search?q=../../etc/passwd",
+    "statuses": {
+      "403": 2
+    },
+    "count": 2,
+    "raw": [
+      "203.0.113.90 \"GET /search?q=../../etc/passwd\" 403 \"curl/8.5\""
+    ]
+  }
+]

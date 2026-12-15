@@ -34,6 +34,20 @@ Deep Agents로 판단하려면 모델을 정하고 `--judge agent`를 붙인다.
 | cancel | 정정이 오면 대기 중 요청 철회, 오탐 패턴으로 기억 |
 | prepare | 교대 시각에 인수인계 노트 작성 |
 
+## 이벤트를 이어 보기 (작은 도메인 모델)
+
+`data/ontology.json`에 출발지, 대상 자산, 공격 단계의 관계를 적어 두고 `soc/relations.py`가 이를 따라간다.
+
+| 관계 | 달라지는 판단 |
+|---|---|
+| 같은 출발지의 다른 탐지 | 정찰 뒤 침투처럼 단계가 올라가면 처음 보는 공격이 아니라 상황 악화(ESCALATION)로 본다 |
+| 같은 자산을 노린 다른 출발지 | 두 번째는 침묵, 세 곳으로 늘면 한 번 알리고(DISTRIBUTED), 그 뒤는 다시 침묵 |
+| 자산의 중요도 | 차단된 시도를 알리지 않는 선호여도 중요한 자산이면 알린다(CRITICAL_ASSET) |
+
+    python run.py eval --set rel                 # 관계가 필요한 이벤트 8건
+    set SOC_NO_RELATIONS=1                        # 관계를 끄고 같은 평가를 돌려 비교
+    python run.py eval --set rel
+
 ## 지금 상태와 한계
 
 - `--judge offline`은 키 없이 재현하려고 둔 단순 규칙 판단기다. 정답과 같은 사람이 만들었으므로

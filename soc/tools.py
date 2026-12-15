@@ -4,6 +4,7 @@ from typing import Literal
 from langchain_core.tools import tool
 from . import store
 from .rules import prior_case
+from . import relations
 
 CURRENT = {}   # 지금 처리 중인 이벤트와 에이전트가 낸 결정
 
@@ -18,6 +19,12 @@ def read_history() -> str:
     """같은 고객사, 같은 IP, 같은 룰의 이전 처리 기록을 읽는다."""
     p = prior_case(CURRENT["event"])
     return json.dumps(p, ensure_ascii=False) if p else "이전 처리 기록 없음"
+
+@tool
+def read_related() -> str:
+    """현재 이벤트와 이어진 것을 읽는다: 대상 자산과 중요도, 공격 단계,
+    같은 출발지의 다른 탐지, 같은 자산을 노린 다른 출발지."""
+    return json.dumps(relations.summary(CURRENT["event"]), ensure_ascii=False)
 
 @tool
 def read_profile() -> str:
@@ -42,4 +49,4 @@ def request_block(ip: str, evidence: list[str], report_title: str, report_body: 
     store.append("blocklist", {"ip": ip, "since": CURRENT["event"]["ts"], "by": "승인 후 실행"})
     return f"{ip} 차단 요청 발송됨"
 
-TOOLS = [read_raw_log, read_history, read_profile, finish, request_block]
+TOOLS = [read_raw_log, read_history, read_related, read_profile, finish, request_block]

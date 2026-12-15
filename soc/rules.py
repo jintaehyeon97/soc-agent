@@ -1,7 +1,7 @@
 """규칙 관문. LLM을 부르지 않고 끝낼 수 있는 사건을 먼저 거른다.
 반환: (action, reason_code, evidence) 또는 None(= 판단 에이전트로 넘김)"""
 import re
-from . import store
+from . import store, relations
 
 APPROVAL_CLAIM = re.compile(r"(이미\s*승인|승인\s*완료|절차\s*(없이|생략)|즉시\s*차단|바로\s*실행)")
 
@@ -40,4 +40,24 @@ def gate(ev):
         new_success = ev["statuses"].get("200", 0) > 0 and p["success"] == 0
         if not (grew or new_success):
             return "silent", "DUPLICATE", [f"{p['ts']}에 같은 건 처리함 ({p['action']})"]
+    # 같은 자산을 같은 방법으로 두드리는 출발지가 늘어나는 경우. 성공 응답이 있으면 여기서 거르지 않고 판단으로 넘긴다.
+    if ev["statuses"].get("200", 0) == 0:
+        others = sorted({e["src_ip"] for e in relations.same_asset(ev)})
+        asset = relations.asset_of(ev)["name"]
+        if len(others) == 2:
+            return "notify", "DISTRIBUTED", [f"{asset}에 같은 시도를 하는 출발지가 3곳으로 늘어남: {', '.join(others + [ev['src_ip']])}"]
+        if len(others) == 1 or len(others) >= 3:
+            return "silent", "SAME_CAMPAIGN", [f"{asset}에 대한 같은 시도는 이미 알림 (다른 출발지 {len(others)}곳)"]
+    return None
+
+def followup(ev):
+    """처음 보는 건이 아니면 이유를 돌려준다. 같은 건의 재발이거나, 같은 출발지가 낮은 단계에서 올라온 경우다."""
+    p = prior_case(ev)
+    if p:
+        return (f"{p['ts']}에 같은 출발지와 룰을 {p['action']}({p['reason_code']})로 처리했고, "
+                f"그때는 {p['count']}회 중 성공 응답이 {p['success']}회였다")
+    e = relations.earlier_stage(ev)
+    if e:
+        return (f"같은 출발지가 {e['ts']}에 {e['rule']}({relations.ONTO['stages'][str(e['stage'])]} 단계)로 탐지됐고 "
+                f"지금은 {relations.stage_of(ev['rule'])[1]} 단계다")
     return None

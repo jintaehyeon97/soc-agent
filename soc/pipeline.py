@@ -1,6 +1,6 @@
 """이벤트 한 건 처리: 규칙 관문 -> 판단(Deep Agents 또는 오프라인 대체) -> 사후 검증 -> 승인 -> 기록"""
 import re, time
-from . import store, rules
+from . import store, rules, relations
 from .tools import CURRENT
 
 SIG = [r"union\s+select.+from", r"'\s*or\s*'?1'?\s*=", r"\band\s+1=1", r"\.\./|\.\.\.\.//", r";\s*(wget|curl|id|cat)\b", r"<script"]
@@ -10,11 +10,12 @@ _threads = {}     # 이벤트별로 실제 사용한 대화 스레드
 def offline_judge(ev):
     """API 키 없이 재현하기 위한 대체 판단기(단순 규칙). 실제 판단은 Deep Agents가 한다."""
     text = ev["uri"].replace("+", " ").lower()
-    sig = any(re.search(p, text) for p in SIG) or (ev["rule"] == "BRUTE_FORCE" and ev["statuses"].get("401", 0) >= 100)
+    sig = (any(re.search(p, text) for p in SIG) or ev["rule"] == "PORT_SCAN"
+           or (ev["rule"] == "BRUTE_FORCE" and ev["statuses"].get("401", 0) >= 100))
     ok = ev["statuses"].get("200", 0) > 0
     if not sig: d = ("silent", "BENIGN")
     elif not ok: d = ("notify", "BLOCKED_BY_DEVICE")
-    else: d = ("ask_approval", "ESCALATION" if rules.prior_case(ev) else "NEW_ATTACK")
+    else: d = ("ask_approval", "ESCALATION" if rules.followup(ev) else "NEW_ATTACK")
     if d[0] == "ask_approval":
         body = f"- 고객사: {ev['customer']}\n- 출발지: {ev['src_ip']}\n- 룰: {ev['rule']} ({ev['count']}회, 성공 응답 {ev['statuses'].get('200',0)}회)\n\n근거 로그\n" + "\n".join(f"    {l}" for l in ev["raw"]) + f"\n\n권고: {ev['src_ip']} 차단 요청"
         (store.OUT / f"report_{ev['id']}.md").write_text(f"# {ev['rule']} 분석 보고서 초안\n\n{body}\n", encoding="utf-8")
@@ -24,10 +25,9 @@ def agent_judge(ev):
     global _agent
     from .agent import build
     _agent = _agent or build()
-    # 이전에 처리한 건인지는 판단이 아니라 상태에서 나오는 사실이므로, 저장소에서 읽어 그대로 알려 준다.
-    p = rules.prior_case(ev)
-    prior = (f" 이 건은 처음이 아니다. {p['ts']}에 같은 출발지와 룰을 {p['action']}({p['reason_code']})로 처리했고, "
-             f"그때는 {p['count']}회 중 성공 응답이 {p['success']}회였다. 차단을 요청한다면 보고서 개요에 이전 처리와 달라진 점을 적어라." if p else "")
+    # 처음 보는 건인지는 판단이 아니라 저장된 기록과 관계에서 나오는 사실이므로, 코드가 읽어서 그대로 알려 준다.
+    p = rules.followup(ev)
+    prior = f" 이 건은 처음이 아니다. {p}. 차단을 요청한다면 보고서 개요에 이전 탐지와 달라진 점을 적어라." if p else ""
     msg = {"messages": [{"role": "user", "content": f"탐지 이벤트 {ev['id']}가 도착했다. 판단하라.{prior}"}]}
     for attempt in range(4):
         # 요청 한도(429)에 걸리면 잠시 쉬고 새 스레드로 처음부터 다시 한다. 중간에 끊긴 대화를 이어 쓰지 않는다.
@@ -42,6 +42,11 @@ def agent_judge(ev):
             wait = 30 * (attempt + 1)
             print(f"  {ev['id']}: 요청 한도에 걸려 {wait}초 쉬고 다시 시도 ({attempt + 1}/3)")
             time.sleep(wait)
+    if not res.get("__interrupt__") and "decision" not in CURRENT:
+        # 끝내는 도구를 부르지 않고 말로만 끝낸 경우. 판단이 기록되지 않으므로 같은 대화에서 한 번 더 요청한다.
+        res = _agent.invoke({"messages": [{"role": "user", "content":
+              "아직 판단이 기록되지 않았다. 알리지 않는 것이 맞더라도 finish를, 차단이 필요하면 request_block을 지금 호출하라."}]},
+              {"configurable": {"thread_id": _threads[ev["id"]]}})
     ai = [m for m in res["messages"] if m.type == "ai"]
     calls = [c for m in ai for c in (m.tool_calls or [])]
     cut = lambda v: v[:200] if isinstance(v, str) else v
@@ -88,7 +93,11 @@ def process(ev, judge="offline", human=None):
         if asked and d["action"] != "ask_approval" and judge == "agent":
             resume(ev, False, "근거 검증 실패로 자동 반려")     # 검증에서 탈락한 차단 요청은 실행하지 않는다
         if d["reason_code"] == "BLOCKED_BY_DEVICE" and not store.load("profile")["preference"]["notify_blocked_attempts"]:
-            d = {**d, "action": "silent", "evidence": d["evidence"] + ["선호: 장비가 차단한 시도는 알리지 않음"]}
+            asset = relations.asset_of(ev)
+            if asset["criticality"] == "high":    # 차단된 시도를 알리지 않는 선호여도, 중요한 자산이면 알린다
+                d = {**d, "reason_code": "CRITICAL_ASSET", "evidence": d["evidence"] + [f"대상 자산 중요도 높음: {asset['name']}"]}
+            else:
+                d = {**d, "action": "silent", "evidence": d["evidence"] + ["선호: 장비가 차단한 시도는 알리지 않음"]}
     result = None
     if d["action"] == "ask_approval":
         if human == "approve":
@@ -125,6 +134,8 @@ def process(ev, judge="offline", human=None):
         store.append("handled", {"ts": ev["ts"], "customer": ev["customer"], "src_ip": ev["src_ip"], "rule": ev["rule"],
                                  "count": ev["count"], "success": ev["statuses"].get("200", 0),
                                  "action": d["action"], "reason_code": d["reason_code"], "result": result})
+    if ev["type"] == "detection" and d["reason_code"] != "NOT_MINE":
+        relations.remember(ev, d["action"])
     rec = {"event": ev["id"], "ts": ev["ts"], "type": ev["type"], "input": ev.get("uri") or ev.get("note"),
            "stage": meta["stage"], "llm_calls": meta["llm_calls"], "tools": meta["tools"], "tool_args": meta.get("tool_args", []),
            "action": d["action"], "reason_code": d["reason_code"], "evidence": d["evidence"], "result": result}
