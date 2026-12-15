@@ -36,7 +36,7 @@ R08 silent       BLOCKED_BY_DEVICE      llm=3      중요도 낮은 자산, 차�
 ## 구조
 
 ```mermaid
-flowchart LR
+flowchart TD
     E[이벤트] --> G{규칙 관문<br/>LLM 0회}
     G -->|담당 밖 · 차단됨<br/>오탐 이력 · 중복| S[침묵<br/>사유 기록]
     G -->|판단 필요| A[판단 에이전트<br/>Deep Agents]
