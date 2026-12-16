@@ -7,7 +7,7 @@
   python run.py live                      요원이 직접 답하는 실행. 차단 요청마다 멈춰서 승인, 거절, 보류를 묻는다
   --judge agent                           Deep Agents로 판단 (SOC_MODEL과 API 키 필요). 기본은 offline
 """
-import argparse, json, os, pathlib, sys
+import argparse, json, os, pathlib, sys, time
 from soc import store, pipeline
 D = pathlib.Path(__file__).parent / "data/events"
 load = lambda n: json.loads((D/f"{n}.json").read_text(encoding="utf-8"))
@@ -63,12 +63,18 @@ def simulate(name, judge, votes=0, min_agreement=0.0):
     votes를 주면 통하지 않았다고 분류한 건을 그만큼 다시 묻고 일치도를 기록한다."""
     store.reset()
     prof = store.load("profile"); prof["preference"].update(votes=votes, min_agreement=min_agreement); store.save("profile", prof)
-    truth, rows = load(f"{name}_truth"), []
-    for ev in load(name):
+    truth, rows, evs, t0 = load(f"{name}_truth"), [], load(name), time.time()
+    for i, ev in enumerate(evs, 1):
         try:
             rows.append(pipeline.process(ev, judge, None))
+        except KeyboardInterrupt:      # Ctrl+C로 멈춰도 여기까지의 결과는 남긴다
+            print(f"\n{ev['id']}에서 멈춤. 여기까지의 결과만 저장한다."); break
         except Exception as e:
             m = str(e); print(f"{ev['id']}에서 중단: {type(e).__name__}: {m[:300]}"); break
+        if judge == "agent" and (i % 10 == 0 or i == len(evs)):
+            el = time.time() - t0; left = el / i * (len(evs) - i)
+            calls = sum(r["llm_calls"] for r in rows)
+            print(f"  {i:>3}/{len(evs)}건 · {el / 60:4.1f}분 지남 · 남은 시간 약 {left / 60:.0f}분 · 모델 호출 {calls}회 · 요원에게 간 것 {sum(r['action'] in ('notify', 'ask_approval') for r in rows)}건", flush=True)
     keep = pathlib.Path(__file__).parent / "records/sim"; keep.mkdir(parents=True, exist_ok=True)
     tag = f"{name}_{judge}" + (f"_v{votes}" if votes else "") + (f"_m{min_agreement}" if min_agreement else "")
     (keep / f"{tag}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")     # outputs/는 다음 실행에서 지워지므로 따로 둔다
