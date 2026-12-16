@@ -114,8 +114,8 @@ def tally(handled):
     out = [f"- 받은 이벤트 {len(recs)}건: " + ", ".join(parts)]
     ref = [r for r in recs if r.get("level") == "참고"]
     if ref:
-        ca, lg = sum(r["reason_code"] == "CRITICAL_ASSET" for r in ref), sum(r["reason_code"] == "LOGIN_RETRY" for r in ref)
-        out.append(f"- 알림 중 참고 {len(ref)}건: " + ", ".join(x for x in (f"중요 자산 대상 차단된 시도 {ca}건" if ca else "", f"로그인 실패 뒤 정상 로그인 {lg}건" if lg else "") if x))
+        ca, lg, rj = (sum(r["reason_code"] == c for r in ref) for c in ("CRITICAL_ASSET", "LOGIN_RETRY", "REJECTED_PATTERN"))
+        out.append(f"- 알림 중 참고 {len(ref)}건: " + ", ".join(x for x in (f"중요 자산 대상 차단된 시도 {ca}건" if ca else "", f"로그인 실패 뒤 정상 로그인 {lg}건" if lg else "", f"전에 거절한 것과 같은 요청 {rj}건" if rj else "") if x))
     asked = [x.get("result") or "" for x in handled if not x.get("handed_over") and x["action"] == "ask_approval"]
     kinds = (("approved", "승인 후 발송"), ("auto-approved", "사전 승인으로 발송"), ("released", "사전 승인 차단 후 해제"), ("rejected", "거절"), ("withdrawn", "고객사 확인으로 철회"), ("pending", "승인 대기"))
     done = [f"{name} {sum(1 for r in asked if r.startswith(k))}건" for k, name in kinds if any(r.startswith(k) for r in asked)]
@@ -169,6 +169,17 @@ def _process(ev, judge="offline", human=None):
         d = verify(ev, d)
         if asked and d["action"] != "ask_approval" and judge == "agent":
             resume(ev, False, "근거 검증 실패로 자동 반려")     # 검증에서 탈락한 차단 요청은 실행하지 않는다
+        like = rules.rejected_like(ev) if d["action"] == "ask_approval" else None
+        if like and like[0] == "same":
+            # 요원이 정상이라고 거절한 요청과 글자까지 같다. 차단 요청을 내리고 참고 알림으로 바꾼다. 조용히 넘기지는 않는다.
+            if judge == "agent": resume(ev, False, "요원이 정상으로 거절한 요청과 같아 차단 요청을 내림")
+            d = {"action": "notify", "reason_code": "REJECTED_PATTERN",
+                 "evidence": d["evidence"] + [f"{like[1]['since'][11:]}에 정상 요청이라고 거절한 {like[1]['source']}와 같은 요청. 차단 요청 대신 참고로 알림"]}
+            meta["level"] = "참고"
+        elif like:
+            # 경로와 파라미터 이름만 같다. 값이 다르면 공격일 수 있으므로 요청은 그대로 올리고 참고할 내용만 붙인다.
+            d = {**d, "evidence": d["evidence"] + [f"참고: {like[1]['since'][11:]}에 정상 요청이라고 거절한 {like[1]['source']}와 경로와 파라미터가 같음 ({like[1]['shape']}). 값은 다름"]}
+            meta["similar_to"] = like[1]["source"]
         pref = store.load("profile")["preference"]
         odd = [f"{k} {v}건" for k, v in rules.passed(ev).items()]
         lf = rules.login_fails(ev)
@@ -211,9 +222,11 @@ def _process(ev, judge="offline", human=None):
         if human == "approve":
             resume(ev, True) if by_agent else store.append("blocklist", {"ip": ev["src_ip"], "since": ev["ts"], "by": "승인 후 실행"})
             result = "approved: 차단 요청 발송"
-        elif human == "reject":
+        elif human in ("reject", "reject_fp"):
             if by_agent: resume(ev, False)
             result = "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음"
+            if human == "reject_fp" and rules.remember_reject(ev):      # 요원이 정상 요청이라고 한 경우에만 기억한다
+                result = "rejected: 정상 요청으로 기억함, 같은 요청은 참고로 알림"
         else:
             store.append("pending", {"event": ev["id"], "ip": ev["src_ip"], "rule": ev["rule"]})
             capped = adv and adv["auto_block"]      # 사전 승인이 켜져 있지만 상한을 다 썼다
@@ -269,6 +282,8 @@ def _process(ev, judge="offline", human=None):
         rec["level"] = meta["level"]
     if inside:
         rec["internal"] = True
+    if meta.get("similar_to"):
+        rec["similar_to"] = meta["similar_to"]
     if auto:
         rec["approved_by"] = f"주의보 {adv['name']} 사전 승인"
     if meta.get("report_flags"):

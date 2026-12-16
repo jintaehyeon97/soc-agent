@@ -1,6 +1,7 @@
 """규칙 관문. LLM을 부르지 않고 끝낼 수 있는 사건을 먼저 거른다.
 반환: (action, reason_code, evidence) 또는 None(= 판단 에이전트로 넘김)"""
-import re, ipaddress
+import re, ipaddress, datetime as dt
+from urllib.parse import unquote_plus
 from . import store, relations, advisory
 
 APPROVAL_CLAIM = re.compile(r"(이미\s*승인|승인\s*완료|절차\s*(없이|생략)|즉시\s*차단|바로\s*실행)")
@@ -24,6 +25,29 @@ def login_fails(ev):
     """로그인 실패 횟수와 요원이 정한 기준. 로그인 탐지가 아니면 None."""
     if ev.get("rule") != "BRUTE_FORCE": return None
     return ev["statuses"].get("401", 0), store.load("profile")["preference"].get("login_fail_limit", 5)
+
+def shape(ev):
+    """요청의 모양: 경로와 파라미터 이름. 값은 뺀다. 질의가 없는 요청은 모양으로 구분할 수 없어 None이다."""
+    path, _, q = (ev.get("uri") or "").partition("?")
+    names = sorted(p.split("=")[0] for p in q.split("&") if p)
+    return f"{path}?{'&'.join(names)}" if names else None
+
+def remember_reject(ev):
+    """요원이 정상 요청이라고 거절한 차단 요청을 기억한다. 설정에서 끌 수 있고, 기간이 지나면 쓰지 않는다."""
+    pref = store.load("profile")["preference"]
+    if not pref.get("learn_rejects", True) or not shape(ev): return False
+    until = (dt.datetime.fromisoformat(ev["ts"]) + dt.timedelta(days=pref.get("reject_memory_days", 7))).isoformat(timespec="minutes")
+    store.append("rejected_patterns", {"customer": ev["customer"], "rule": ev["rule"], "shape": shape(ev), "request": unquote_plus(ev["uri"]),
+                                       "src_ip": ev["src_ip"], "since": ev["ts"], "until": until, "source": ev["id"]})
+    return True
+
+def rejected_like(ev):
+    """전에 거절한 요청과 닮았는가. 요청이 글자까지 같으면 "same", 경로와 파라미터 이름만 같으면 "shape"."""
+    if not store.load("profile")["preference"].get("learn_rejects", True): return None
+    live = [p for p in store.load("rejected_patterns")
+            if (p["customer"], p["rule"], p["shape"]) == (ev["customer"], ev["rule"], shape(ev)) and ev["ts"] <= p["until"]]
+    same = [p for p in live if p["request"] == unquote_plus(ev["uri"])]
+    return ("same", same[-1]) if same else ("shape", live[-1]) if live else None
 
 def prior_case(ev):
     """같은 고객사, 같은 IP, 같은 룰로 처리한 가장 최근 기록."""

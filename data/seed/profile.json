@@ -14,6 +14,8 @@
     "chain_minutes": 120,
     "growth_factor": 5,
     "login_fail_limit": 5,
+    "learn_rejects": true,
+    "reject_memory_days": 7,
     "votes": 0,
     "min_agreement": 0
   }

@@ -8,7 +8,7 @@ def reset():
     for d in (STATE, OUT):
         shutil.rmtree(d, ignore_errors=True); d.mkdir(parents=True)
     for f in SEED.glob("*.json"): shutil.copy(f, STATE/f.name)
-    save("pending", []); save("events_seen", [])
+    save("pending", []); save("events_seen", []); save("rejected_patterns", [])
 
 def load(name): return json.loads((STATE/f"{name}.json").read_text(encoding="utf-8"))
 def save(name, obj): (STATE/f"{name}.json").write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -42,7 +42,10 @@ def ask(ev, d):
     for l in d["evidence"][:2]: print(f"  │ 근거 {l}")
     if pipeline.rules.internal(ev): print("  │ 주의 내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것")
     print(f"  └ 보고서 초안: {store.OUT / ('report_' + ev['id'] + '.md')}")
-    return {"a": "approve", "r": "reject"}.get(say("  승인(a) / 거절(r) / 보류(p) > ")[:1])
+    ans = {"a": "approve", "r": "reject"}.get(say("  승인(a) / 거절(r) / 보류(p) > ")[:1])
+    if ans == "reject" and pipeline.rules.shape(ev) and say("  정상 요청이라서 거절했나요? 같은 요청이 또 오면 참고로만 알립니다 (y/n) > ")[:1] == "y":
+        ans = "reject_fp"
+    return ans
 
 def live(name, judge):
     """요원이 직접 답하는 실행. 주의보 등록과 사전 승인도 요원이 정한다."""
@@ -59,23 +62,28 @@ def live(name, judge):
         print(f"{ev['ts'][11:]} {r['event']} {names[r['action']]:<6}{r['reason_code']:<23}{r['result'] or why[:70]}")
     print(f"\n결과물: {store.OUT}")
 
-def simulate(name, judge, votes=0, min_agreement=0.0, resume=False):
+def simulate(name, judge, votes=0, min_agreement=0.0, resume=False, analyst=None, learn=True, carry=False):
     """생성기가 만든 하루치 이벤트를 처리하고, 생성기가 아는 정체와 비교한다. 승인은 하지 않고 대기로 둔다.
     votes를 주면 통하지 않았다고 분류한 건을 그만큼 다시 묻고 일치도를 기록한다."""
     keep = pathlib.Path(__file__).parent / "records/sim"; keep.mkdir(parents=True, exist_ok=True)
-    tag = f"{name}_{judge}" + (f"_v{votes}" if votes else "") + (f"_m{min_agreement}" if min_agreement else "")
+    tag = f"{name}_{judge}" + (f"_v{votes}" if votes else "") + (f"_m{min_agreement}" if min_agreement else "") + (f"_{analyst}" if analyst else "") + ("" if learn else "_nolearn") + ("_carry" if carry else "")
     truth, rows, evs, t0 = load(f"{name}_truth"), [], load(name), time.time()
     if resume and (keep / f"{tag}.json").exists():      # 멈춘 곳부터 잇는다. state/도 멈춘 때 그대로여야 한다
         rows = json.loads((keep / f"{tag}.json").read_text(encoding="utf-8"))
         print(f"  앞서 처리한 {len(rows)}건은 그대로 두고 {evs[len(rows)]['id'] if len(rows) < len(evs) else '끝'}부터 이어서 한다")
     else:
-        store.reset()
-        prof = store.load("profile"); prof["preference"].update(votes=votes, min_agreement=min_agreement); store.save("profile", prof)
+        kept = store.load("rejected_patterns") if carry and (store.STATE / "rejected_patterns.json").exists() else []
+        store.reset(); store.save("rejected_patterns", kept)      # 앞선 날에 거절해서 기억한 요청을 이어받는 경우
+        if kept: print(f"  앞선 실행에서 기억한 요청 {len(kept)}건을 이어받음")
+        prof = store.load("profile"); prof["preference"].update(votes=votes, min_agreement=min_agreement, learn_rejects=learn); store.save("profile", prof)
+    # 정답을 아는 요원: 차단할 일이면 승인하고 아니면 거절한다. 거절을 기억하는 기능을 재려고 쓴다.
+    verdict = {"exploited": "approve", "persistent": "approve", "benign": "reject_fp"}      # 막힌 시도는 거절하되 정상 요청으로 기억하지는 않는다
+    human = (lambda ev, d: verdict.get(truth[ev["id"]]["kind"], "reject")) if analyst == "oracle" else None
     done = len(rows)
     for i, ev in enumerate(evs, 1):
         if i <= done: continue
         try:
-            rows.append(pipeline.process(ev, judge, None))
+            rows.append(pipeline.process(ev, judge, human))
         except KeyboardInterrupt:      # Ctrl+C로 멈춰도 여기까지의 결과는 남긴다
             print(f"\n{ev['id']}에서 멈춤. 여기까지의 결과만 저장한다."); break
         except Exception as e:
@@ -108,6 +116,13 @@ def report_sim(rows, truth, title):
         print(f"  내부 출발지의 공격 {len(ins)}건 중 차단 요청 {sum(r['action'] == 'ask_approval' for r in ins)}건, 확인 표시가 붙은 것 {sum(bool(r.get('internal')) for r in ins)}건")
     wrong = [r for r in shown if r["action"] == "ask_approval" and T(r)["kind"] not in ("exploited", "persistent")]
     print(f"  차단 요청 중 차단할 일이 아닌 것 {len(wrong)}건")
+    rj = [r for r in rows if r["reason_code"] == "REJECTED_PATTERN"]
+    if rj:
+        real = [r for r in rj if T(r)["kind"] in ("exploited", "persistent")]
+        print(f"  정상이라고 거절한 것과 같은 요청이라 참고로 낮춘 것 {len(rj)}건, 그중 실제로는 차단할 일이었던 것 {len(real)}건 {[r['event'] for r in real] if real else ''}")
+    sim_ = [r for r in rows if r.get("similar_to")]
+    if sim_:
+        print(f"  거절한 것과 경로와 파라미터만 같아 차단 요청을 그대로 올린 것 {len(sim_)}건, 그중 실제로 차단할 일이었던 것 {sum(T(r)['kind'] in ('exploited', 'persistent') for r in sim_)}건")
     extra = [r for r in shown if T(r)["kind"] not in ("exploited", "persistent") and r.get("level") != "참고"]
     by = {}
     for r in extra: by[T(r)["nature"]] = by.get(T(r)["nature"], 0) + 1
@@ -156,9 +171,13 @@ def personalize(judge):
     one("기본 설정, 중요도 높은 자산(인증 API)", lambda p: None, "R03")
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize", "live", "sim"])
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize", "live", "sim", "patterns"])
     ap.add_argument("--set", default="dev"); ap.add_argument("--judge", default="offline", choices=["offline", "agent"])
     ap.add_argument("--votes", type=int, default=0, help="sim에서 통하지 않았다고 분류한 건을 다시 묻는 횟수")
+    ap.add_argument("--clear", action="store_true", help="patterns에서 기억한 요청을 모두 지움")
+    ap.add_argument("--analyst", choices=["oracle"], help="sim에서 정답을 아는 요원이 승인과 거절을 한다. 없으면 전부 승인 대기")
+    ap.add_argument("--carry", action="store_true", help="앞선 sim 실행에서 기억한 거절을 이어받음 (여러 날을 이어서 볼 때)")
+    ap.add_argument("--no-learn", action="store_true", help="거절한 요청을 기억하지 않음 (비교용)")
     ap.add_argument("--resume", action="store_true", help="sim을 멈춘 곳부터 이어서 한다")
     ap.add_argument("--min-agreement", type=float, default=0.0, help="일치도가 이보다 낮으면 요원에게 넘김")
     a = ap.parse_args()
@@ -170,5 +189,10 @@ if __name__ == "__main__":
     if a.cmd == "demo": replay(a.set, a.judge); print(f"\n결과물: {store.OUT}")
     elif a.cmd == "eval": evaluate(a.set, a.judge)
     elif a.cmd == "live": live(a.set, a.judge)
-    elif a.cmd == "sim": simulate(a.set, a.judge, a.votes, a.min_agreement, a.resume)
+    elif a.cmd == "patterns":      # 거절해서 기억한 요청을 보여 준다. --clear를 주면 지운다
+        ps = store.load("rejected_patterns")
+        for p in ps: print(f"  {p['since']} {p['customer']} {p['rule']} {p['request']}  ({p['until']}까지)")
+        print(f"기억한 요청 {len(ps)}건" + (", 모두 지움" if a.clear and ps else ""))
+        if a.clear: store.save("rejected_patterns", [])
+    elif a.cmd == "sim": simulate(a.set, a.judge, a.votes, a.min_agreement, a.resume, a.analyst, not a.no_learn, a.carry)
     else: personalize(a.judge)

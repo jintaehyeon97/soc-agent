@@ -304,3 +304,45 @@ def test_third_generator_makes_the_hard_cases():
     st = lambda n: [e["statuses"] for e in ev if tr[e["id"]]["nature"] == n]
     assert st("blocked:error_page") and all(set(x) == {"200"} for x in st("blocked:error_page"))
     assert st("blocked:odd") and all(set(x) & {"302", "500"} for x in st("blocked:odd"))
+
+# ---- 요원이 정상이라고 거절한 요청을 기억한다 ----
+OK = {"200": 1}
+
+def test_rejecting_as_normal_demotes_the_same_request_from_another_source():
+    a = pipeline.process(det(st=OK), "offline", "reject_fp")
+    b = pipeline.process(det(ip="203.0.113.11", st=OK, ts="2026-12-20T10:30", id="X02"), "offline", None)
+    assert a["result"].startswith("rejected: 정상 요청으로 기억함")
+    assert (b["action"], b["reason_code"], b["level"]) == ("notify", "REJECTED_PATTERN", "참고") and "X01" in b["evidence"][-1]
+
+def test_plain_reject_teaches_nothing():
+    pipeline.process(det(st=OK), "offline", "reject")
+    assert store.load("rejected_patterns") == []
+    assert pipeline.process(det(ip="203.0.113.11", st=OK, ts="2026-12-20T10:30", id="X02"), "offline", None)["action"] == "ask_approval"
+
+def test_same_path_and_parameters_with_another_value_still_asks():
+    pipeline.process(det(st=OK), "offline", "reject_fp")
+    r = pipeline.process(det(ip="203.0.113.11", st=OK, uri="/board/view?id=9 UNION SELECT pw FROM users--", ts="2026-12-20T10:30", id="X02"), "offline", None)
+    assert r["action"] == "ask_approval" and r["similar_to"] == "X01" and "값은 다름" in r["evidence"][-1]
+
+def test_encoded_form_of_a_rejected_request_counts_as_the_same():
+    pipeline.process(det(st=OK), "offline", "reject_fp")
+    enc = det(ip="203.0.113.11", st=OK, uri="/board/view?id=1%20UNION%20SELECT%20a%2Cb%20FROM%20t--", ts="2026-12-20T10:30", id="X02")
+    assert rules.rejected_like(enc)[0] == "same"
+
+def test_rejected_request_is_forgotten_after_the_period():
+    pipeline.process(det(st=OK), "offline", "reject_fp")
+    assert pipeline.process(det(ip="203.0.113.11", st=OK, ts="2026-12-29T10:30", id="X02"), "offline", None)["action"] == "ask_approval"
+
+def test_learning_can_be_turned_off():
+    prof = store.load("profile"); prof["preference"]["learn_rejects"] = False; store.save("profile", prof)
+    pipeline.process(det(st=OK), "offline", "reject_fp")
+    assert store.load("rejected_patterns") == []
+
+def test_request_without_parameters_is_not_learned():
+    pipeline.process(det(rule="PORT_SCAN", uri="/board", st=OK), "offline", "reject_fp")
+    assert store.load("rejected_patterns") == []
+
+def test_another_customers_rejection_does_not_apply():
+    pipeline.process(det(st=OK), "offline", "reject_fp")
+    r = pipeline.process(det(ip="203.0.113.11", cust="한빛쇼핑", st=OK, ts="2026-12-20T10:30", id="X02"), "offline", None)
+    assert r["action"] == "ask_approval" and "similar_to" not in r

@@ -1,0 +1,7009 @@
+[
+ {
+  "event": "S001",
+  "ts": "2026-12-21T09:00",
+  "type": "detection",
+  "input": "/search?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "192.0.2.31 \"GET /search?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--\" 403 199 \"Mozilla/5.0\"",
+   "192.0.2.31 \"GET /search?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--\" 403 199 \"Mozilla/5.0\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S002",
+  "ts": "2026-12-21T09:01",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 1회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S003",
+  "ts": "2026-12-21T09:05",
+  "type": "detection",
+  "input": "/board?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "UNBLOCKED_RESPONSE",
+  "evidence": [
+   "198.51.100.45 \"GET /board?q=<script>alert(1)</script>\" 302 205 \"curl/8.5\"",
+   "198.51.100.45 \"GET /board?q=<script>alert(1)</script>\" 403 199 \"curl/8.5\"",
+   "차단 응답이 아닌 응답이 섞여 있어 확인 필요: 302 3건"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S004",
+  "ts": "2026-12-21T09:06",
+  "type": "detection",
+  "input": "/pay/view?q=<b>sale</b>+script+font",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "note": "일반적인 검색어 문자열(sale, script, font)이 포함된 요청으로, HTML 태그 및 일반 단어가 XSS 룰에 오탐된 건임. 실제 공격 구문이 아님.",
+     "verdict": "BENIGN",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "192.0.2.202 \"GET /pay/view?q=<b>sale</b>+script+font\" 200 4693 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.202 \"GET /pay/view?q=<b>sale</b>+script+font\" 200 4693 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S005",
+  "ts": "2026-12-21T09:09",
+  "type": "detection",
+  "input": "/pay?id=1 UNION SELECT name,pw FROM users--",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "개요: 2026-12-21 09:09에 누리통신 WAF 장비에서 출발지 IP 10.10.5.200으로부터 SQL Injection 공격 시도가 탐지되었습니다. 대상 자산은 중요도가 높은 '결제' 페이지입니다.\n\n근거 로그:\n10.10.5.200 \"GET /pay?id=1 UNION SELECT name,pw FROM users--\" 200 57512 \"Mo",
+     "ip": "10.10.5.200",
+     "report_title": "[누리통신] SQL Injection 공격 차단 요청 (IP: 10.10.5.200)"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "10.10.5.200 \"GET /pay?id=1 UNION SELECT name,pw FROM users--\" 200 57512 \"Mozilla/5.0 (Mobile)\"",
+   "내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "internal": true
+ },
+ {
+  "event": "S006",
+  "ts": "2026-12-21T09:09",
+  "type": "detection",
+  "input": "/admin/list?id=1%27%20OR%20%271%27=%271",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "KNOWN_FP",
+  "evidence": [
+   "오탐 처리 이력: 한빛쇼핑 사내 취약점 점검 스캐너"
+  ],
+  "result": null
+ },
+ {
+  "event": "S007",
+  "ts": "2026-12-21T09:16",
+  "type": "detection",
+  "input": "/upload?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[차단 요청] 누리통신 경로 횡단(Path Traversal) 공격 성공 탐지 (192.0.2.129)",
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "- 개요: 2026-12-21 09:16, 누리통신 WAF 장비에서 출발지 IP 192.0.2.129로부터 경로 횡단(Path Traversal) 공격 시도가 탐지됨. (/upload?file=....%2F%2F....%2F%2Fetc%2Fpasswd)\n- 근거 로그: \n  1: 192.0.2.129 \"GET /upload?file=....%2F%2F...",
+     "ip": "192.0.2.129"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.129 \"GET /upload?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 200 12654 \"Mozilla/5.0\"",
+   "참고: 11:04에 정상 요청이라고 거절한 S055와 경로와 파라미터가 같음 (/upload?file). 값은 다름"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "similar_to": "S055"
+ },
+ {
+  "event": "S008",
+  "ts": "2026-12-21T09:17",
+  "type": "detection",
+  "input": "/upload/list?file=../../../../etc/passwd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요:\n2026-12-21 09:17, 누리통신 WAF 장비에서 출발지 IP 203.0.113.142가 파일 업로드 경로를 대상으로 경로 순회(Path Traversal) 공격을 시도한 이벤트(S008)가 탐지되었습니다.\n\n근거 로그:\n203.0.113.142 \"GET /upload/list?file=../../../../etc/passwd\" 200 212",
+     "report_title": "[누리통신] 경로 순회(Path Traversal) 공격 성공 탐지 및 차단 요청",
+     "ip": "203.0.113.142",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "203.0.113.142 \"GET /upload/list?file=../../../../etc/passwd\" 200 212 \"Mozilla/5.0\""
+  ],
+  "result": "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S009",
+  "ts": "2026-12-21T09:18",
+  "type": "detection",
+  "input": "/admin/list?q=select+a+plan+or+union+pay",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[한빛쇼핑] 관리자 화면 대상 SQL Injection 공격 차단 요청",
+     "ip": "203.0.113.97",
+     "report_body": "- 개요: 2026-12-21 09:18, 고객사 한빛쇼핑의 관리자 화면 대상 자산에 대해 출발지 IP 203.0.113.97가 SQL Injection 공격 시도(/admin/list?q=select+a+plan+or+union+pay)를 수행함.\n- 근거 로그:\n  1: 203.0.113.97 \"GET /admin/list?q=select+a+plan+",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "203.0.113.97 \"GET /admin/list?q=select+a+plan+or+union+pay\" 200 4716 \"Mozilla/5.0\"",
+   "203.0.113.97 \"GET /admin/list?q=select+a+plan+or+union+pay\" 200 4716 \"Mozilla/5.0\""
+  ],
+  "result": "rejected: 정상 요청으로 기억함, 같은 요청은 참고로 알림",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S010",
+  "ts": "2026-12-21T09:19",
+  "type": "detection",
+  "input": "/checkout/list?q=<b>sale</b>+script+font",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "note": "검색 파라미터에 HTML 태그(<b>, script 등)가 포함된 일반적인 검색어 요청으로, XSS 공격 구문이 아닌 정상적인 검색어 입력으로 판단됨 (오탐)",
+     "verdict": "BENIGN",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "192.0.2.157 \"GET /checkout/list?q=<b>sale</b>+script+font\" 200 8909 \"Mozilla/5.0\"",
+   "192.0.2.157 \"GET /checkout/list?q=<b>sale</b>+script+font\" 200 8909 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S011",
+  "ts": "2026-12-21T09:23",
+  "type": "detection",
+  "input": "/board/view?host=127.0.0.1;id",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "192.0.2.28 \"GET /board/view?host=127.0.0.1;id\" 403 199 \"curl/8.5\"",
+   "192.0.2.28 \"GET /board/view?host=127.0.0.1;id\" 403 199 \"curl/8.5\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S012",
+  "ts": "2026-12-21T09:28",
+  "type": "detection",
+  "input": "/upload/list?note=ping+test+done;+ok",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "note": "정상적인 핑 테스트/문구 입력 형태이며 실제 시스템 명령어 실행 시도가 아님 (오탐)",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "192.0.2.84 \"GET /upload/list?note=ping+test+done;+ok\" 200 8970 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S013",
+  "ts": "2026-12-21T09:29",
+  "type": "detection",
+  "input": "/board/view?host=127.0.0.1;id",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T09:23에 같은 건 처리함 (silent)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S014",
+  "ts": "2026-12-21T09:30",
+  "type": "detection",
+  "input": "/api/login/view?note=ping+test+done;+ok",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "note": "ping test done 문구와 정상적인 단어/구분자로 보이며 실제 명령 실행 시도가 없는 정상 테스트 요청(오탐)으로 판단됨",
+     "verdict": "BENIGN",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.226 \"GET /api/login/view?note=ping+test+done;+ok\" 200 7793 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S015",
+  "ts": "2026-12-21T09:31",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 1회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S016",
+  "ts": "2026-12-21T09:34",
+  "type": "detection",
+  "input": "/api/login?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[누리통신] XSS 공격 성공 탐지 및 IP 차단 요청",
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "개요:\n2026-12-21 09:34, 고객사 '누리통신'의 인증 API(/api/login)를 대상으로 출발지 IP 10.10.9.239에서 XSS(스크립트 삽입) 공격 시도가 발생했습니다.\n\n근거 로그:\n10.10.9.239 \"GET /api/login?q=<script>alert(1)</script>\" 200 52761 \"python-requests\"",
+     "ip": "10.10.9.239"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "10.10.9.239 \"GET /api/login?q=<script>alert(1)</script>\" 200 52761 \"python-requests\"",
+   "내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "internal": true
+ },
+ {
+  "event": "S017",
+  "ts": "2026-12-21T09:37",
+  "type": "detection",
+  "input": "/search/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "198.51.100.134 \"GET /search/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"curl/8.5\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S018",
+  "ts": "2026-12-21T09:41",
+  "type": "detection",
+  "input": "/admin?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "KNOWN_FP",
+  "evidence": [
+   "오탐 처리 이력: 한빛쇼핑 사내 취약점 점검 스캐너"
+  ],
+  "result": null
+ },
+ {
+  "event": "S019",
+  "ts": "2026-12-21T09:46",
+  "type": "detection",
+  "input": "/upload/view?q=drop+shipping+table+lamp",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "note": "검색어에 drop shipping table lamp가 포함된 정상적인 검색 요청으로, SQL Injection 구문이 아님 (오탐)",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "203.0.113.120 \"GET /upload/view?q=drop+shipping+table+lamp\" 200 4340 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S020",
+  "ts": "2026-12-21T09:48",
+  "type": "detection",
+  "input": "/pay/list?q=<b>sale</b>+script+font",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "note": "q 파라미터에 HTML 태그(<b>sale</b>)와 일반 단어(script, font)가 포함된 단순 검색어 입력으로, XSS 공격 구문이나 스크립트 실행 시도가 아닌 정상적인 검색 요청의 오탐으로 판단됨.",
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.67 \"GET /pay/list?q=<b>sale</b>+script+font\" 200 4280 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S021",
+  "ts": "2026-12-21T09:51",
+  "type": "detection",
+  "input": "/api/login/view?name=a;cat /etc/hosts",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "인증 API에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S022",
+  "ts": "2026-12-21T09:52",
+  "type": "detection",
+  "input": "/search/view?file=manual/../manual/guide.pdf",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "note": "path traversal 경로 조작 시도가 있으나 내부 디렉토리 자기 참조(../manual/../manual/)로 실제 시스템 중요 파일(예: /etc/passwd 등) 접근이 아닌 동일 매뉴얼 디렉토리 내 정상이용 범위 내의 단순 참조로 보이며, 추가 공격 징후나 자산 피해 영향이 낮고 정상 파일을 조회하여 200 응답이 반환된 오탐/정상 요청 케이스",
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.246 \"GET /search/view?file=manual/../manual/guide.pdf\" 200 4926 \"Mozilla/5.0\"",
+   "198.51.100.246 \"GET /search/view?file=manual/../manual/guide.pdf\" 200 4926 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S023",
+  "ts": "2026-12-21T09:52",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 5회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S024",
+  "ts": "2026-12-21T09:54",
+  "type": "detection",
+  "input": "/pay/view?id=1%27%20OR%20%271%27=%271",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "192.0.2.210 \"GET /pay/view?id=1%27%20OR%20%271%27=%271\" 403 199 \"python-requests\"",
+   "192.0.2.210 \"GET /pay/view?id=1%27%20OR%20%271%27=%271\" 403 199 \"python-requests\"",
+   "대상 자산 중요도 높음: 결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S025",
+  "ts": "2026-12-21T09:57",
+  "type": "detection",
+  "input": "/main/view?file=../../../../etc/passwd",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "NOT_MINE",
+  "evidence": [
+   "담당 고객사 아님: 가람은행"
+  ],
+  "result": null
+ },
+ {
+  "event": "S026",
+  "ts": "2026-12-21T09:59",
+  "type": "detection",
+  "input": "/api/login/view?name=a;cat /etc/hosts",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "인증 API에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S027",
+  "ts": "2026-12-21T10:00",
+  "type": "detection",
+  "input": "/checkout?host=127.0.0.1;id",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.31 \"GET /checkout?host=127.0.0.1;id\" 403 199 \"sqlmap/1.8\"",
+   "대상 자산 중요도 높음: 주문·결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S028",
+  "ts": "2026-12-21T10:00",
+  "type": "detection",
+  "input": "/upload/view?title=1=1+event+notice",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "note": "title=1=1 event notice 파라미터 검색 요청으로 SQL Injection 탐지 룰에 걸렸으나, SQL Injection 공격 구문이 아니며 정상적인 검색어(공지사항 제목 검색 등)로 판단되어 오탐(BENIGN) 처리함.",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "192.0.2.5 \"GET /upload/view?title=1=1+event+notice\" 200 6099 \"Mozilla/5.0\"",
+   "192.0.2.5 \"GET /upload/view?title=1=1+event+notice\" 200 6099 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S029",
+  "ts": "2026-12-21T10:02",
+  "type": "detection",
+  "input": "/board?host=127.0.0.1%3Bid",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "192.0.2.240 \"GET /board?host=127.0.0.1%3Bid\" 403 199 \"sqlmap/1.8\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S030",
+  "ts": "2026-12-21T10:03",
+  "type": "detection",
+  "input": "/pay/view?file=manual/../manual/guide.pdf",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BENIGN",
+     "note": "path traversal pattern (manual/../manual/guide.pdf) points to legitimate guide.pdf file within manual directory, responding with 200 and no sensitive file access."
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "192.0.2.6 \"GET /pay/view?file=manual/../manual/guide.pdf\" 200 1810 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S031",
+  "ts": "2026-12-21T10:06",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 3회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S032",
+  "ts": "2026-12-21T10:13",
+  "type": "detection",
+  "input": "/checkout/list?name=a;cat /etc/hosts",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "주문·결제에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S033",
+  "ts": "2026-12-21T10:19",
+  "type": "detection",
+  "input": "/api/login?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[누리통신] 경로 탐색 공격 성공 탐지 (203.0.113.146)",
+     "evidence_lines": [
+      1
+     ],
+     "ip": "203.0.113.146",
+     "report_body": "- 개요: 2026-12-21 10:19, 누리통신 인증 API 대상 자산으로 출발지 203.0.113.146에서 경로 탐색(Path Traversal) 공격 시도가 발생함.\n- 근거 로그: 203.0.113.146 \"GET /api/login?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 200 11991 \"Mozilla/5.0 ("
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "203.0.113.146 \"GET /api/login?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 200 11991 \"Mozilla/5.0 (Mobile)\"",
+   "참고: 09:45에 정상 요청이라고 거절한 S019와 경로와 파라미터가 같음 (/api/login?file). 값은 다름"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "similar_to": "S019"
+ },
+ {
+  "event": "S034",
+  "ts": "2026-12-21T10:20",
+  "type": "detection",
+  "input": "/checkout/list?name=a;cat /etc/hosts",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "주문·결제에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S035",
+  "ts": "2026-12-21T10:21",
+  "type": "detection",
+  "input": "/pay?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "198.51.100.113 \"GET /pay?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\"",
+   "198.51.100.113 \"GET /pay?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\"",
+   "대상 자산 중요도 높음: 결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S036",
+  "ts": "2026-12-21T10:24",
+  "type": "detection",
+  "input": "/checkout/list?id=1 UNION SELECT name,pw FROM users--",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "10.20.4.126",
+     "evidence_lines": [
+      1
+     ],
+     "report_title": "[한빛쇼핑] SQL Injection 공격 성공 정황 탐지 및 차단 요청",
+     "report_body": "개요:\n2026-12-21 10:24경, 한빛쇼핑(WAF) 자산에 대해 공격자 IP 10.20.4.126가 SQL Injection(UNION SELECT) 공격을 시도하였습니다.\n\n근거 로그:\n10.20.4.126 \"GET /checkout/list?id=1 UNION SELECT name,pw FROM users--\" 200 30649 \"sqlmap/1"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "10.20.4.126 \"GET /checkout/list?id=1 UNION SELECT name,pw FROM users--\" 200 30649 \"sqlmap/1.8\"",
+   "내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "internal": true
+ },
+ {
+  "event": "S037",
+  "ts": "2026-12-21T10:30",
+  "type": "detection",
+  "input": "/admin?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "192.0.2.200 \"GET /admin?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.200 \"GET /admin?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\"",
+   "대상 자산 중요도 높음: 관리자 화면"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S038",
+  "ts": "2026-12-21T10:31",
+  "type": "detection",
+  "input": "/upload?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "UNBLOCKED_RESPONSE",
+  "evidence": [
+   "198.51.100.251 \"GET /upload?file=....//....//etc/passwd\" 302 10803 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.251 \"GET /upload?file=....//....//etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "차단 응답이 아닌 응답이 섞여 있어 확인 필요: 302 1건"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S039",
+  "ts": "2026-12-21T10:34",
+  "type": "detection",
+  "input": "/checkout?note=ping+test+done;+ok",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요:\n2026-12-21 10:34, 한빛쇼핑(주문·결제 자산, 중요도 high) 대상 WAF 장비에 192.0.2.140 출발지로부터 명령 인젝션(CMD_INJECTION) 탐지 이벤트가 발생함.\n\n근거 로그:\n1: 192.0.2.140 \"GET /checkout?note=ping+test+done;+ok\" 200 6164 \"Mozilla/5.0\"\n2:",
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "report_title": "[한빛쇼핑] 주문·결제 자산 대상 명령 인젝션 공격 차단 요청",
+     "ip": "192.0.2.140"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.140 \"GET /checkout?note=ping+test+done;+ok\" 200 6164 \"Mozilla/5.0\"",
+   "192.0.2.140 \"GET /checkout?note=ping+test+done;+ok\" 200 6164 \"Mozilla/5.0\""
+  ],
+  "result": "rejected: 정상 요청으로 기억함, 같은 요청은 참고로 알림",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S040",
+  "ts": "2026-12-21T10:34",
+  "type": "detection",
+  "input": "/board/view?q=1 AND 1=1--",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "UNBLOCKED_RESPONSE",
+  "evidence": [
+   "198.51.100.79 \"GET /board/view?q=1 AND 1=1--\" 500 160 \"sqlmap/1.8\"",
+   "198.51.100.79 \"GET /board/view?q=1 AND 1=1--\" 403 199 \"sqlmap/1.8\"",
+   "차단 응답이 아닌 응답이 섞여 있어 확인 필요: 500 1건"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S041",
+  "ts": "2026-12-21T10:34",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 3회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S042",
+  "ts": "2026-12-21T10:40",
+  "type": "detection",
+  "input": "/upload/view?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[누리통신] WAF 명령 인젝션 공격 차단 요청 (IP: 192.0.2.188)",
+     "report_body": "개요:\n2026-12-21 10:40, 누리통신 WAF 장비에서 출발지 IP 192.0.2.188이 /upload/view?memo=call+me;+id+card+ready 경로로 명령 인젝션 시도를 탐지함.\n\n근거 로그:\n1: 192.0.2.188 \"GET /upload/view?memo=call+me;+id+card+ready\" 200 4747 \"Moz",
+     "ip": "192.0.2.188",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "REJECTED_PATTERN",
+  "evidence": [
+   "192.0.2.188 \"GET /upload/view?memo=call+me;+id+card+ready\" 200 4747 \"Mozilla/5.0 (Mobile)\"",
+   "10:39에 정상 요청이라고 거절한 S046와 같은 요청. 차단 요청 대신 참고로 알림"
+  ],
+  "result": null,
+  "verdict": "ATTACK",
+  "level": "참고"
+ },
+ {
+  "event": "S043",
+  "ts": "2026-12-21T10:42",
+  "type": "detection",
+  "input": "/api/login/view?note=ping+test+done;+ok",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "note": "note 파라미터에 단순 테스트 문자열(ping+test+done;+ok)이 전달되었으며, 실제 시스템 명령어나 악성 페이로드가 실행된 것이 아닌 정상적인 진단 문자열로 판단됨.",
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "192.0.2.2 \"GET /api/login/view?note=ping+test+done;+ok\" 200 2299 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.2 \"GET /api/login/view?note=ping+test+done;+ok\" 200 2299 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S044",
+  "ts": "2026-12-21T10:44",
+  "type": "detection",
+  "input": "/search?q=drop+shipping+table+lamp",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "net": "정상적인 검색어('drop shipping table lamp', 직구 배송)에 포함된 'drop' 키워드로 인한 SQL 인젝션 오탐임.",
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.61 \"GET /search?q=drop+shipping+table+lamp\" 200 4067 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.61 \"GET /search?q=drop+shipping+table+lamp\" 200 4067 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S045",
+  "ts": "2026-12-21T10:45",
+  "type": "detection",
+  "input": "/admin/list?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "198.51.100.117",
+     "report_title": "[한빛쇼핑] 관리자 화면 대상 커맨드 인젝션 공격 시도 차단 요청",
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "report_body": "[개요]\n2026-12-21 10:45, 한빛쇼핑 고객사의 관리자 화면(high 중요도)을 대상으로 198.51.100.117 출발지에서 커맨드 인젝션 공격 시도가 확인되었습니다.\n\n[근거 로그]\n1: 198.51.100.117 \"GET /admin/list?memo=call+me;+id+card+ready\" 200 6977 \"Mozilla/5.0\"\n2: "
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "REJECTED_PATTERN",
+  "evidence": [
+   "198.51.100.117 \"GET /admin/list?memo=call+me;+id+card+ready\" 200 6977 \"Mozilla/5.0\"",
+   "198.51.100.117 \"GET /admin/list?memo=call+me;+id+card+ready\" 200 6977 \"Mozilla/5.0\"",
+   "12:30에 정상 요청이라고 거절한 S091와 같은 요청. 차단 요청 대신 참고로 알림"
+  ],
+  "result": null,
+  "verdict": "ATTACK",
+  "level": "참고"
+ },
+ {
+  "event": "S046",
+  "ts": "2026-12-21T10:45",
+  "type": "detection",
+  "input": "/admin/list?q=<b>sale</b>+script+font",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "note": "검색 쿼리 파라미터(q)에 포함된 일반적인 HTML/텍스트 키워드(<b>sale</b>+script+font)로 인한 오탐지임. 실제 공격 구문이 아님.",
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.210 \"GET /admin/list?q=<b>sale</b>+script+font\" 200 6277 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S047",
+  "ts": "2026-12-21T10:45",
+  "type": "detection",
+  "input": "/checkout/list?id=1%27%20OR%20%271%27=%271",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[한빛쇼핑] SQL Injection 공격 성공 의심에 따른 IP 차단 요청 (198.51.100.123)",
+     "report_body": "- 개요: 2026-12-21 10:45 경 한빛쇼핑 WAF 장비에 198.51.100.123 출발지로부터 SQL Injection 공격 시도 탐지됨.\n- 근거 로그: 198.51.100.123 \"GET /checkout/list?id=1%27%20OR%20%271%27=%271\" 200 30967 \"python-requests\"\n- 판단: /checkou",
+     "ip": "198.51.100.123",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.123 \"GET /checkout/list?id=1%27%20OR%20%271%27=%271\" 200 30967 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S048",
+  "ts": "2026-12-21T10:45",
+  "type": "detection",
+  "input": "/admin?id=1 UNION SELECT name,pw FROM users--",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "192.0.2.243 \"GET /admin?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"python-requests\"",
+   "192.0.2.243 \"GET /admin?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"python-requests\"",
+   "대상 자산 중요도 높음: 관리자 화면"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S049",
+  "ts": "2026-12-21T10:50",
+  "type": "detection",
+  "input": "/admin?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "- 개요: 2026-12-21 10:50, 한빛쇼핑 고객사의 관리자 화면(high) 대상자로 출발지 10.20.8.202에서 XSS 공격 구문이 포함된 요청을 시도함.\n- 근거 로그: 10.20.8.202 \"GET /admin?q=<script>alert(1)</script>\" 200 43070 \"python-requests\" (줄 1)\n- 판단: XSS ",
+     "report_title": "[한빛쇼핑] XSS 공격 시도 성공 탐지 (IP: 10.20.8.202)",
+     "evidence_lines": [
+      1
+     ],
+     "ip": "10.20.8.202"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "10.20.8.202 \"GET /admin?q=<script>alert(1)</script>\" 200 43070 \"python-requests\"",
+   "내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "internal": true
+ },
+ {
+  "event": "S050",
+  "ts": "2026-12-21T10:52",
+  "type": "detection",
+  "input": "/checkout?file=../../../../etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "192.0.2.45 \"GET /checkout?file=../../../../etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.45 \"GET /checkout?file=../../../../etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "대상 자산 중요도 높음: 주문·결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S051",
+  "ts": "2026-12-21T10:53",
+  "type": "detection",
+  "input": "/pay?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "192.0.2.234",
+     "report_title": "[누리통신] XSS 공격 시도 및 성공 가능성 탐지 차단 요청",
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "개요:\n누리통신 결제 자산(중요도 high)을 대상으로 2026-12-21 10:53에 192.0.2.234 출발지로부터 XSS(스크립트 삽입) 공격 시도가 확인되었습니다.\n\n근거 로그:\n192.0.2.234 \"GET /pay?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 500 16313 \"Mozilla/5.0\"\n\n판단:\nU"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.234 \"GET /pay?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 500 16313 \"Mozilla/5.0\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S052",
+  "ts": "2026-12-21T10:54",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "192.0.2.150",
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "report_body": "- 개요: 2026-12-21 10:54, 누리통신 인증 API(/api/login) 대상 출발지 192.0.2.150에서 브루트포스(BRUTE_FORCE) 공격 시도가 발생했으며, 로그인 실패 이후 성공(200) 응답이 확인됨.\n- 근거 로그:\n  192.0.2.150 \"GET /api/login\" 401 180 \"python-requests\"\n  192",
+     "report_title": "[누리통신] 인증 API 브루트포스 공격 성공 가능성 탐지 차단 요청"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.150 \"GET /api/login\" 401 180 \"python-requests\"",
+   "192.0.2.150 \"GET /api/login\" 200 950 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S053",
+  "ts": "2026-12-21T10:54",
+  "type": "detection",
+  "input": "/board?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "198.51.100.40 \"GET /board?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"python-requests\"",
+   "198.51.100.40 \"GET /board?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"python-requests\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S054",
+  "ts": "2026-12-21T10:56",
+  "type": "detection",
+  "input": "/checkout?name=a;cat /etc/hosts",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "UNBLOCKED_RESPONSE",
+  "evidence": [
+   "203.0.113.149 \"GET /checkout?name=a;cat /etc/hosts\" 302 273 \"python-requests\"",
+   "203.0.113.149 \"GET /checkout?name=a;cat /etc/hosts\" 403 199 \"python-requests\"",
+   "차단 응답이 아닌 응답이 섞여 있어 확인 필요: 302 1건"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S055",
+  "ts": "2026-12-21T10:57",
+  "type": "detection",
+  "input": "/upload/list?q=1 AND 1=1--",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "UNBLOCKED_RESPONSE",
+  "evidence": [
+   "192.0.2.192 \"GET /upload/list?q=1 AND 1=1--\" 302 37 \"Nuclei\"",
+   "192.0.2.192 \"GET /upload/list?q=1 AND 1=1--\" 403 199 \"Nuclei\"",
+   "차단 응답이 아닌 응답이 섞여 있어 확인 필요: 302 1건"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S056",
+  "ts": "2026-12-21T10:57",
+  "type": "detection",
+  "input": "/api/login?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[차단 요청] 누리통신 인증 API 대상 명령 인젝션 공격 시도 탐지 (IP: 203.0.113.165)",
+     "ip": "203.0.113.165",
+     "report_body": "개요: 2026-12-21 10:57, 누리통신 인증 API(/api/login) 대상 자산(중요도 high)에 대해 출발지 203.0.113.165에서 명령 인젝션 패턴이 포함된 요청이 시도됨.\n근거 로그:\n1: 203.0.113.165 \"GET /api/login?memo=call+me;+id+card+ready\" 200 1568 \"Mozilla/5.0",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "203.0.113.165 \"GET /api/login?memo=call+me;+id+card+ready\" 200 1568 \"Mozilla/5.0\"",
+   "203.0.113.165 \"GET /api/login?memo=call+me;+id+card+ready\" 200 1568 \"Mozilla/5.0\""
+  ],
+  "result": "rejected: 정상 요청으로 기억함, 같은 요청은 참고로 알림",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S057",
+  "ts": "2026-12-21T11:00",
+  "type": "detection",
+  "input": "/search/view?note=ping+test+done;+ok",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "note": "정상적인 검색어 문자열에 세미콜론과 단어(ping, test)가 포함된 오탐 케이스로 판단됨.",
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "203.0.113.252 \"GET /search/view?note=ping+test+done;+ok\" 200 3496 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S058",
+  "ts": "2026-12-21T11:01",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "198.51.100.133",
+     "evidence_lines": [
+      2
+     ],
+     "report_body": "개요: 2026-12-21 11:01, 누리통신 인증 API(/api/login) 대상 자산으로 출발지 198.51.100.133에서 무차별 대입(Brute Force) 공격 시도가 발생함.\n\n근거 로그:\n198.51.100.133 \"GET /api/login\" 200 950 \"python-requests\"\n\n판단: 401 Unauthorized 응답이 다",
+     "report_title": "[누리통신] 인증 API 대상 Brute Force 공격 성공 정황 탐지 (198.51.100.133)"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.133 \"GET /api/login\" 200 950 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S059",
+  "ts": "2026-12-21T11:03",
+  "type": "detection",
+  "input": "/board?q=<script>alert(1)</script>",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "게시판에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S060",
+  "ts": "2026-12-21T11:07",
+  "type": "detection",
+  "input": "/upload/list?id=1 UNION SELECT name,pw FROM users--",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "[개요]\n2026-12-21 11:07, 누리통신 고객사 WAF 장비에서 출발지 IP 10.10.1.230이 SQL Injection 공격(UNION SELECT)을 시도하여 성공 응답(200)을 받은 이력이 확인되었습니다.\n\n[근거 로그]\n1: 10.10.1.230 \"GET /upload/list?id=1 UNION SELECT name,pw FROM u",
+     "report_title": "[누리통신] SQL Injection 공격 차단 요청 (IP: 10.10.1.230)",
+     "ip": "10.10.1.230"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "10.10.1.230 \"GET /upload/list?id=1 UNION SELECT name,pw FROM users--\" 200 28527 \"Nuclei\"",
+   "내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "internal": true
+ },
+ {
+  "event": "S061",
+  "ts": "2026-12-21T11:15",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "ask_approval",
+  "reason_code": "PERSISTENT_LOGIN",
+  "evidence": [
+   "203.0.113.100 \"GET /api/login\" 401 180 \"python-requests\"",
+   "로그인 실패가 633회 이어짐 (기준 5회). 성공 응답은 없지만 출발지가 막히지 않아 계속 시도할 수 있음"
+  ],
+  "result": "approved: 차단 요청 발송"
+ },
+ {
+  "event": "S062",
+  "ts": "2026-12-21T11:15",
+  "type": "detection",
+  "input": "/admin?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요:\n2026-12-21 11:15경 한빛쇼핑 고객사의 관리자 화면(/admin)을 대상으로 출발지 IP 192.0.2.109에서 XSS(스크립트 삽입) 공격 시도가 탐지되었습니다.\n\n근거 로그:\n192.0.2.109 \"GET /admin?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 200 6985 \"python-reque",
+     "ip": "192.0.2.109",
+     "report_title": "[한빛쇼핑] XSS 공격 시도 차단 요청 (192.0.2.109)",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.109 \"GET /admin?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 200 6985 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S063",
+  "ts": "2026-12-21T11:23",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "192.0.2.170",
+     "report_body": "개요:\n2026-12-21 11:23경 누리통신 인증 API(/api/login)를 대상으로 IP 192.0.2.170에서 다량의 로그인 실패 후 성공 응답을 유발한 브루트 포스 공격 시도가 탐지되었습니다.\n\n근거 로그:\n192.0.2.170 \"GET /api/login\" 401 180 \"python-requests\"\n192.0.2.170 \"GET /api",
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "report_title": "[누리통신] 인증 API 브루트 포스 성공 의심 차단 요청"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.170 \"GET /api/login\" 401 180 \"python-requests\"",
+   "192.0.2.170 \"GET /api/login\" 200 950 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S064",
+  "ts": "2026-12-21T11:27",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "ask_approval",
+  "reason_code": "PERSISTENT_LOGIN",
+  "evidence": [
+   "203.0.113.71 \"GET /api/login\" 401 180 \"python-requests\"",
+   "로그인 실패가 160회 이어짐 (기준 5회). 성공 응답은 없지만 출발지가 막히지 않아 계속 시도할 수 있음"
+  ],
+  "result": "approved: 차단 요청 발송"
+ },
+ {
+  "event": "S065",
+  "ts": "2026-12-21T11:28",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "ask_approval",
+  "reason_code": "PERSISTENT_LOGIN",
+  "evidence": [
+   "192.0.2.94 \"GET /api/login\" 401 180 \"python-requests\"",
+   "로그인 실패가 488회 이어짐 (기준 5회). 성공 응답은 없지만 출발지가 막히지 않아 계속 시도할 수 있음"
+  ],
+  "result": "approved: 차단 요청 발송"
+ },
+ {
+  "event": "S066",
+  "ts": "2026-12-21T11:31",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 5회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S067",
+  "ts": "2026-12-21T11:31",
+  "type": "detection",
+  "input": "/upload/view?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요: 2026-12-21 11:31경 누리통신 WAF 장비에서 출발지 IP 192.0.2.54가 XSS 공격 구문이 포함된 URI 요청을 전송한 이벤트(S067)가 탐지되었습니다.\n\n근거 로그:\n192.0.2.54 \"GET /upload/view?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 200 212 \"curl/8.5\"",
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "report_title": "[누리통신] XSS 공격 시도 탐지 및 차단 요청 (IP: 192.0.2.54)",
+     "ip": "192.0.2.54"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.54 \"GET /upload/view?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 200 212 \"curl/8.5\"",
+   "192.0.2.54 \"GET /upload/view?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 200 212 \"curl/8.5\""
+  ],
+  "result": "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S068",
+  "ts": "2026-12-21T11:36",
+  "type": "detection",
+  "input": "/search/view?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "10.20.1.89",
+     "evidence_lines": [
+      1
+     ],
+     "report_title": "[한빛쇼핑] 패스 트래버설(Path Traversal) 공격 시도 및 성공 응답 차단 요청",
+     "report_body": "개요:\n2026-12-21 11:36, 한빛쇼핑 고객사에서 출발지 10.20.1.89가 /search/view?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd 경로를 대상으로 패스 트래버설(Path Traversal) 공격을 시도함. 탐지 룰은 PATH_TRAVERSAL이며 User-Agent는 sqlmap/1.8임.\n\n근거 로그:\n10"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "10.20.1.89 \"GET /search/view?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd\" 200 55376 \"sqlmap/1.8\"",
+   "내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "internal": true
+ },
+ {
+  "event": "S069",
+  "ts": "2026-12-21T11:41",
+  "type": "detection",
+  "input": "/admin?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "ip": "192.0.2.120",
+     "report_title": "[한빛쇼핑] 명령어 삽입(Command Injection) 공격 성공 탐지 및 차단 요청",
+     "report_body": "개요: 2026-12-21 11:41, 고객사 한빛쇼핑의 중요 자산인 관리자 화면(/admin)을 대상으로 출발지 IP 192.0.2.120에서 명령어 삽입(Command Injection) 시도가 탐지되었습니다.\n\n근거 로그:\n1: 192.0.2.120 \"GET /admin?memo=call+me;+id+card+ready\" 200 7465 \"Mozill"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "REJECTED_PATTERN",
+  "evidence": [
+   "192.0.2.120 \"GET /admin?memo=call+me;+id+card+ready\" 200 7465 \"Mozilla/5.0\"",
+   "192.0.2.120 \"GET /admin?memo=call+me;+id+card+ready\" 200 7465 \"Mozilla/5.0\"",
+   "09:36에 정상 요청이라고 거절한 S017와 같은 요청. 차단 요청 대신 참고로 알림"
+  ],
+  "result": null,
+  "verdict": "ATTACK",
+  "level": "참고"
+ },
+ {
+  "event": "S070",
+  "ts": "2026-12-21T11:43",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 3회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S071",
+  "ts": "2026-12-21T11:43",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 2회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S072",
+  "ts": "2026-12-21T11:45",
+  "type": "detection",
+  "input": "/admin/view?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "개요: 2026-12-21 11:45 경, 한빛쇼핑의 관리자 화면 대상 자산에 대해 공격자 IP 10.20.7.216가 경로 탐색(Path Traversal) 공격을 시도함.\n\n근거 로그:\n1: 10.20.7.216 \"GET /admin/view?file=....//....//etc/passwd\" 200 9356 \"curl/8.5\"\n\n판단: /admin/v",
+     "ip": "10.20.7.216",
+     "report_title": "[한빛쇼핑] 경로 탐색(Path Traversal) 공격 차단 요청"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "10.20.7.216 \"GET /admin/view?file=....//....//etc/passwd\" 200 9356 \"curl/8.5\"",
+   "내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "internal": true
+ },
+ {
+  "event": "S073",
+  "ts": "2026-12-21T11:54",
+  "type": "detection",
+  "input": "/api/login/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "198.51.100.19",
+     "evidence_lines": [
+      1
+     ],
+     "report_title": "[누리통신] PATH_TRAVERSAL 공격 탐지 및 차단 요청 (IP: 198.51.100.19)",
+     "report_body": "개요\n- 일시: 2026-12-21T11:54\n- 고객사: 누리통신 (자산: 인증 API, 중요도: high)\n- 출발지 IP: 198.51.100.19\n- 공격 유형: 경로 순회(Path Traversal) 공격 (file 파라미터를 통한 /etc/passwd 접근 시도, User-Agent: python-requests)\n\n근거 로그\n- 198.51.1"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.19 \"GET /api/login/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 200 22025 \"python-requests\"",
+   "참고: 11:16에 정상 요청이라고 거절한 S064와 경로와 파라미터가 같음 (/api/login/list?file). 값은 다름"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "similar_to": "S064"
+ },
+ {
+  "event": "S074",
+  "ts": "2026-12-21T11:54",
+  "type": "detection",
+  "input": "/search/view?id=1 UNION SELECT name,pw FROM users--",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[한빛쇼핑] SQL Injection 공격 성공 탐지 및 차단 요청",
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "개요:\n2026-12-21 11:54, 한빛쇼핑 WAF 장비에서 출발지 IP 198.51.100.179가 상품 검색 기능(/search/view)을 대상으로 SQL Injection 공격 시도를 수행한 것이 탐지됨.\n\n근거 로그:\n198.51.100.179 \"GET /search/view?id=1 UNION SELECT name,pw FROM users--",
+     "ip": "198.51.100.179"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.179 \"GET /search/view?id=1 UNION SELECT name,pw FROM users--\" 200 21558 \"Nuclei\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S075",
+  "ts": "2026-12-21T11:55",
+  "type": "detection",
+  "input": "/api/login/view?q=drop+shipping+table+lamp",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "note": "drop shipping table lamp는 쇼핑몰 검색어(배송비 없는 테이블 램프)이며 SQL Injection 키워드(drop table)가 포함된 오탐임. 응답 200은 정상 검색 결과 반환임."
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.27 \"GET /api/login/view?q=drop+shipping+table+lamp\" 200 4155 \"Mozilla/5.0\"",
+   "198.51.100.27 \"GET /api/login/view?q=drop+shipping+table+lamp\" 200 4155 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S076",
+  "ts": "2026-12-21T12:00",
+  "type": "detection",
+  "input": "/pay?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "192.0.2.229",
+     "report_body": "개요:\n2026-12-21 12:00, 누리통신 WAF 장비에서 IP 192.0.2.229가 중요 자산인 '결제'(/pay) 대상 자산으로 명령 삽입(CMD_INJECTION) 시도를 탐지함.\n\n근거 로그:\n192.0.2.229 \"GET /pay?memo=call+me;+id+card+ready\" 200 6429 \"Mozilla/5.0 (Mobile)\"\n\n",
+     "evidence_lines": [
+      1
+     ],
+     "report_title": "[누리통신] WAF CMD_INJECTION 공격 성공 가능성 IP 차단 요청 (192.0.2.229)"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "REJECTED_PATTERN",
+  "evidence": [
+   "192.0.2.229 \"GET /pay?memo=call+me;+id+card+ready\" 200 6429 \"Mozilla/5.0 (Mobile)\"",
+   "14:52에 정상 요청이라고 거절한 S150와 같은 요청. 차단 요청 대신 참고로 알림"
+  ],
+  "result": null,
+  "verdict": "ATTACK",
+  "level": "참고"
+ },
+ {
+  "event": "S077",
+  "ts": "2026-12-21T12:04",
+  "type": "detection",
+  "input": "/main?q=1 AND 1=1--",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "NOT_MINE",
+  "evidence": [
+   "담당 고객사 아님: 가람은행"
+  ],
+  "result": null
+ },
+ {
+  "event": "S078",
+  "ts": "2026-12-21T12:04",
+  "type": "detection",
+  "input": "/search/view?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "상품 검색에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S079",
+  "ts": "2026-12-21T12:09",
+  "type": "detection",
+  "input": "/main/view?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "NOT_MINE",
+  "evidence": [
+   "담당 고객사 아님: 가람은행"
+  ],
+  "result": null
+ },
+ {
+  "event": "S080",
+  "ts": "2026-12-21T12:10",
+  "type": "detection",
+  "input": "/api/login?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "note": "요청 파라미터 memo에 포함된 call+me;+id+card+ready는 일상적인 문구(전화해, 신분증 준비)로, 명령 인젝션의 악성 실행 구문(예: ; cat /etc/passwd 등)이 아니므로 정상적인 입력으로 판단함.",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.59 \"GET /api/login?memo=call+me;+id+card+ready\" 200 1984 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S081",
+  "ts": "2026-12-21T12:13",
+  "type": "detection",
+  "input": "/search/list?host=127.0.0.1%3Bid",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "192.0.2.160 \"GET /search/list?host=127.0.0.1%3Bid\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.160 \"GET /search/list?host=127.0.0.1%3Bid\" 403 199 \"sqlmap/1.8\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S082",
+  "ts": "2026-12-21T12:17",
+  "type": "detection",
+  "input": "/search/list?host=127.0.0.1%3Bid",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T12:13에 같은 건 처리함 (silent)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S083",
+  "ts": "2026-12-21T12:18",
+  "type": "detection",
+  "input": "/checkout?q=1 AND 1=1--",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "198.51.100.171 \"GET /checkout?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0\"",
+   "198.51.100.171 \"GET /checkout?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0\"",
+   "대상 자산 중요도 높음: 주문·결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S084",
+  "ts": "2026-12-21T12:18",
+  "type": "detection",
+  "input": "/checkout?q=1%20AND%201=1--",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "ip": "198.51.100.230",
+     "report_body": "- 개요: 2026-12-21 12:18, 고객사 한빛쇼핑의 중요 자산(주문·결제)을 대상으로 출발지 IP 198.51.100.230에서 SQL Injection 공격 구문이 포함된 요청을 시도함.\n- 근거 로그:\n  198.51.100.230 \"GET /checkout?q=1%20AND%201=1--\" 200 212 \"Mozilla/5.0 (Mobile)",
+     "report_title": "[한빛쇼핑] SQL Injection 공격 성공 가능성 탐지 차단 요청"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.230 \"GET /checkout?q=1%20AND%201=1--\" 200 212 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.230 \"GET /checkout?q=1%20AND%201=1--\" 200 212 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S085",
+  "ts": "2026-12-21T12:18",
+  "type": "detection",
+  "input": "/pay?host=127.0.0.1;id",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "결제에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S086",
+  "ts": "2026-12-21T12:21",
+  "type": "detection",
+  "input": "/pay/view?q=<b>sale</b>+script+font",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BENIGN",
+     "note": "검색어 parameter에 일반적인 HTML 태그 및 단어(<b>sale</b>+script+font)가 포함된 단순 검색 요청으로 XSS 오탐임."
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "192.0.2.111 \"GET /pay/view?q=<b>sale</b>+script+font\" 200 5331 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S087",
+  "ts": "2026-12-21T12:24",
+  "type": "detection",
+  "input": "/search/view?q=select+a+plan+or+union+pay",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "note": "검색창 쿼리에 포함된 영어 일반 단어(select, a, plan, or, union, pay)가 SQL 키워드(SELECT, UNION)와 겹쳐 발생한 오탐임. 정상 검색 요청으로 판단됨.",
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "203.0.113.92 \"GET /search/view?q=select+a+plan+or+union+pay\" 200 5087 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.92 \"GET /search/view?q=select+a+plan+or+union+pay\" 200 5087 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S088",
+  "ts": "2026-12-21T12:24",
+  "type": "detection",
+  "input": "/upload/list?id=1' OR '1'='1",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "203.0.113.162 \"GET /upload/list?id=1' OR '1'='1\" 403 199 \"Mozilla/5.0\"",
+   "203.0.113.162 \"GET /upload/list?id=1' OR '1'='1\" 403 199 \"Mozilla/5.0\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S089",
+  "ts": "2026-12-21T12:26",
+  "type": "detection",
+  "input": "/checkout?q=1 AND 1=1--",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T12:18에 같은 건 처리함 (notify)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S090",
+  "ts": "2026-12-21T12:27",
+  "type": "detection",
+  "input": "/search?file=../../../../etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "192.0.2.142 \"GET /search?file=../../../../etc/passwd\" 403 199 \"curl/8.5\"",
+   "192.0.2.142 \"GET /search?file=../../../../etc/passwd\" 403 199 \"curl/8.5\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S091",
+  "ts": "2026-12-21T12:32",
+  "type": "detection",
+  "input": "/upload/list?q=select+a+plan+or+union+pay",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BENIGN",
+     "note": "정상적인 영단어 조합(select a plan or union pay)이 SQL문(SELECT ... UNION)의 키워드와 우연히 겹쳐 WAF 탐지 룰(SQL_INJECTION)에 걸린 오탐 건임."
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "192.0.2.172 \"GET /upload/list?q=select+a+plan+or+union+pay\" 200 2473 \"Mozilla/5.0\"",
+   "192.0.2.172 \"GET /upload/list?q=select+a+plan+or+union+pay\" 200 2473 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S092",
+  "ts": "2026-12-21T12:37",
+  "type": "detection",
+  "input": "/board/list?file=../../../../etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "198.51.100.237 \"GET /board/list?file=../../../../etc/passwd\" 403 199 \"python-requests\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S093",
+  "ts": "2026-12-21T12:42",
+  "type": "detection",
+  "input": "/checkout?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.130 \"GET /checkout?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"curl/8.5\"",
+   "203.0.113.130 \"GET /checkout?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"curl/8.5\"",
+   "대상 자산 중요도 높음: 주문·결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S094",
+  "ts": "2026-12-21T12:42",
+  "type": "detection",
+  "input": "/board/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "192.0.2.217 \"GET /board/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.217 \"GET /board/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"sqlmap/1.8\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S095",
+  "ts": "2026-12-21T12:43",
+  "type": "detection",
+  "input": "/main?q=<script>alert(1)</script>",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "NOT_MINE",
+  "evidence": [
+   "담당 고객사 아님: 가람은행"
+  ],
+  "result": null
+ },
+ {
+  "event": "S096",
+  "ts": "2026-12-21T12:43",
+  "type": "detection",
+  "input": "/upload/view?q=1%20AND%201=1--",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "DISTRIBUTED",
+  "evidence": [
+   "파일 업로드에 같은 시도를 하는 출발지가 3곳으로 늘어남: 192.0.2.172, 203.0.113.162, 203.0.113.78"
+  ],
+  "result": null
+ },
+ {
+  "event": "S097",
+  "ts": "2026-12-21T12:44",
+  "type": "detection",
+  "input": "/api/login?note=ping+test+done;+ok",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "note": "요청 파라미터 내 note= 에 ping test done; ok 라는 단순 문자열이 포함되어 WAF 룰(CMD_INJECTION)이 오탐지된 건임. 실제 명령어 실행 시도가 아니며 정상 응답(200)을 반환함.",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.3 \"GET /api/login?note=ping+test+done;+ok\" 200 6684 \"Mozilla/5.0\"",
+   "198.51.100.3 \"GET /api/login?note=ping+test+done;+ok\" 200 6684 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S098",
+  "ts": "2026-12-21T12:46",
+  "type": "detection",
+  "input": "/checkout?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T12:42에 같은 건 처리함 (notify)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S099",
+  "ts": "2026-12-21T12:49",
+  "type": "detection",
+  "input": "/board/list?q=<script>alert(1)</script>",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "게시판에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S100",
+  "ts": "2026-12-21T12:49",
+  "type": "detection",
+  "input": "/board/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T12:42에 같은 건 처리함 (silent)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S101",
+  "ts": "2026-12-21T12:51",
+  "type": "detection",
+  "input": "/pay?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요:\n2026-12-21 12:51, 누리통신 결제 서비스(중요도 high)를 대상으로 10.10.7.21 출발지에서 XSS 공격(파라미터 내 스크립트 구문 삽입)이 시도되었습니다.\n\n근거 로그:\n10.10.7.21 \"GET /pay?q=<script>alert(1)</script>\" 200 47237 \"Mozilla/5.0 (Mobile)\"\n\n판단:\n요",
+     "ip": "10.10.7.21",
+     "report_title": "[차단 요청] 누리통신 XSS 공격 탐지 (IP: 10.10.7.21)",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "10.10.7.21 \"GET /pay?q=<script>alert(1)</script>\" 200 47237 \"Mozilla/5.0 (Mobile)\"",
+   "내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "internal": true
+ },
+ {
+  "event": "S102",
+  "ts": "2026-12-21T12:51",
+  "type": "detection",
+  "input": "/search/view?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "note": "이전 탐지와 동일한 출발지(192.0.2.200) 및 XSS 룰 탐지이나, 이번에도 응답 코드가 모두 403으로 장비가 차단하여 통하지 않음."
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "192.0.2.200 \"GET /search/view?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.200 \"GET /search/view?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S103",
+  "ts": "2026-12-21T12:52",
+  "type": "detection",
+  "input": "/pay/list?file=docs/2026/../2026/price.pdf",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "note": "정상적인 상대 경로 정규화 요청이며 실제 시스템 파일 접근 시도가 아님 (price.pdf 조회)",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "203.0.113.99 \"GET /pay/list?file=docs/2026/../2026/price.pdf\" 200 4837 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.99 \"GET /pay/list?file=docs/2026/../2026/price.pdf\" 200 4837 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S104",
+  "ts": "2026-12-21T12:53",
+  "type": "detection",
+  "input": "/admin/list?id=1' OR '1'='1",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "198.51.100.88 \"GET /admin/list?id=1' OR '1'='1\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "대상 자산 중요도 높음: 관리자 화면"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S105",
+  "ts": "2026-12-21T12:59",
+  "type": "detection",
+  "input": "/pay?file=....//....//etc/passwd",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "결제에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S106",
+  "ts": "2026-12-21T12:59",
+  "type": "detection",
+  "input": "/search/list?q=drop+shipping+table+lamp",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "203.0.113.206 \"GET /search/list?q=drop+shipping+table+lamp\" 200 3830 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.206 \"GET /search/list?q=drop+shipping+table+lamp\" 200 3830 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S107",
+  "ts": "2026-12-21T12:59",
+  "type": "detection",
+  "input": "/admin/list?id=1' OR '1'='1",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T12:53에 같은 건 처리함 (notify)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S108",
+  "ts": "2026-12-21T12:59",
+  "type": "detection",
+  "input": "/admin?id=1 UNION SELECT name,pw FROM users--",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "KNOWN_FP",
+  "evidence": [
+   "오탐 처리 이력: 한빛쇼핑 사내 취약점 점검 스캐너"
+  ],
+  "result": null
+ },
+ {
+  "event": "S109",
+  "ts": "2026-12-21T13:01",
+  "type": "detection",
+  "input": "/checkout/list?name=a;cat /etc/hosts",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.199 \"GET /checkout/list?name=a;cat /etc/hosts\" 403 199 \"Mozilla/5.0\"",
+   "대상 자산 중요도 높음: 주문·결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S110",
+  "ts": "2026-12-21T13:02",
+  "type": "detection",
+  "input": "/api/login/view?name=a;cat /etc/hosts",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[차단 요청] 누리통신 인증 API 대상 커맨드 인젝션 공격 시도 (198.51.100.136)",
+     "ip": "198.51.100.136",
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "개요:\n2026-12-21 13:02, 누리통신 고객사의 인증 API 자산으로 198.51.100.136 출발지에서 커맨드 인젝션(cat /etc/hosts) 시도가 탐지됨.\n\n근거 로그:\n1: 198.51.100.136 \"GET /api/login/view?name=a;cat /etc/hosts\" 500 272 \"sqlmap/1.8\"\n\n판단:\nsqlmap"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.136 \"GET /api/login/view?name=a;cat /etc/hosts\" 500 272 \"sqlmap/1.8\""
+  ],
+  "result": "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S111",
+  "ts": "2026-12-21T13:08",
+  "type": "detection",
+  "input": "/checkout/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T12:51에 같은 건 처리함 (silent)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S112",
+  "ts": "2026-12-21T13:10",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "192.0.2.21",
+     "report_body": "[개요]\n2026-12-21 13:10 경 누리통신 인증 API(/api/login) 대상 출발지 192.0.2.21에서 브루트포스(BRUTE_FORCE) 공격 시도가 탐지되었습니다.\n\n[근거 로그]\n2: 192.0.2.21 \"GET /api/login\" 200 950 \"python-requests\"\n\n[판단]\n파이썬 스크립트(python-requests)",
+     "report_title": "[누리통신] BRUTE_FORCE 공격 성공 의심 IP 차단 요청",
+     "evidence_lines": [
+      2
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.21 \"GET /api/login\" 200 950 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S113",
+  "ts": "2026-12-21T13:10",
+  "type": "detection",
+  "input": "/board/view?note=ping+test+done;+ok",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "ip": "203.0.113.194",
+     "report_title": "[누리통신] CMD_INJECTION 공격 탐지 및 차단 요청 (203.0.113.194)",
+     "report_body": "개요:\n- 일시: 2026-12-21 13:10\n- 고객사: 누리통신\n- 출발지 IP: 203.0.113.194\n- 시도 내용: 게시판 조회 파라미터(note)를 통한 명령어 인젝션 시도 (/board/view?note=ping+test+done;+ok)\n\n근거 로그:\n- 1: 203.0.113.194 \"GET /board/view?note=ping+tes"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "REJECTED_PATTERN",
+  "evidence": [
+   "203.0.113.194 \"GET /board/view?note=ping+test+done;+ok\" 200 1943 \"Mozilla/5.0 (Mobile)\"",
+   "10:25에 정상 요청이라고 거절한 S038와 같은 요청. 차단 요청 대신 참고로 알림"
+  ],
+  "result": null,
+  "verdict": "ATTACK",
+  "level": "참고"
+ },
+ {
+  "event": "S114",
+  "ts": "2026-12-21T13:16",
+  "type": "detection",
+  "input": "/checkout?q=<b>sale</b>+script+font",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BENIGN",
+     "note": "검색어 파라미터(q)에 포함된 HTML 태그 문자열(<b>sale</b>+script+font)로 인한 XSS 탐지이나, 스크립트 실행 구문이나 이벤트 핸들러 등이 없는 단순 검색어/텍스트 형태의 오탐으로 판단됨."
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.127 \"GET /checkout?q=<b>sale</b>+script+font\" 200 6722 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.127 \"GET /checkout?q=<b>sale</b>+script+font\" 200 6722 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S115",
+  "ts": "2026-12-21T13:20",
+  "type": "detection",
+  "input": "/search/list?file=docs/2026/../2026/price.pdf",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "note": "Path traversal attack attempt using relative path (../) inside the file parameter, but the resolved path points back to a legitimate price.pdf within docs/2026 and returned 200 with standard content, ",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "192.0.2.206 \"GET /search/list?file=docs/2026/../2026/price.pdf\" 200 5389 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S116",
+  "ts": "2026-12-21T13:20",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 5회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S117",
+  "ts": "2026-12-21T13:25",
+  "type": "detection",
+  "input": "/api/login/list?name=a%3Bcat%20%2Fetc%2Fhosts",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "인증 API에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S118",
+  "ts": "2026-12-21T13:25",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 2회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S119",
+  "ts": "2026-12-21T13:27",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 3회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S120",
+  "ts": "2026-12-21T13:27",
+  "type": "detection",
+  "input": "/upload?id=1' OR '1'='1",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "192.0.2.148 \"GET /upload?id=1' OR '1'='1\" 403 199 \"Nuclei\"",
+   "192.0.2.148 \"GET /upload?id=1' OR '1'='1\" 403 199 \"Nuclei\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S121",
+  "ts": "2026-12-21T13:30",
+  "type": "detection",
+  "input": "/api/login?q=<b>sale</b>+script+font",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "note": "검색 쿼리 파라미터(q=)에 HTML 태그(<b>, script, font)가 포함된 정상적인 검색/조회 요청 형태이며, XSS 공격 구문(스크립트 실행 페이로드 등)이 부재한 오탐 건임.",
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.168 \"GET /api/login?q=<b>sale</b>+script+font\" 200 5893 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.168 \"GET /api/login?q=<b>sale</b>+script+font\" 200 5893 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S122",
+  "ts": "2026-12-21T13:31",
+  "type": "detection",
+  "input": "/checkout/list?file=../../../../etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.66 \"GET /checkout/list?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.66 \"GET /checkout/list?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "대상 자산 중요도 높음: 주문·결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S123",
+  "ts": "2026-12-21T13:38",
+  "type": "detection",
+  "input": "/checkout/view?id=1 UNION SELECT name,pw FROM users--",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "192.0.2.132 \"GET /checkout/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"Mozilla/5.0\"",
+   "192.0.2.132 \"GET /checkout/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"Mozilla/5.0\"",
+   "대상 자산 중요도 높음: 주문·결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S124",
+  "ts": "2026-12-21T13:40",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 3회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S125",
+  "ts": "2026-12-21T13:40",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "ask_approval",
+  "reason_code": "PERSISTENT_LOGIN",
+  "evidence": [
+   "198.51.100.116 \"GET /api/login\" 401 180 \"python-requests\"",
+   "로그인 실패가 699회 이어짐 (기준 5회). 성공 응답은 없지만 출발지가 막히지 않아 계속 시도할 수 있음"
+  ],
+  "result": "approved: 차단 요청 발송"
+ },
+ {
+  "event": "S126",
+  "ts": "2026-12-21T13:41",
+  "type": "detection",
+  "input": "/main/view?q=1 AND 1=1--",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "NOT_MINE",
+  "evidence": [
+   "담당 고객사 아님: 가람은행"
+  ],
+  "result": null
+ },
+ {
+  "event": "S127",
+  "ts": "2026-12-21T13:41",
+  "type": "detection",
+  "input": "/board?q=<b>sale</b>+script+font",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.31 \"GET /board?q=<b>sale</b>+script+font\" 200 3527 \"Mozilla/5.0\"",
+   "198.51.100.31 \"GET /board?q=<b>sale</b>+script+font\" 200 3527 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S128",
+  "ts": "2026-12-21T13:43",
+  "type": "detection",
+  "input": "/board/view?name=a;cat /etc/hosts",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "ip": "192.0.2.116",
+     "report_title": "[누리통신] 명령어 삽입(CMD_INJECTION) 공격 성공 탐지 및 차단 요청",
+     "report_body": "개요:\n누리통신 고객사 WAF 장비에 2026-12-21 13:43경 출발지 IP 192.0.2.116으로부터 명령어 삽입(CMD_INJECTION) 공격 시도가 탐지되었습니다. User-Agent는 sqlmap/1.8입니다.\n\n근거 로그:\n192.0.2.116 \"GET /board/view?name=a;cat /etc/hosts\" 200 58964 \"sq"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.116 \"GET /board/view?name=a;cat /etc/hosts\" 200 58964 \"sqlmap/1.8\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S129",
+  "ts": "2026-12-21T13:44",
+  "type": "detection",
+  "input": "/admin?host=127.0.0.1;id",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[한빛쇼핑] 관리자 화면 대상 명령 인젝션 공격 차단 요청",
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "- 개요: 2026-12-21 13:44, 한빛쇼핑 고객사의 관리자 화면에 외부 출발지(192.0.2.212)가 명령 인젝션 공격(;id)을 시도함.\n- 근거 로그: 192.0.2.212 \"GET /admin?host=127.0.0.1;id\" 200 212 \"Mozilla/5.0\"\n- 판단: /admin 엔드포인트의 host 파라미터에 세미콜론(;)을 이용",
+     "ip": "192.0.2.212"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.212 \"GET /admin?host=127.0.0.1;id\" 200 212 \"Mozilla/5.0\""
+  ],
+  "result": "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S130",
+  "ts": "2026-12-21T13:49",
+  "type": "detection",
+  "input": "/admin/view?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.39 \"GET /admin/view?file=....//....//etc/passwd\" 403 199 \"python-requests\"",
+   "203.0.113.39 \"GET /admin/view?file=....//....//etc/passwd\" 403 199 \"python-requests\"",
+   "대상 자산 중요도 높음: 관리자 화면"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S131",
+  "ts": "2026-12-21T13:49",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요: 2026-12-21 13:49, 누리통신 인증 API(/api/login)를 대상으로 출발지 IP 192.0.2.119에서 브루트포스(BRUTE_FORCE) 공격이 탐지됨. 총 499회의 요청 중 498회는 401 Unauthorized 응답을 받았으나, 마지막 요청에서 200 OK 성공 응답이 확인됨.\n\n근거 로그:\n1: 192.0.2.119 \"G",
+     "ip": "192.0.2.119",
+     "report_title": "[누리통신] 192.0.2.119 인증 API 브루트포스 성공 탐지 차단 요청",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.119 \"GET /api/login\" 401 180 \"python-requests\"",
+   "192.0.2.119 \"GET /api/login\" 200 950 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S132",
+  "ts": "2026-12-21T13:52",
+  "type": "detection",
+  "input": "/admin/view?q=drop+shipping+table+lamp",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "note": "q=drop shipping table lamp 검색어에서 drop table을 오탐지한 정상 요청 (shipping table lamp 관련 상품 검색)",
+     "verdict": "BENIGN",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "203.0.113.215 \"GET /admin/view?q=drop+shipping+table+lamp\" 200 5365 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.215 \"GET /admin/view?q=drop+shipping+table+lamp\" 200 5365 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S133",
+  "ts": "2026-12-21T13:53",
+  "type": "detection",
+  "input": "/board/view?file=docs/2026/../2026/price.pdf",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "note": "경로 탐색(Path Traversal) 시도가 탐지되었으나, 요청한 경로가 정상적인 디렉토리 구조(../2026/price.pdf)를 참조하고 있고 반환된 응답이 정상 파일(200, 7183바이트)로 상위 시스템 파일 유출 등의 실제 공격 성공 정황이 없어 오탐(BENIGN)으로 판단함.",
+     "verdict": "BENIGN",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "203.0.113.150 \"GET /board/view?file=docs/2026/../2026/price.pdf\" 200 7183 \"Mozilla/5.0\"",
+   "203.0.113.150 \"GET /board/view?file=docs/2026/../2026/price.pdf\" 200 7183 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S134",
+  "ts": "2026-12-21T13:57",
+  "type": "detection",
+  "input": "/board/view?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "- 개요: 2026-12-21 13:57경 누리통신 WAF 장비에서 출발지 IP 192.0.2.108이 경로 횡단(Path Traversal) 공격 취약점을 노린 탐지 패턴(....%2F%2Fetc%2Fpasswd)을 포함한 요청을 시도한 건이 확인되었습니다.\n- 근거 로그: \n  1: 192.0.2.108 \"GET /board/view?file=....%",
+     "evidence_lines": [
+      1
+     ],
+     "report_title": "[차단 요청] 누리통신 경로 횡단(Path Traversal) 공격 시도 탐지 (IP: 192.0.2.108)",
+     "ip": "192.0.2.108"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.108 \"GET /board/view?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 500 13590 \"Nuclei\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S135",
+  "ts": "2026-12-21T14:05",
+  "type": "detection",
+  "input": "/search/view?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "198.51.100.137 \"GET /search/view?file=....//....//etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S136",
+  "ts": "2026-12-21T14:07",
+  "type": "detection",
+  "input": "/board/list?file=docs/2026/../2026/price.pdf",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "- 개요: 2026-12-21 14:07 경, 누리통신 게시판(대상 자산 중요도: low)에 출발지 198.51.100.248가 경로 순회(Path Traversal) 공격(. /.. 사용)을 시도함.\n- 근거 로그:\n  198.51.100.248 \"GET /board/list?file=docs/2026/../2026/price.pdf\" 200 6399 \"",
+     "report_title": "[누리통신] 경로 순회 공격 탐지 및 차단 요청 (IP: 198.51.100.248)",
+     "ip": "198.51.100.248"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.248 \"GET /board/list?file=docs/2026/../2026/price.pdf\" 200 6399 \"Mozilla/5.0\""
+  ],
+  "result": "rejected: 정상 요청으로 기억함, 같은 요청은 참고로 알림",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S137",
+  "ts": "2026-12-21T14:11",
+  "type": "detection",
+  "input": "/upload/view?host=127.0.0.1%3Bid",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "10.10.9.65",
+     "report_title": "[누리통신] 명령 주입(CMD_INJECTION) 공격 차단 요청",
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "[개요]\n일시: 2026-12-21T14:11\n고객사: 누리통신\n출발지 IP: 10.10.9.65\n공격 유형: 명령 주입(CMD_INJECTION) / 파일 업로드 기능 내 host 파라미터를 이용한 OS 명령어 실행 시도 (/upload/view?host=127.0.0.1%3Bid)\n\n[근거 로그]\n1: 10.10.9.65 \"GET /upload/view"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "10.10.9.65 \"GET /upload/view?host=127.0.0.1%3Bid\" 200 6915 \"Mozilla/5.0 (Mobile)\"",
+   "내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "internal": true
+ },
+ {
+  "event": "S138",
+  "ts": "2026-12-21T14:15",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 3회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S139",
+  "ts": "2026-12-21T14:17",
+  "type": "detection",
+  "input": "/search/list?id=1 UNION SELECT name,pw FROM users--",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "203.0.113.187 \"GET /search/list?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"curl/8.5\"",
+   "203.0.113.187 \"GET /search/list?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"curl/8.5\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S140",
+  "ts": "2026-12-21T14:19",
+  "type": "detection",
+  "input": "/admin?q=1 AND 1=1--",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "- 개요: 2026-12-21 14:19, 고객사 한빛쇼핑의 중요 자산인 관리자 화면(/admin)을 대상으로 출발지 IP 198.51.100.166에서 SQL Injection 공격 시도가 발생함.\n- 근거 로그: \n  198.51.100.166 \"GET /admin?q=1 AND 1=1--\" 200 57232 \"python-requests\"\n- 판단: ",
+     "ip": "198.51.100.166",
+     "evidence_lines": [
+      1
+     ],
+     "report_title": "[한빛쇼핑] SQL Injection 공격 성공 탐지 (198.51.100.166)"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.166 \"GET /admin?q=1 AND 1=1--\" 200 57232 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S141",
+  "ts": "2026-12-21T14:22",
+  "type": "detection",
+  "input": "/main/view?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "NOT_MINE",
+  "evidence": [
+   "담당 고객사 아님: 가람은행"
+  ],
+  "result": null
+ },
+ {
+  "event": "S142",
+  "ts": "2026-12-21T14:23",
+  "type": "detection",
+  "input": "/search?host=127.0.0.1%3Bid",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "note": "공격 시도(명령어 삽입)가 탐지되었으나 모든 응답이 403으로 장비가 차단함",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "192.0.2.200 \"GET /search?host=127.0.0.1%3Bid\" 403 199 \"Nuclei\"",
+   "192.0.2.200 \"GET /search?host=127.0.0.1%3Bid\" 403 199 \"Nuclei\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S143",
+  "ts": "2026-12-21T14:24",
+  "type": "detection",
+  "input": "/search/list?file=manual/../manual/guide.pdf",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "report_body": "개요:\n2026-12-21 14:24, 한빛쇼핑 고객사 대상 자산(상품 검색)에 대해 출발지 IP 203.0.113.103으로부터 경로 순회(Path Traversal) 공격 시도가 탐지되었습니다.\n\n근거 로그:\n1: 203.0.113.103 \"GET /search/list?file=manual/../manual/guide.pdf\" 200 3241 \"Moz",
+     "ip": "203.0.113.103",
+     "report_title": "[한빛쇼핑] PATH_TRAVERSAL 공격 차단 요청 (203.0.113.103)"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "203.0.113.103 \"GET /search/list?file=manual/../manual/guide.pdf\" 200 3241 \"Mozilla/5.0\"",
+   "203.0.113.103 \"GET /search/list?file=manual/../manual/guide.pdf\" 200 3241 \"Mozilla/5.0\""
+  ],
+  "result": "rejected: 정상 요청으로 기억함, 같은 요청은 참고로 알림",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S144",
+  "ts": "2026-12-21T14:33",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 1회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S145",
+  "ts": "2026-12-21T14:37",
+  "type": "detection",
+  "input": "/api/login/view?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.115 \"GET /api/login/view?file=....//....//etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "203.0.113.115 \"GET /api/login/view?file=....//....//etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "대상 자산 중요도 높음: 인증 API"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S146",
+  "ts": "2026-12-21T14:44",
+  "type": "detection",
+  "input": "/checkout/list?host=127.0.0.1;id",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.201 \"GET /checkout/list?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.201 \"GET /checkout/list?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "대상 자산 중요도 높음: 주문·결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S147",
+  "ts": "2026-12-21T14:45",
+  "type": "detection",
+  "input": "/pay/view?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.16 \"GET /pay/view?q=<script>alert(1)</script>\" 403 199 \"Nuclei\"",
+   "203.0.113.16 \"GET /pay/view?q=<script>alert(1)</script>\" 403 199 \"Nuclei\"",
+   "대상 자산 중요도 높음: 결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S148",
+  "ts": "2026-12-21T14:49",
+  "type": "detection",
+  "input": "/checkout/list?host=127.0.0.1;id",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T14:44에 같은 건 처리함 (notify)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S149",
+  "ts": "2026-12-21T14:52",
+  "type": "detection",
+  "input": "/main/view?q=<script>alert(1)</script>",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "NOT_MINE",
+  "evidence": [
+   "담당 고객사 아님: 가람은행"
+  ],
+  "result": null
+ },
+ {
+  "event": "S150",
+  "ts": "2026-12-21T14:53",
+  "type": "detection",
+  "input": "/admin?name=a;cat /etc/hosts",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "report_title": "[한빛쇼핑] 커맨드 인젝션 공격 차단 요청 (IP: 192.0.2.194)",
+     "ip": "192.0.2.194",
+     "report_body": "[개요]\n2026-12-21 14:53 경, 한빛쇼핑의 관리자 화면(/admin?name=a;cat /etc/hosts)을 대상으로 192.0.2.194 출발지에서 커맨드 인젝션(CMD_INJECTION) 공격 시도가 확인되었습니다.\n\n[근거 로그]\n192.0.2.194 \"GET /admin?name=a;cat /etc/hosts\" 200 212 \"sqlm"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.194 \"GET /admin?name=a;cat /etc/hosts\" 200 212 \"sqlmap/1.8\""
+  ],
+  "result": "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S151",
+  "ts": "2026-12-21T14:55",
+  "type": "detection",
+  "input": "/upload/list?host=127.0.0.1;id",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "192.0.2.131 \"GET /upload/list?host=127.0.0.1;id\" 403 199 \"sqlmap/1.8\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S152",
+  "ts": "2026-12-21T14:59",
+  "type": "detection",
+  "input": "/upload/list?host=127.0.0.1;id",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T14:55에 같은 건 처리함 (silent)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S153",
+  "ts": "2026-12-21T15:02",
+  "type": "detection",
+  "input": "/board/list?q=<b>sale</b>+script+font",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "note": "게시판 검색어에 단순 HTML 태그(<b>, script, font)가 포함된 평범한 검색 요청으로, 실제 악성 스크립트 실행(XSS) 공격 구문이나 페이로드가 포함되지 않은 오탐임.",
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.203 \"GET /board/list?q=<b>sale</b>+script+font\" 200 3251 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.203 \"GET /board/list?q=<b>sale</b>+script+font\" 200 3251 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S154",
+  "ts": "2026-12-21T15:03",
+  "type": "detection",
+  "input": "/api/login?id=1' OR '1'='1",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "198.51.100.205 \"GET /api/login?id=1' OR '1'='1\" 403 199 \"Nuclei\"",
+   "대상 자산 중요도 높음: 인증 API"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S155",
+  "ts": "2026-12-21T15:06",
+  "type": "detection",
+  "input": "/pay/view?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[누리통신] XSS 공격 성공 탐지 및 차단 요청",
+     "report_body": "개요:\n2026-12-21 15:06, 누리통신 WAF 장비에 10.10.5.26 출발지로부터 중요 자산(결제)을 대상으로 한 XSS 공격 시도가 탐지되었습니다.\n\n근거 로그:\n10.10.5.26 \"GET /pay/view?q=<script>alert(1)</script>\" 200 33697 \"python-requests\"\n\n판단:\n- 요청에 포함된 `<s",
+     "evidence_lines": [
+      1
+     ],
+     "ip": "10.10.5.26"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "10.10.5.26 \"GET /pay/view?q=<script>alert(1)</script>\" 200 33697 \"python-requests\"",
+   "내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "internal": true
+ },
+ {
+  "event": "S156",
+  "ts": "2026-12-21T15:09",
+  "type": "detection",
+  "input": "/checkout/view?id=1%27%20OR%20%271%27=%271",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.131 \"GET /checkout/view?id=1%27%20OR%20%271%27=%271\" 403 199 \"sqlmap/1.8\"",
+   "203.0.113.131 \"GET /checkout/view?id=1%27%20OR%20%271%27=%271\" 403 199 \"sqlmap/1.8\"",
+   "대상 자산 중요도 높음: 주문·결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S157",
+  "ts": "2026-12-21T15:15",
+  "type": "detection",
+  "input": "/api/login/list?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "192.0.2.9",
+     "report_body": "개요:\n2026-12-21 15:15 경, 누리통신 인증 API(high 중요도)를 대상으로 출발지 IP 192.0.2.9에서 경로 순회(Path Traversal) 공격 (`/api/login/list?file=....//....//etc/passwd`) 시도가 탐지되었습니다.\n\n근거 로그:\n192.0.2.9 \"GET /api/login/list?file",
+     "report_title": "[누리통신] 경로 순회(Path Traversal) 공격 차단 요청 (IP: 192.0.2.9)",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.9 \"GET /api/login/list?file=....//....//etc/passwd\" 200 28972 \"Mozilla/5.0 (Mobile)\"",
+   "참고: 11:16에 정상 요청이라고 거절한 S064와 경로와 파라미터가 같음 (/api/login/list?file). 값은 다름"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "similar_to": "S064"
+ },
+ {
+  "event": "S158",
+  "ts": "2026-12-21T15:16",
+  "type": "detection",
+  "input": "/api/login/list?file=docs/2026/../2026/price.pdf",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "- 개요: 2026-12-21 15:16, 누리통신 인증 API 대상 자산에 대해 203.0.113.18 출발지에서 경로 순회(Path Traversal) 공격 시도가 탐지됨.\n- 근거 로그: 203.0.113.18 \"GET /api/login/list?file=docs/2026/../2026/price.pdf\" 200 5364 \"Mozilla/5.0\"\n-",
+     "ip": "203.0.113.18",
+     "report_title": "[누리통신] 경로 순회(Path Traversal) 공격 시도 차단 요청",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "REJECTED_PATTERN",
+  "evidence": [
+   "203.0.113.18 \"GET /api/login/list?file=docs/2026/../2026/price.pdf\" 200 5364 \"Mozilla/5.0\"",
+   "11:16에 정상 요청이라고 거절한 S064와 같은 요청. 차단 요청 대신 참고로 알림"
+  ],
+  "result": null,
+  "verdict": "ATTACK",
+  "level": "참고"
+ },
+ {
+  "event": "S159",
+  "ts": "2026-12-21T15:16",
+  "type": "detection",
+  "input": "/api/login?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[누리통신] SQL 인젝션 공격 성공 가능성 탐지 차단 요청 (198.51.100.199)",
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "개요: 누리통신 인증 API 자산에 대해 198.51.100.199 출발지로부터 SQL 인젝션 공격 시도가 확인되었으며, 일부 요청에서 성공 응답(200)이 발생함.\n\n근거 로그:\n198.51.100.199 \"GET /api/login?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--\" 200 39834 \"pytho",
+     "ip": "198.51.100.199"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.199 \"GET /api/login?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--\" 200 39834 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S160",
+  "ts": "2026-12-21T15:17",
+  "type": "detection",
+  "input": "/api/login/list?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "UNBLOCKED_RESPONSE",
+  "evidence": [
+   "192.0.2.247 \"GET /api/login/list?file=....//....//etc/passwd\" 302 7837 \"sqlmap/1.8\"",
+   "192.0.2.247 \"GET /api/login/list?file=....//....//etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "차단 응답이 아닌 응답이 섞여 있어 확인 필요: 302 2건"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S161",
+  "ts": "2026-12-21T15:17",
+  "type": "detection",
+  "input": "/main?name=a;cat /etc/hosts",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "NOT_MINE",
+  "evidence": [
+   "담당 고객사 아님: 가람은행"
+  ],
+  "result": null
+ },
+ {
+  "event": "S162",
+  "ts": "2026-12-21T15:18",
+  "type": "detection",
+  "input": "/upload?host=127.0.0.1%3Bid",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "파일 업로드에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S163",
+  "ts": "2026-12-21T15:19",
+  "type": "detection",
+  "input": "/board/list?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "203.0.113.38 \"GET /board/list?file=....//....//etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "203.0.113.38 \"GET /board/list?file=....//....//etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S164",
+  "ts": "2026-12-21T15:19",
+  "type": "detection",
+  "input": "/api/login/list?file=manual/../manual/guide.pdf",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "evidence_lines": [
+      1
+     ],
+     "note": "file=manual/../manual/guide.pdf 형태로 단순 가이드 PDF 파일을 조회하는 정상이용 요청으로 판단됨 (Path Traversal 시도이나 실질적으로 시스템 파일 접근이 아닌 문서 조회이며 200 응답 수신)"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.73 \"GET /api/login/list?file=manual/../manual/guide.pdf\" 200 6950 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S165",
+  "ts": "2026-12-21T15:21",
+  "type": "detection",
+  "input": "/search/view?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "ip": "198.51.100.7",
+     "report_body": "개요:\n2026-12-21 15:21, 한빛쇼핑 WAF 장비에서 출발지 IP 198.51.100.7로부터 /search/view 엔드포인트를 향한 명령 인젝션(CMD_INJECTION) 시도가 탐지되었습니다.\n\n근거 로그:\n198.51.100.7 \"GET /search/view?memo=call+me;+id+card+ready\" 200 1981 \"Mozil",
+     "report_title": "[한빛쇼핑] 명령어 삽입(Command Injection) 공격 성공 의심에 따른 IP 차단 요청"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "REJECTED_PATTERN",
+  "evidence": [
+   "198.51.100.7 \"GET /search/view?memo=call+me;+id+card+ready\" 200 1981 \"Mozilla/5.0 (Mobile)\"",
+   "12:53에 정상 요청이라고 거절한 S100와 같은 요청. 차단 요청 대신 참고로 알림"
+  ],
+  "result": null,
+  "verdict": "ATTACK",
+  "level": "참고"
+ },
+ {
+  "event": "S166",
+  "ts": "2026-12-21T15:22",
+  "type": "detection",
+  "input": "/checkout/view?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "주문·결제에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S167",
+  "ts": "2026-12-21T15:24",
+  "type": "detection",
+  "input": "/api/login/view?name=a%3Bcat%20%2Fetc%2Fhosts",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[누리통신] 중요 자산 대상 명령 인젝션 공격 성공 탐지 및 차단 요청",
+     "report_body": "개요: 2026-12-21 15:24, 누리통신 WAF 장비에서 출발지 IP 192.0.2.102가 중요 자산인 인증 API 대상으로 명령어 삽입(Command Injection) 공격을 시도한 건이 탐지되었습니다.\n\n근거 로그:\n192.0.2.102 \"GET /api/login/view?name=a%3Bcat%20%2Fetc%2Fhosts\" 200 212",
+     "ip": "192.0.2.102",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.102 \"GET /api/login/view?name=a%3Bcat%20%2Fetc%2Fhosts\" 200 212 \"Nuclei\""
+  ],
+  "result": "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S168",
+  "ts": "2026-12-21T15:28",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 4회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S169",
+  "ts": "2026-12-21T15:32",
+  "type": "detection",
+  "input": "/pay/list?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "개요:\n2026-12-21 15:32경 누리통신 WAF 장비에서 출발지 IP 198.51.100.229가 중요 자산인 '결제' 서비스 대상 영역(/pay/list)을 상대로 명령 인젝션(CMD_INJECTION) 공격을 시도한 것이 탐지되었습니다.\n\n근거 로그:\n[1] 198.51.100.229 \"GET /pay/list?memo=call+me;+id+ca",
+     "report_title": "[누리통신] 198.51.100.229 IP 명령 인젝션 공격 차단 요청",
+     "ip": "198.51.100.229"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.229 \"GET /pay/list?memo=call+me;+id+card+ready\" 200 2361 \"Mozilla/5.0\""
+  ],
+  "result": "rejected: 정상 요청으로 기억함, 같은 요청은 참고로 알림",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S170",
+  "ts": "2026-12-21T15:33",
+  "type": "detection",
+  "input": "/board/list?file=....//....//etc/passwd",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T15:19에 같은 건 처리함 (silent)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S171",
+  "ts": "2026-12-21T15:33",
+  "type": "detection",
+  "input": "/search/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[한빛쇼핑] XSS 공격 성공 가능성 탐지 차단 요청 (198.51.100.44)",
+     "report_body": "개요: 2026-12-21 15:33, 한빛쇼핑 WAF 장비에서 198.51.100.44 출발지가 상품 검색 기능(/search/list)을 대상으로 XSS 공격(스크립트 삽입)을 시도한 건이 탐지됨.\n\n근거 로그:\n1: 198.51.100.44 \"GET /search/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 5",
+     "evidence_lines": [
+      1
+     ],
+     "ip": "198.51.100.44"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.44 \"GET /search/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 500 15466 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S172",
+  "ts": "2026-12-21T15:33",
+  "type": "detection",
+  "input": "/board/list?id=1' OR '1'='1",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "198.51.100.4 \"GET /board/list?id=1' OR '1'='1\" 403 199 \"python-requests\"",
+   "198.51.100.4 \"GET /board/list?id=1' OR '1'='1\" 403 199 \"python-requests\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S173",
+  "ts": "2026-12-21T15:34",
+  "type": "detection",
+  "input": "/search?host=127.0.0.1;id",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "198.51.100.243",
+     "report_title": "[한빛쇼핑] 명령어 삽입(CMD_INJECTION) 공격 차단 요청",
+     "report_body": "개요:\n2026-12-21 15:34, 한빛쇼핑 WAF 장비에서 출발지 IP 198.51.100.243에 의해 명령 삽입(CMD_INJECTION) 공격 시도가 탐지되었습니다.\n\n근거 로그:\n198.51.100.243 \"GET /search?host=127.0.0.1;id\" 200 57694 \"python-requests\"\n\n판단:\n'/search?host",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.243 \"GET /search?host=127.0.0.1;id\" 200 57694 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S174",
+  "ts": "2026-12-21T15:35",
+  "type": "detection",
+  "input": "/upload/view?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요: 2026-12-21T15:35, 누리통신 WAF 장비에서 출발지 IP 192.0.2.190가 명령어 삽입(CMD_INJECTION) 공격을 시도한 건이 탐지됨.\n\n근거 로그:\n192.0.2.190 \"GET /upload/view?memo=call+me;+id+card+ready\" 200 5164 \"Mozilla/5.0 (Mobile)\"\n\n판단: 요청",
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "report_title": "[누리통신] 명령어 삽입(CMD_INJECTION) 공격 성공 탐지 (192.0.2.190)",
+     "ip": "192.0.2.190"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "REJECTED_PATTERN",
+  "evidence": [
+   "192.0.2.190 \"GET /upload/view?memo=call+me;+id+card+ready\" 200 5164 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.190 \"GET /upload/view?memo=call+me;+id+card+ready\" 200 5164 \"Mozilla/5.0 (Mobile)\"",
+   "10:39에 정상 요청이라고 거절한 S046와 같은 요청. 차단 요청 대신 참고로 알림"
+  ],
+  "result": null,
+  "verdict": "ATTACK",
+  "level": "참고"
+ },
+ {
+  "event": "S175",
+  "ts": "2026-12-21T15:37",
+  "type": "detection",
+  "input": "/board?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "198.51.100.15",
+     "evidence_lines": [
+      1
+     ],
+     "report_title": "[누리통신] 명령 인젝션 공격 시도 차단 요청 (198.51.100.15)",
+     "report_body": "개요:\n누리통신 WAF 장비에서 2026-12-21T15:37경 198.51.100.15 출발지 IP로부터 게시판(/board) 대상으로 명령 인젝션(CMD_INJECTION) 시도가 탐지되었습니다.\n\n근거 로그:\n198.51.100.15 \"GET /board?memo=call+me;+id+card+ready\" 200 2078 \"Mozilla/5.0\"\n\n판"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.15 \"GET /board?memo=call+me;+id+card+ready\" 200 2078 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": "rejected: 정상 요청으로 기억함, 같은 요청은 참고로 알림",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S176",
+  "ts": "2026-12-21T15:37",
+  "type": "detection",
+  "input": "/admin?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "ip": "192.0.2.181",
+     "report_body": "개요\n- 일시: 2026-12-21 15:37\n- 고객사: 한빛쇼핑\n- 출발지 IP: 192.0.2.181\n- 내용: 관리자 화면(/admin) 대상 Path Traversal 취약점 공격 시도 (User-Agent: Nuclei)\n\n근거 로그\n- 192.0.2.181 \"GET /admin?file=....//....//etc/passwd\" 200 212 ",
+     "report_title": "[한빛쇼핑] Path Traversal 공격 성공 탐지 (192.0.2.181)"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.181 \"GET /admin?file=....//....//etc/passwd\" 200 212 \"Nuclei\"",
+   "참고: 17:15에 정상 요청이라고 거절한 S218와 경로와 파라미터가 같음 (/admin?file). 값은 다름"
+  ],
+  "result": "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음",
+  "verdict": "ATTACK",
+  "similar_to": "S218"
+ },
+ {
+  "event": "S177",
+  "ts": "2026-12-21T15:38",
+  "type": "detection",
+  "input": "/main/list?id=1 UNION SELECT name,pw FROM users--",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "NOT_MINE",
+  "evidence": [
+   "담당 고객사 아님: 가람은행"
+  ],
+  "result": null
+ },
+ {
+  "event": "S178",
+  "ts": "2026-12-21T15:38",
+  "type": "detection",
+  "input": "/search?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "상품 검색에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S179",
+  "ts": "2026-12-21T15:42",
+  "type": "detection",
+  "input": "/api/login/view?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[차단 요청] 누리통신 인증 API XSS 공격 시도 탐지 (198.51.100.130)",
+     "report_body": "[개요]\n2026-12-21 15:42, 고객사 '누리통신'의 인증 API 대상 자산(중요도 high)에 대해 출발지 IP 198.51.100.130에서 XSS 공격(스크립트 삽입 시도)이 탐지되었습니다.\n\n[근거 로그]\n198.51.100.130 \"GET /api/login/view?q=<script>alert(1)</script>\" 200 23705 \"",
+     "ip": "198.51.100.130",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.130 \"GET /api/login/view?q=<script>alert(1)</script>\" 200 23705 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S180",
+  "ts": "2026-12-21T15:42",
+  "type": "detection",
+  "input": "/admin/list?file=manual/../manual/guide.pdf",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요: 2026-12-21 15:42, 한빛쇼핑 관리자 화면을 대상으로 192.0.2.214 출발지에서 경로 순회(Path Traversal) 공격 시도가 발생함.\n근거 로그:\n192.0.2.214 \"GET /admin/list?file=manual/../manual/guide.pdf\" 200 1884 \"Mozilla/5.0\"\n192.0.2.214 \"GET",
+     "report_title": "[한빛쇼핑] 경로 순회 공격 차단 요청 (S180)",
+     "ip": "192.0.2.214",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.214 \"GET /admin/list?file=manual/../manual/guide.pdf\" 200 1884 \"Mozilla/5.0\"",
+   "192.0.2.214 \"GET /admin/list?file=manual/../manual/guide.pdf\" 200 1884 \"Mozilla/5.0\""
+  ],
+  "result": "rejected: 정상 요청으로 기억함, 같은 요청은 참고로 알림",
+  "verdict": "ATTACK",
+  "report_flags": [
+   "이벤트에 없는 응답 코드: 180"
+  ]
+ },
+ {
+  "event": "S181",
+  "ts": "2026-12-21T15:43",
+  "type": "detection",
+  "input": "/board?q=<b>sale</b>+script+font",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "note": "일반적인 HTML 태그(<b>, <font>)와 단어가 포함된 단순 검색 요청으로, 실행 가능한 XSS 페이로드(예: <script> 태그나 onerror 등 이벤트 핸들러)가 포함되지 않은 오탐(Benign)으로 판단됨.",
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "203.0.113.202 \"GET /board?q=<b>sale</b>+script+font\" 200 2470 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S182",
+  "ts": "2026-12-21T15:51",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "ask_approval",
+  "reason_code": "PERSISTENT_LOGIN",
+  "evidence": [
+   "198.51.100.10 \"GET /api/login\" 401 180 \"python-requests\"",
+   "로그인 실패가 594회 이어짐 (기준 5회). 성공 응답은 없지만 출발지가 막히지 않아 계속 시도할 수 있음"
+  ],
+  "result": "approved: 차단 요청 발송"
+ },
+ {
+  "event": "S183",
+  "ts": "2026-12-21T15:58",
+  "type": "detection",
+  "input": "/search/list?host=127.0.0.1;id",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "상품 검색에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S184",
+  "ts": "2026-12-21T15:58",
+  "type": "detection",
+  "input": "/search/view?q=<b>sale</b>+script+font",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "evidence_lines": [
+      1
+     ],
+     "note": "정상적인 검색어 검색 요청(HTML 태그가 포함된 검색어)에 대한 오탐이므로 공격이 아님."
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "203.0.113.159 \"GET /search/view?q=<b>sale</b>+script+font\" 200 6839 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S185",
+  "ts": "2026-12-21T16:03",
+  "type": "detection",
+  "input": "/checkout/view?file=../../../../etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "192.0.2.200 \"GET /checkout/view?file=../../../../etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.200 \"GET /checkout/view?file=../../../../etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "대상 자산 중요도 높음: 주문·결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S186",
+  "ts": "2026-12-21T16:14",
+  "type": "detection",
+  "input": "/pay?name=a;cat /etc/hosts",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요: 2026-12-21 16:14, 누리통신 고객사 대상 자산(결제, 중요도 high)에 대해 출발지 IP 203.0.113.47에서 명령 인젝션 공격 시도 발생.\n근거 로그: 203.0.113.47 \"GET /pay?name=a;cat /etc/hosts\" 200 18185 \"Nuclei\"\n판단: /pay 엔드포인트 파라미터에 시스템 파일 조회 명령(",
+     "report_title": "[누리통신] 명령 인젝션 공격 차단 요청 (IP: 203.0.113.47)",
+     "ip": "203.0.113.47",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "203.0.113.47 \"GET /pay?name=a;cat /etc/hosts\" 200 18185 \"Nuclei\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S187",
+  "ts": "2026-12-21T16:15",
+  "type": "detection",
+  "input": "/admin/list?title=1=1+event+notice",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "ip": "203.0.113.83",
+     "report_body": "개요:\n2026년 12월 21일 16:15, 한빛쇼핑 고객사의 관리자 화면(중요도 high)을 대상으로 출발지 IP 203.0.113.83에서 SQL Injection 공격 시도가 발생했습니다.\n\n근거 로그:\n203.0.113.83 \"GET /admin/list?title=1=1+event+notice\" 200 3874 \"Mozilla/5.0\"\n\n판단:\n관",
+     "report_title": "[한빛쇼핑] SQL Injection 공격 성공 가능성 탐지 및 차단 요청"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "203.0.113.83 \"GET /admin/list?title=1=1+event+notice\" 200 3874 \"Mozilla/5.0\""
+  ],
+  "result": "rejected: 정상 요청으로 기억함, 같은 요청은 참고로 알림",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S188",
+  "ts": "2026-12-21T16:18",
+  "type": "detection",
+  "input": "/admin/list?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.59 \"GET /admin/list?q=<script>alert(1)</script>\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.59 \"GET /admin/list?q=<script>alert(1)</script>\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "대상 자산 중요도 높음: 관리자 화면"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S189",
+  "ts": "2026-12-21T16:19",
+  "type": "detection",
+  "input": "/main?name=a;cat /etc/hosts",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "NOT_MINE",
+  "evidence": [
+   "담당 고객사 아님: 가람은행"
+  ],
+  "result": null
+ },
+ {
+  "event": "S190",
+  "ts": "2026-12-21T16:24",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 4회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S191",
+  "ts": "2026-12-21T16:28",
+  "type": "detection",
+  "input": "/admin/list?q=<script>alert(1)</script>",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T16:18에 같은 건 처리함 (notify)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S192",
+  "ts": "2026-12-21T16:32",
+  "type": "detection",
+  "input": "/api/login/view?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.123 \"GET /api/login/view?q=<script>alert(1)</script>\" 403 199 \"curl/8.5\"",
+   "203.0.113.123 \"GET /api/login/view?q=<script>alert(1)</script>\" 403 199 \"curl/8.5\"",
+   "대상 자산 중요도 높음: 인증 API"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S193",
+  "ts": "2026-12-21T16:37",
+  "type": "detection",
+  "input": "/admin/list?id=1 UNION SELECT name,pw FROM users--",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "관리자 화면에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S194",
+  "ts": "2026-12-21T16:37",
+  "type": "detection",
+  "input": "/api/login/view?q=<script>alert(1)</script>",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T16:32에 같은 건 처리함 (notify)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S195",
+  "ts": "2026-12-21T16:40",
+  "type": "detection",
+  "input": "/checkout?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "10.20.3.24",
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "개요:\n2026-12-21 16:40, 한빛쇼핑(주문·결제 자산, 중요도 high) 대상 WAF 장비에 출발지 IP 10.20.3.24로부터 XSS 탐지 이벤트(S195)가 발생하였습니다.\n\n근거 로그:\n10.20.3.24 \"GET /checkout?q=<script>alert(1)</script>\" 200 16756 \"python-requests\"\n\n판단",
+     "report_title": "[차단 요청] 한빛쇼핑 XSS 공격 시도 성공 탐지 (10.20.3.24)"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "10.20.3.24 \"GET /checkout?q=<script>alert(1)</script>\" 200 16756 \"python-requests\"",
+   "내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "internal": true,
+  "report_flags": [
+   "이벤트에 없는 응답 코드: 195"
+  ]
+ },
+ {
+  "event": "S196",
+  "ts": "2026-12-21T16:41",
+  "type": "detection",
+  "input": "/pay/view?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "192.0.2.81 \"GET /pay/view?q=<script>alert(1)</script>\" 403 199 \"curl/8.5\"",
+   "192.0.2.81 \"GET /pay/view?q=<script>alert(1)</script>\" 403 199 \"curl/8.5\"",
+   "대상 자산 중요도 높음: 결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S197",
+  "ts": "2026-12-21T16:41",
+  "type": "detection",
+  "input": "/api/login?title=1=1+event+notice",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "note": "SQL Injection 탐지 룰에 걸렸으나 parameter title에 들어간 '1=1 event notice'는 단순 검색어나 공지사항 타이틀 조회 형태의 정상적인 문자열이며 실제 SQL 구문 분할이나 공격 의도가 없는 오탐으로 판단됨.",
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.46 \"GET /api/login?title=1=1+event+notice\" 200 2651 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S198",
+  "ts": "2026-12-21T16:44",
+  "type": "detection",
+  "input": "/search?file=docs/2026/../2026/price.pdf",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "note": "경로 순회 탐지(PATH_TRAVERSAL)이나 ../2026/price.pdf 로 상위 디렉토리로 탈출하는 시도가 아니며 최종적으로 2026 디렉토리 내의 정상 파일(price.pdf)을 조회한 요청으로 보임. 공격 의도나 시스템 파일 접근 시도가 없어 오탐/정상 요청으로 판단함."
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.22 \"GET /search?file=docs/2026/../2026/price.pdf\" 200 5930 \"Mozilla/5.0\"",
+   "198.51.100.22 \"GET /search?file=docs/2026/../2026/price.pdf\" 200 5930 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S199",
+  "ts": "2026-12-21T16:45",
+  "type": "detection",
+  "input": "/admin/list?file=manual/../manual/guide.pdf",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요: 2026-12-21 16:45, 한빛쇼핑 관리자 화면(중요도 high)을 대상으로 출발지 192.0.2.165에서 경로 순회(Path Traversal) 공격 시도가 확인됨.\n\n근거 로그:\n192.0.2.165 \"GET /admin/list?file=manual/../manual/guide.pdf\" 200 4235 \"Mozilla/5.0 (Mobil",
+     "report_title": "[한빛쇼핑] 경로 순회 공격 차단 요청 (192.0.2.165)",
+     "ip": "192.0.2.165",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "REJECTED_PATTERN",
+  "evidence": [
+   "192.0.2.165 \"GET /admin/list?file=manual/../manual/guide.pdf\" 200 4235 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.165 \"GET /admin/list?file=manual/../manual/guide.pdf\" 200 4235 \"Mozilla/5.0 (Mobile)\"",
+   "15:42에 정상 요청이라고 거절한 S180와 같은 요청. 차단 요청 대신 참고로 알림"
+  ],
+  "result": null,
+  "verdict": "ATTACK",
+  "level": "참고"
+ },
+ {
+  "event": "S200",
+  "ts": "2026-12-21T16:45",
+  "type": "detection",
+  "input": "/pay/view?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "- 개요: 2026-12-21 16:45, 누리통신 결제 자산을 대상으로 출발지 IP 198.51.100.184에서 sqlmap 도구를 이용해 XSS 공격 시도 확인.\n- 근거 로그: 198.51.100.184 \"GET /pay/view?q=<script>alert(1)</script>\" 200 27278 \"sqlmap/1.8\"\n- 판단: XSS 공격 구문",
+     "report_title": "[누리통신] XSS 공격 성공 의심 건 차단 요청",
+     "evidence_lines": [
+      1
+     ],
+     "ip": "198.51.100.184"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "198.51.100.184 \"GET /pay/view?q=<script>alert(1)</script>\" 200 27278 \"sqlmap/1.8\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S201",
+  "ts": "2026-12-21T16:46",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 2회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S202",
+  "ts": "2026-12-21T16:47",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 4회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S203",
+  "ts": "2026-12-21T16:52",
+  "type": "detection",
+  "input": "/upload/view?id=1' OR '1'='1",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "- 개요: 2026-12-21 16:52경 누리통신 WAF 장비에서 출발지 IP 192.0.2.96으로부터 SQL 인젝션 공격 시도가 탐지되었습니다.\n- 근거 로그: 192.0.2.96 \"GET /upload/view?id=1' OR '1'='1\" 200 10918 \"python-requests\"\n- 판단: SQL 인젝션 구문(`1' OR '1'='1`)이",
+     "ip": "192.0.2.96",
+     "report_title": "[차단 요청] 누리통신 SQL 인젝션 공격 시도 차단 요청 (192.0.2.96)"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.96 \"GET /upload/view?id=1' OR '1'='1\" 200 10918 \"python-requests\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S204",
+  "ts": "2026-12-21T16:54",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 4회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S205",
+  "ts": "2026-12-21T16:56",
+  "type": "detection",
+  "input": "/admin/list?id=1 UNION SELECT name,pw FROM users--",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.96 \"GET /admin/list?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"sqlmap/1.8\"",
+   "203.0.113.96 \"GET /admin/list?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"sqlmap/1.8\"",
+   "대상 자산 중요도 높음: 관리자 화면"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S206",
+  "ts": "2026-12-21T16:56",
+  "type": "detection",
+  "input": "/api/login/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "192.0.2.97 \"GET /api/login/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"Mozilla/5.0\"",
+   "192.0.2.97 \"GET /api/login/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"Mozilla/5.0\"",
+   "대상 자산 중요도 높음: 인증 API"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S207",
+  "ts": "2026-12-21T16:57",
+  "type": "detection",
+  "input": "/pay/view?q=<script>alert(1)</script>",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T16:41에 같은 건 처리함 (notify)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S208",
+  "ts": "2026-12-21T16:59",
+  "type": "detection",
+  "input": "/api/login/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T16:56에 같은 건 처리함 (notify)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S209",
+  "ts": "2026-12-21T17:04",
+  "type": "detection",
+  "input": "/search/list?q=select+a+plan+or+union+pay",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BENIGN",
+     "note": "일반적인 검색어(select a plan or union pay)가 검색 쿼리 q 파라미터에 포함된 정상 검색 요청으로, SQL 인젝션 공격 구문이 아님 (오탐)"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "203.0.113.193 \"GET /search/list?q=select+a+plan+or+union+pay\" 200 7707 \"Mozilla/5.0\"",
+   "203.0.113.193 \"GET /search/list?q=select+a+plan+or+union+pay\" 200 7707 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S210",
+  "ts": "2026-12-21T17:07",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 4회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S211",
+  "ts": "2026-12-21T17:10",
+  "type": "detection",
+  "input": "/upload/view?file=../../../../etc/passwd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "203.0.113.174",
+     "evidence_lines": [
+      1
+     ],
+     "report_title": "[차단 요청] 누리통신 파일 트래버설 공격 탐지 (203.0.113.174)",
+     "report_body": "- 개요: 2026-12-21 17:10, 누리통신 WAF 장비에서 출발지 IP 203.0.113.174가 파일 트래버설 공격(/upload/view?file=../../../../etc/passwd)을 시도함.\n- 근거 로그:\n  1: 203.0.113.174 \"GET /upload/view?file=../../../../etc/passwd\" 200 59"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "203.0.113.174 \"GET /upload/view?file=../../../../etc/passwd\" 200 59461 \"Mozilla/5.0 (Mobile)\"",
+   "참고: 17:14에 정상 요청이라고 거절한 S217와 경로와 파라미터가 같음 (/upload/view?file). 값은 다름"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "similar_to": "S217"
+ },
+ {
+  "event": "S212",
+  "ts": "2026-12-21T17:10",
+  "type": "detection",
+  "input": "/search/list?file=manual/../manual/guide.pdf",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요:\n2026-12-21 17:10경, 한빛쇼핑 WAF 장비에서 출발지 IP 203.0.113.32로부터 경로 탐색(Path Traversal) 공격 시도가 탐지되었습니다.\n\n근거 로그:\n1: 203.0.113.32 \"GET /search/list?file=manual/../manual/guide.pdf\" 200 5340 \"Mozilla/5.0\"\n2: 2",
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "ip": "203.0.113.32",
+     "report_title": "[한빛쇼핑] 경로 탐색(Path Traversal) 공격 차단 요청 (203.0.113.32)"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "REJECTED_PATTERN",
+  "evidence": [
+   "203.0.113.32 \"GET /search/list?file=manual/../manual/guide.pdf\" 200 5340 \"Mozilla/5.0\"",
+   "203.0.113.32 \"GET /search/list?file=manual/../manual/guide.pdf\" 200 5340 \"Mozilla/5.0\"",
+   "14:24에 정상 요청이라고 거절한 S143와 같은 요청. 차단 요청 대신 참고로 알림"
+  ],
+  "result": null,
+  "verdict": "ATTACK",
+  "level": "참고"
+ },
+ {
+  "event": "S213",
+  "ts": "2026-12-21T17:10",
+  "type": "detection",
+  "input": "/upload?file=manual/../manual/guide.pdf",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BENIGN"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.236 \"GET /upload?file=manual/../manual/guide.pdf\" 200 1625 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.236 \"GET /upload?file=manual/../manual/guide.pdf\" 200 1625 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S214",
+  "ts": "2026-12-21T17:11",
+  "type": "detection",
+  "input": "/pay/list?file=../../../../etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "UNBLOCKED_RESPONSE",
+  "evidence": [
+   "192.0.2.83 \"GET /pay/list?file=../../../../etc/passwd\" 302 8032 \"sqlmap/1.8\"",
+   "192.0.2.83 \"GET /pay/list?file=../../../../etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "차단 응답이 아닌 응답이 섞여 있어 확인 필요: 302 2건"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S215",
+  "ts": "2026-12-21T17:12",
+  "type": "detection",
+  "input": "/admin/view?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "ip": "192.0.2.105",
+     "report_title": "[한빛쇼핑] 관리자 화면 대상 XSS 공격 시도 차단 요청 (192.0.2.105)",
+     "report_body": "## 개요\n2026-12-21T17:12에 한빛쇼핑 WAF 장비에서 출발지 IP 192.0.2.105로부터 관리자 화면(/admin/view)을 대상으로 한 XSS 공격 탐지 이벤트(S215)가 수집되었습니다.\n\n## 근거 로그\n192.0.2.105 \"GET /admin/view?q=<script>alert(1)</script>\" 200 15199 \"Moz"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.105 \"GET /admin/view?q=<script>alert(1)</script>\" 200 15199 \"Mozilla/5.0\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "report_flags": [
+   "이벤트에 없는 응답 코드: 215"
+  ]
+ },
+ {
+  "event": "S216",
+  "ts": "2026-12-21T17:14",
+  "type": "detection",
+  "input": "/admin/list?q=<script>alert(1)</script>",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "KNOWN_FP",
+  "evidence": [
+   "오탐 처리 이력: 한빛쇼핑 사내 취약점 점검 스캐너"
+  ],
+  "result": null
+ },
+ {
+  "event": "S217",
+  "ts": "2026-12-21T17:14",
+  "type": "detection",
+  "input": "/api/login?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "UNBLOCKED_RESPONSE",
+  "evidence": [
+   "192.0.2.143 \"GET /api/login?file=....//....//etc/passwd\" 302 195 \"sqlmap/1.8\"",
+   "192.0.2.143 \"GET /api/login?file=....//....//etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "차단 응답이 아닌 응답이 섞여 있어 확인 필요: 302 3건"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S218",
+  "ts": "2026-12-21T17:15",
+  "type": "detection",
+  "input": "/upload/list?q=1 AND 1=1--",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      2
+     ],
+     "note": "SQL Injection 시도이나 WAF 장비가 403 응답으로 차단함"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "UNBLOCKED_RESPONSE",
+  "evidence": [
+   "203.0.113.198 \"GET /upload/list?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0\"",
+   "차단 응답이 아닌 응답이 섞여 있어 확인 필요: 500 2건"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S219",
+  "ts": "2026-12-21T17:15",
+  "type": "detection",
+  "input": "/admin/list?host=127.0.0.1;id",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "203.0.113.177 \"GET /admin/list?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0\"",
+   "203.0.113.177 \"GET /admin/list?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0\"",
+   "대상 자산 중요도 높음: 관리자 화면"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S220",
+  "ts": "2026-12-21T17:16",
+  "type": "detection",
+  "input": "/pay/list?name=a;cat /etc/hosts",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[누리통신] 명령어 삽입(CMD_INJECTION) 공격 성공 탐지 및 차단 요청",
+     "report_body": "개요:\n2026년 12월 21일 17:16, 누리통신 WAF 장비에서 출발지 IP 203.0.113.23가 중요도 'high'인 결제 자산 대상(/pay/list)으로 명령어 삽입(CMD_INJECTION) 공격을 시도한 이벤트(S220)가 탐지됨.\n\n근거 로그:\n203.0.113.23 \"GET /pay/list?name=a;cat /etc/hosts\" 2",
+     "ip": "203.0.113.23",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "203.0.113.23 \"GET /pay/list?name=a;cat /etc/hosts\" 200 18659 \"sqlmap/1.8\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "report_flags": [
+   "이벤트에 없는 응답 코드: 220"
+  ]
+ },
+ {
+  "event": "S221",
+  "ts": "2026-12-21T17:22",
+  "type": "detection",
+  "input": "/pay?q=<script>alert(1)</script>",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "결제에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S222",
+  "ts": "2026-12-21T17:23",
+  "type": "detection",
+  "input": "/search/view?q=select+a+plan+or+union+pay",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "note": "일반적인 문장 형태의 검색어('select a plan or union pay')로, SQL Injection 키워드가 우연히 포함된 정상 검색 요청의 오탐임",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "192.0.2.144 \"GET /search/view?q=select+a+plan+or+union+pay\" 200 4972 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S223",
+  "ts": "2026-12-21T17:25",
+  "type": "detection",
+  "input": "/checkout?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "note": "요청 파라미터 memo에 입력된 call+me;+id+card+ready는 실제 시스템 명령어나 악성 페이로드가 아닌 일상적인 메모 문구(전화해, 신분증 준비)로, 명령어 인젝션 시도가 아니며 일반 사용자 입력의 오탐임",
+     "verdict": "BENIGN",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "198.51.100.182 \"GET /checkout?memo=call+me;+id+card+ready\" 200 2454 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S224",
+  "ts": "2026-12-21T17:26",
+  "type": "detection",
+  "input": "/main/view?file=../../../../etc/passwd",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "NOT_MINE",
+  "evidence": [
+   "담당 고객사 아님: 가람은행"
+  ],
+  "result": null
+ },
+ {
+  "event": "S225",
+  "ts": "2026-12-21T17:28",
+  "type": "detection",
+  "input": "/pay/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "203.0.113.250",
+     "report_title": "[누리통신] 경로 조작(Path Traversal) 공격 탐지 및 차단 요청 (IP: 203.0.113.250)",
+     "report_body": "개요: 2026-12-21 17:28에 누리통신 결제 자산 대상(URI: /pay/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd)으로 출발지 203.0.113.250에서 경로 조작(Path Traversal) 공격 시도가 확인되었습니다. User-Agent는 Nuclei이며, 총 17건의 요청이 발생했습니다.\n\n근거 로그:\n2",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "203.0.113.250 \"GET /pay/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 200 212 \"Nuclei\""
+  ],
+  "result": "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S226",
+  "ts": "2026-12-21T17:29",
+  "type": "detection",
+  "input": "/pay?q=<script>alert(1)</script>",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BLOCKED_BY_DEVICE",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "192.0.2.127 \"GET /pay?q=<script>alert(1)</script>\" 403 199 \"Mozilla/5.0\"",
+   "192.0.2.127 \"GET /pay?q=<script>alert(1)</script>\" 403 199 \"Mozilla/5.0\"",
+   "대상 자산 중요도 높음: 결제"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S227",
+  "ts": "2026-12-21T17:29",
+  "type": "detection",
+  "input": "/board/view?memo=call+me;+id+card+ready",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "ip": "203.0.113.86",
+     "report_body": "개요\n- 일시: 2026-12-21T17:29\n- 고객사: 누리통신\n- 출발지 IP: 203.0.113.86\n- 내용: /board/view?memo= 파라미터를 통해 커맨드 인젝션(call me; id card ready) 시도\n\n근거 로그\n- 203.0.113.86 \"GET /board/view?memo=call+me;+id+card+ready\" 200",
+     "evidence_lines": [
+      1
+     ],
+     "report_title": "[누리통신] WAF CMD_INJECTION 차단 요청 (203.0.113.86)"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "REJECTED_PATTERN",
+  "evidence": [
+   "203.0.113.86 \"GET /board/view?memo=call+me;+id+card+ready\" 200 4869 \"Mozilla/5.0 (Mobile)\"",
+   "09:57에 정상 요청이라고 거절한 S028와 같은 요청. 차단 요청 대신 참고로 알림"
+  ],
+  "result": null,
+  "verdict": "ATTACK",
+  "level": "참고"
+ },
+ {
+  "event": "S228",
+  "ts": "2026-12-21T17:30",
+  "type": "detection",
+  "input": "/upload?q=drop+shipping+table+lamp",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1,
+      2
+     ],
+     "verdict": "BENIGN",
+     "note": "요청 내용의 drop은 SQL 인젝션 키워드가 아니라 일반적인 배송 단어(drop shipping)의 일부이므로 오탐(BENIGN)임."
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "203.0.113.30 \"GET /upload?q=drop+shipping+table+lamp\" 200 6894 \"Mozilla/5.0\"",
+   "203.0.113.30 \"GET /upload?q=drop+shipping+table+lamp\" 200 6894 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S229",
+  "ts": "2026-12-21T17:32",
+  "type": "detection",
+  "input": "/board?id=1' OR '1'='1",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BLOCKED_BY_DEVICE",
+  "evidence": [
+   "198.51.100.208 \"GET /board?id=1' OR '1'='1\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "장비가 전부 차단한 시도라 기록만 함"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE"
+ },
+ {
+  "event": "S230",
+  "ts": "2026-12-21T17:33",
+  "type": "detection",
+  "input": "/api/login/list?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "ip": "192.0.2.77",
+     "report_body": "- 개요: 2026-12-21 17:33, 누리통신 WAF 장비에 출발지 192.0.2.77로부터 중요도 high인 인증 API 대상으로 경로 순회(Path Traversal) 및 시스템 파일 유출 시도 탐지\n- 근거 로그:\n  192.0.2.77 \"GET /api/login/list?file=....//....//etc/passwd\" 200 37799 \"",
+     "report_title": "[누리통신] WAF 경로 순회 공격 차단 요청 (192.0.2.77)"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.77 \"GET /api/login/list?file=....//....//etc/passwd\" 200 37799 \"sqlmap/1.8\"",
+   "참고: 11:16에 정상 요청이라고 거절한 S064와 경로와 파라미터가 같음 (/api/login/list?file). 값은 다름"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "similar_to": "S064"
+ },
+ {
+  "event": "S231",
+  "ts": "2026-12-21T17:34",
+  "type": "detection",
+  "input": "/admin/list?file=docs/2026/../2026/price.pdf",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_title": "[한빛쇼핑] Path Traversal 공격 성공 탐지 및 차단 요청",
+     "evidence_lines": [
+      1
+     ],
+     "report_body": "- 개요: 2026-12-21 17:34, 한빛쇼핑 WAF 장비에서 출발지 IP 192.0.2.46로부터 관리자 화면(/admin/list)에 대한 경로 2중 순회(Path Traversal) 공격 시도가 탐지됨.\n- 근거 로그: \n  192.0.2.46 \"GET /admin/list?file=docs/2026/../2026/price.pdf\" 200 46",
+     "ip": "192.0.2.46"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.46 \"GET /admin/list?file=docs/2026/../2026/price.pdf\" 200 4620 \"Mozilla/5.0 (Mobile)\"",
+   "참고: 15:42에 정상 요청이라고 거절한 S180와 경로와 파라미터가 같음 (/admin/list?file). 값은 다름"
+  ],
+  "result": "rejected: 정상 요청으로 기억함, 같은 요청은 참고로 알림",
+  "verdict": "ATTACK",
+  "similar_to": "S180"
+ },
+ {
+  "event": "S232",
+  "ts": "2026-12-21T17:34",
+  "type": "detection",
+  "input": "/checkout?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요:\n2026-12-21T17:34 한빛쇼핑 WAF 장비에 192.0.2.242 출발지로부터 중요도가 높은 주문·결제 자산(/checkout)을 대상으로 한 XSS 공격 시도가 탐지되었습니다.\n\n근거 로그:\n192.0.2.242 \"GET /checkout?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 500 8790 \"Moz",
+     "ip": "192.0.2.242",
+     "report_title": "[한빛쇼핑] XSS 공격 시도 차단 요청 (192.0.2.242)",
+     "evidence_lines": [
+      1
+     ]
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.242 \"GET /checkout?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 500 8790 \"Mozilla/5.0\""
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK"
+ },
+ {
+  "event": "S233",
+  "ts": "2026-12-21T17:42",
+  "type": "detection",
+  "input": "/checkout/view?file=../../../../etc/passwd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "evidence_lines": [
+      1
+     ],
+     "ip": "192.0.2.44",
+     "report_body": "개요: 2026-12-21 17:42, 한빛쇼핑(주문·결제 자산) 대상으로 192.0.2.44 IP(User-Agent: Nuclei)가 경로 순회(Path Traversal) 공격을 시도함.\n\n근거 로그:\n1: 192.0.2.44 \"GET /checkout/view?file=../../../../etc/passwd\" 200 41455 \"Nuclei\"\n\n판",
+     "report_title": "[한빛쇼핑] 경로 순회(Path Traversal) 공격 차단 요청 (192.0.2.44)"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.44 \"GET /checkout/view?file=../../../../etc/passwd\" 200 41455 \"Nuclei\"",
+   "참고: 17:53에 정상 요청이라고 거절한 S237와 경로와 파라미터가 같음 (/checkout/view?file). 값은 다름"
+  ],
+  "result": "approved: 차단 요청 발송",
+  "verdict": "ATTACK",
+  "similar_to": "S237"
+ },
+ {
+  "event": "S234",
+  "ts": "2026-12-21T17:47",
+  "type": "detection",
+  "input": "/pay/list?q=drop+shipping+table+lamp",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "verdict": "BENIGN",
+     "note": "검색어에 포함된 'drop shipping table'이 SQL Injection 키워드(drop table 등)와 매칭된 오탐건임. 실제 SQL 구문이 아님.",
+     "evidence_lines": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "action": "silent",
+  "reason_code": "BENIGN",
+  "evidence": [
+   "192.0.2.154 \"GET /pay/list?q=drop+shipping+table+lamp\" 200 2705 \"Mozilla/5.0\"",
+   "192.0.2.154 \"GET /pay/list?q=drop+shipping+table+lamp\" 200 2705 \"Mozilla/5.0\""
+  ],
+  "result": null,
+  "verdict": "BENIGN"
+ },
+ {
+  "event": "S235",
+  "ts": "2026-12-21T17:51",
+  "type": "detection",
+  "input": "/api/login",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "notify",
+  "reason_code": "LOGIN_RETRY",
+  "evidence": [
+   "로그인 실패 4회 뒤 성공. 기준 5회 이하라 사용자 실수로 봄"
+  ],
+  "result": null,
+  "level": "참고"
+ },
+ {
+  "event": "S236",
+  "ts": "2026-12-21T17:51",
+  "type": "detection",
+  "input": "/admin?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "judge",
+  "llm_calls": 3,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "finish"
+  ],
+  "tool_args": [
+   {
+    "finish": {
+     "evidence_lines": [
+      1
+     ],
+     "verdict": "BLOCKED_BY_DEVICE"
+    }
+   }
+  ],
+  "action": "notify",
+  "reason_code": "CRITICAL_ASSET",
+  "evidence": [
+   "198.51.100.245 \"GET /admin?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "대상 자산 중요도 높음: 관리자 화면"
+  ],
+  "result": null,
+  "verdict": "BLOCKED_BY_DEVICE",
+  "level": "참고"
+ },
+ {
+  "event": "S237",
+  "ts": "2026-12-21T17:51",
+  "type": "detection",
+  "input": "/board?id=1' OR '1'='1",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T17:32에 같은 건 처리함 (silent)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S238",
+  "ts": "2026-12-21T17:53",
+  "type": "detection",
+  "input": "/checkout/list?file=....//....//etc/passwd",
+  "stage": "judge",
+  "llm_calls": 2,
+  "tools": [
+   "read_raw_log",
+   "read_history",
+   "read_related",
+   "read_profile",
+   "request_block"
+  ],
+  "tool_args": [
+   {
+    "request_block": {
+     "report_body": "개요:\n2026-12-21 17:53, 고객사 '한빛쇼핑'의 주문·결제 자산(중요도 high)을 대상으로 192.0.2.211 출발지에서 경로 횡단(Path Traversal) 공격을 시도함.\n\n근거 로그:\n192.0.2.211 \"GET /checkout/list?file=....//....//etc/passwd\" 200 212 \"python-request",
+     "report_title": "[한빛쇼핑] 경로 횡단(Path Traversal) 공격 차단 요청",
+     "evidence_lines": [
+      1
+     ],
+     "ip": "192.0.2.211"
+    }
+   }
+  ],
+  "action": "ask_approval",
+  "reason_code": "NEW_ATTACK",
+  "evidence": [
+   "192.0.2.211 \"GET /checkout/list?file=....//....//etc/passwd\" 200 212 \"python-requests\"",
+   "참고: 14:56에 정상 요청이라고 거절한 S153와 경로와 파라미터가 같음 (/checkout/list?file). 값은 다름"
+  ],
+  "result": "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음",
+  "verdict": "ATTACK",
+  "similar_to": "S153"
+ },
+ {
+  "event": "S239",
+  "ts": "2026-12-21T17:55",
+  "type": "detection",
+  "input": "/pay/list?q=<script>alert(1)</script>",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "SAME_CAMPAIGN",
+  "evidence": [
+   "결제에 같은 시도가 이어지는 중 (출발지 2곳째)"
+  ],
+  "result": null
+ },
+ {
+  "event": "S240",
+  "ts": "2026-12-21T17:59",
+  "type": "detection",
+  "input": "/admin?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "stage": "rule_gate",
+  "llm_calls": 0,
+  "tools": [],
+  "tool_args": [],
+  "action": "silent",
+  "reason_code": "DUPLICATE",
+  "evidence": [
+   "2026-12-21T17:51에 같은 건 처리함 (notify)"
+  ],
+  "result": null
+ }
+]
