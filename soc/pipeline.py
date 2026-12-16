@@ -1,6 +1,6 @@
 """이벤트 한 건 처리: 규칙 관문 -> 판단(Deep Agents 또는 오프라인 대체) -> 사후 검증 -> 승인 -> 기록"""
 import re, time, json
-from . import store, rules, relations, report, advisory
+from . import store, rules, relations, report, advisory, confidence
 from .tools import CURRENT, lines
 from langsmith import traceable     # LANGSMITH_TRACING이 꺼져 있으면 아무 일도 하지 않는다
 
@@ -146,6 +146,19 @@ def _process(ev, judge="offline", human=None):
     else:
         d, meta = (agent_judge if judge == "agent" else offline_judge)(ev)
         meta["stage"] = "judge"
+        # 판단기가 낸 분류 그대로. 뒤에서 설정과 검증이 행동을 바꾸더라도 이 값은 남겨서 평가에 쓴다.
+        meta["verdict"] = "ATTACK" if d["action"] == "ask_approval" else d["reason_code"] if d["reason_code"] in ("BENIGN", "BLOCKED_BY_DEVICE") else "UNSURE"
+        # 통하지 않았다고 분류한 건은 다시 물어서 답이 흔들리는지 본다. 기준선에 못 미치면 요원에게 넘긴다.
+        pref = store.load("profile")["preference"]
+        k = pref.get("votes", 0)
+        if k and meta["verdict"] in ("BENIGN", "BLOCKED_BY_DEVICE") and (judge == "agent" or confidence.VOTER):
+            votes = confidence.second_opinions(ev, k)
+            meta["votes"], meta["agreement"] = votes, confidence.agreement(meta["verdict"], votes)
+            meta["llm_calls"] += k
+            if meta["agreement"] < pref.get("min_agreement", 0):
+                same = sum(v == meta["verdict"] for v in votes)
+                d = {"action": "notify", "reason_code": "LOW_CONFIDENCE",
+                     "evidence": d["evidence"] + [f"처음 판단은 {meta['verdict']}였지만, 다시 물은 {k}번 중 같은 답은 {same}번이었다: {', '.join(votes)}"]}
         asked = d["action"] == "ask_approval"
         d = verify(ev, d)
         if asked and d["action"] != "ask_approval" and judge == "agent":
@@ -223,6 +236,10 @@ def _process(ev, judge="offline", human=None):
     rec = {"event": ev["id"], "ts": ev["ts"], "type": ev["type"], "input": ev.get("uri") or ev.get("note"),
            "stage": meta["stage"], "llm_calls": meta["llm_calls"], "tools": meta["tools"], "tool_args": meta.get("tool_args", []),
            "action": d["action"], "reason_code": d["reason_code"], "evidence": d["evidence"], "result": result}
+    if meta.get("verdict"):
+        rec["verdict"] = meta["verdict"]
+    if "agreement" in meta:
+        rec["votes"], rec["agreement"] = meta["votes"], meta["agreement"]
     if auto:
         rec["approved_by"] = f"주의보 {adv['name']} 사전 승인"
     if meta.get("report_flags"):

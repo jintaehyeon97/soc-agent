@@ -55,6 +55,7 @@ flowchart TD
 | 검증과 승인, 기록 | `soc/pipeline.py` | 근거를 확인하고, 승인을 기다리고, 모든 건을 기록한다 |
 | 보고서 | `soc/report.py` | 보고서의 사실 부분을 이벤트에서 채우고, 모델이 쓴 글을 점검한다 |
 | 주의보 | `soc/advisory.py` | 요원이 등록한 주의보에 해당하는 이벤트를 따로 다루고, 사전 승인을 처리한다 |
+| 다시 묻기 | `soc/confidence.py` | 모델에게 여러 번 물어 답이 갈리면 요원에게 넘긴다. 기준선은 보정 세트에서 정한다 |
 
 설계 원칙은 하나입니다. **모델은 분류만 하고, 사실 확인과 실행은 코드가 맡습니다.**
 
@@ -156,6 +157,25 @@ flowchart TD
     $env:LANGSMITH_HIDE_INPUTS="true"
     $env:LANGSMITH_HIDE_OUTPUTS="true"
 
+## 하루치 시뮬레이션과 다시 묻기
+
+손으로 만든 세트는 건수가 적고 전부 맞아서 판단의 근거로 약합니다. 그래서 두 가지를 더했습니다.
+
+**하루치 시뮬레이션.** `simulate.py`가 이벤트 240건을 무작위로 만듭니다. 생성기가 각 이벤트의 정체(정상 요청, 장비가 막은 시도, 통한 공격)를 알고 있어서 정답이 따로 붙습니다. 주소를 인코딩해 구문을 가린 공격, 성공 응답처럼 보이지만 오류 화면이 돌아온 시도, 200이 아닌 응답만 남긴 공격처럼 판단이 갈리는 경우를 일부러 섞었습니다.
+
+    python simulate.py --seed 1
+    python run.py sim --set sim1                    # 요원에게 간 건수, 놓친 공격, 불필요한 알림을 집계
+
+**다시 묻기.** 모델이 "공격이 통하지 않았다"고 분류한 건은 조용히 넘어가므로, 틀리면 공격을 놓칩니다. 이런 건은 같은 자료로 모델에게 네 번 더 묻고, 답이 갈리면 요원에게 넘깁니다. 몇 번 이상 같아야 믿을지는 정답을 아는 보정 세트에서 정합니다. 가장 엄격한 기준부터 차례로 이항 검정을 해서, "기준 이상인 건의 오류율이 목표 이하"라는 말이 정해 둔 확률 이상으로 맞는 기준만 받아들입니다(`soc/confidence.py`의 `calibrate`).
+
+    python run.py sim --set sim1 --judge agent --votes 4      # 보정용
+    python run.py sim --set sim2 --judge agent --votes 4      # 시험용
+    python calibrate.py --calib sim1 --test sim2 --alpha 0.1
+
+이 보장에는 전제가 있습니다. 보정 세트와 실제 이벤트가 같은 분포에서 나와야 합니다. 여기서는 둘 다 같은 생성기에서 나오므로 성립하지만, 실제 관제 로그에서 성립한다고는 말할 수 없습니다. 기본 설정에서는 다시 묻지 않습니다(`votes: 0`).
+
+실제 모델로 측정한 결과는 아직 없습니다. 측정하면 이 자리에 적습니다.
+
 ## 평가 결과
 
 2026-12-15, Gemini 3.5 Flash-Lite
@@ -201,6 +221,7 @@ macOS와 Linux에서는 `.venv\Scripts\activate` 대신 `source .venv/bin/activa
     python run.py live --set adv        # 주의보 적용과 사전 승인도 직접 정함
     python run.py personalize           # 설정을 바꾸면 행동이 달라지는지
     python smoke_agent.py               # 가짜 모델로 도구 호출, 승인 대기, 재개 확인
+    pip install pytest && python -m pytest -q tests     # 모델 없이 확인할 수 있는 부분의 테스트 50건
 
 API 키가 없으면 간단한 규칙 기반 판단기가 모델을 대신하며, 전체 흐름만 확인할 수 있습니다.
 
@@ -269,3 +290,6 @@ PowerShell에서 `set`을 쓰면 환경 변수가 설정되지 않습니다. 이
     records/        실제 모델로 실행한 기록 (추적, 보고서 초안, 알림, 인수인계 노트)
     make_data.py    가상 데이터 생성
     make_records.py outputs/의 결과를 records/로 정리
+    simulate.py     하루치 이벤트를 무작위로 생성 (정답 포함)
+    calibrate.py    다시 묻기의 기준선을 보정 세트에서 계산
+    tests/          pytest 테스트

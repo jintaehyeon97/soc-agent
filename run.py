@@ -3,6 +3,7 @@
   python run.py demo --set adv            주의보 장면 재생 (주의보 등록, 사전 승인, 정정으로 해제)
   python run.py eval --set test           정답과 비교해 정확도 출력 (dev, test, rel, rel_test)
   python run.py personalize               사용자 설정을 바꾸면 같은 이벤트의 행동이 달라지는지 확인
+  python run.py sim --set sim1            생성기가 만든 하루치 이벤트를 처리하고 생성기의 정답과 비교 (먼저 python simulate.py --seed 1)
   python run.py live                      요원이 직접 답하는 실행. 차단 요청마다 멈춰서 승인, 거절, 보류를 묻는다
   --judge agent                           Deep Agents로 판단 (SOC_MODEL과 API 키 필요). 기본은 offline
 """
@@ -57,6 +58,51 @@ def live(name, judge):
         print(f"{ev['ts'][11:]} {r['event']} {names[r['action']]:<6}{r['reason_code']:<23}{r['result'] or why[:70]}")
     print(f"\n결과물: {store.OUT}")
 
+def simulate(name, judge, votes=0, min_agreement=0.0):
+    """생성기가 만든 하루치 이벤트를 처리하고, 생성기가 아는 정체와 비교한다. 승인은 하지 않고 대기로 둔다.
+    votes를 주면 통하지 않았다고 분류한 건을 그만큼 다시 묻고 일치도를 기록한다."""
+    store.reset()
+    prof = store.load("profile"); prof["preference"].update(votes=votes, min_agreement=min_agreement); store.save("profile", prof)
+    truth, rows = load(f"{name}_truth"), []
+    for ev in load(name):
+        try:
+            rows.append(pipeline.process(ev, judge, None))
+        except Exception as e:
+            m = str(e); print(f"{ev['id']}에서 중단: {type(e).__name__}: {m[:300]}"); break
+    keep = pathlib.Path(__file__).parent / "records/sim"; keep.mkdir(parents=True, exist_ok=True)
+    tag = f"{name}_{judge}" + (f"_v{votes}" if votes else "") + (f"_m{min_agreement}" if min_agreement else "")
+    (keep / f"{tag}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")     # outputs/는 다음 실행에서 지워지므로 따로 둔다
+    report_sim(rows, truth, f"{name}/{judge}")
+    print(f"  결과 저장: records/sim/{tag}.json")
+
+def report_sim(rows, truth, title):
+    T = lambda r: truth[r["event"]]
+    shown = [r for r in rows if r["action"] in ("notify", "ask_approval")]
+    mine = [r for r in rows if T(r)["mine"]]
+    # 통한 공격은 출발지 단위로 센다. 그 출발지의 이벤트가 한 건이라도 요원에게 갔으면 전달된 것으로 본다.
+    bad = {T(r)["source"] for r in mine if T(r)["kind"] == "exploited"}
+    got = {T(r)["source"] for r in shown if T(r)["kind"] == "exploited"}
+    print(f"[{title}] 받은 이벤트 {len(rows)}건 → 요원에게 간 것 {len(shown)}건 (알림 {sum(r['action']=='notify' for r in shown)}, 차단 요청 {sum(r['action']=='ask_approval' for r in shown)})")
+    print(f"  통한 공격 출발지 {len(bad)}곳 중 요원에게 전달 {len(bad & got)}곳" + (f", 놓침: {', '.join(sorted(bad - got))}" if bad - got else ""))
+    extra = [r for r in shown if T(r)["kind"] != "exploited"]
+    by = {}
+    for r in extra: by[T(r)["nature"]] = by.get(T(r)["nature"], 0) + 1
+    print(f"  요원에게 간 것 중 통한 공격이 아닌 것 {len(extra)}건 {by if by else ''}")
+    judged = [r for r in rows if r.get("verdict")]
+    want = {"benign": "BENIGN", "blocked": "BLOCKED_BY_DEVICE", "exploited": "ATTACK"}
+    ok = sum(r["verdict"] == want[T(r)["kind"]] for r in judged)
+    print(f"  판단기가 분류한 {len(judged)}건 중 생성기의 정체와 같은 것 {ok}건, 판단 불가 {sum(r['verdict']=='UNSURE' for r in judged)}건")
+    for k, w in want.items():
+        sub = [r for r in judged if T(r)["kind"] == k]
+        got_ = {}
+        for r in sub: got_[r["verdict"]] = got_.get(r["verdict"], 0) + 1
+        print(f"    정체 {k:<9} {len(sub):>3}건 → {got_}")
+    low = [r for r in rows if r["reason_code"] == "LOW_CONFIDENCE"]
+    if low:
+        print(f"  답이 흔들려 요원에게 넘긴 건 {len(low)}건, 그중 실제로 통한 공격 {sum(T(r)['kind'] == 'exploited' for r in low)}건")
+    silent_bad = [r["event"] for r in judged if r["action"] == "silent" and T(r)["kind"] == "exploited"]
+    print(f"  판단기가 조용히 넘긴 건 중 실제로 통한 공격: {len(silent_bad)}건 {silent_bad if silent_bad else ''}")
+
 def evaluate(name, judge):
     rows = replay(name, judge, show=False)
     act = sum(r["action"] == l["action"] for r, l in rows)
@@ -86,8 +132,10 @@ def personalize(judge):
     one("기본 설정, 중요도 높은 자산(인증 API)", lambda p: None, "R03")
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize", "live"])
+    ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize", "live", "sim"])
     ap.add_argument("--set", default="dev"); ap.add_argument("--judge", default="offline", choices=["offline", "agent"])
+    ap.add_argument("--votes", type=int, default=0, help="sim에서 통하지 않았다고 분류한 건을 다시 묻는 횟수")
+    ap.add_argument("--min-agreement", type=float, default=0.0, help="일치도가 이보다 낮으면 요원에게 넘김")
     a = ap.parse_args()
     if a.judge == "agent" and not os.environ.get("SOC_MODEL"):     # 중간에 멈추지 않게 시작 전에 확인한다
         sys.exit("SOC_MODEL 환경 변수가 비어 있습니다. 모델과 API 키를 먼저 설정하세요.\n"
@@ -97,4 +145,5 @@ if __name__ == "__main__":
     if a.cmd == "demo": replay(a.set, a.judge); print(f"\n결과물: {store.OUT}")
     elif a.cmd == "eval": evaluate(a.set, a.judge)
     elif a.cmd == "live": live(a.set, a.judge)
+    elif a.cmd == "sim": simulate(a.set, a.judge, a.votes, a.min_agreement)
     else: personalize(a.judge)

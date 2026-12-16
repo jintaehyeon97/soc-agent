@@ -12,6 +12,8 @@
     "campaign_minutes": 30,
     "campaign_sources": 3,
     "chain_minutes": 120,
-    "growth_factor": 5
+    "growth_factor": 5,
+    "votes": 0,
+    "min_agreement": 0
   }
 }
