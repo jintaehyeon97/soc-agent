@@ -371,3 +371,31 @@ def test_repeated_failures_then_success_asks_and_says_so(monkeypatch):
     pipeline.process(login(1, 4), "offline")
     r = pipeline.process(login(2, 3, ok=1, ts="10:30"), "offline", None)
     assert (r["action"], r["reason_code"]) == ("ask_approval", "PERSISTENT_LOGIN") and "그 뒤 성공 응답이 있음" in r["evidence"][-1]
+
+# ---- 응답 크기와 참고 알림 ----
+def sized(st, sizes, **kw):
+    ev = det(st=st, **kw)
+    ev["raw"] = [f'{ev["src_ip"]} "GET {ev["uri"]}" {c} {n} "curl/8.5"' for c, n in sizes]
+    return ev
+
+def test_sizes_are_read_only_for_responses_that_were_not_refused():
+    ev = sized({"200": 2, "403": 9}, [(200, 212), (403, 199)])
+    assert rules.passed_sizes(ev) == [212] and rules.passed_sizes(det(st={"200": 1})) == []
+
+def blocked_judge(monkeypatch):
+    says = lambda ev: ({"action": "silent", "reason_code": "BLOCKED_BY_DEVICE", "evidence": ev["raw"][:1]}, {"llm_calls": 1, "tools": []})
+    monkeypatch.setattr(pipeline, "offline_judge", says)
+
+def test_small_error_page_under_a_blocked_verdict_is_a_reference_note(monkeypatch):
+    blocked_judge(monkeypatch)
+    r = pipeline.process(sized({"200": 20}, [(200, 212), (200, 212)]), "offline")
+    assert (r["action"], r["reason_code"], r["level"]) == ("notify", "UNBLOCKED_RESPONSE", "참고")
+
+def test_large_response_under_a_blocked_verdict_needs_a_look(monkeypatch):
+    blocked_judge(monkeypatch)
+    r = pipeline.process(sized({"200": 3, "403": 20}, [(200, 48245), (403, 199)]), "offline")
+    assert (r["action"], r["reason_code"]) == ("notify", "UNBLOCKED_RESPONSE") and "level" not in r
+
+def test_distributed_notice_is_a_reference_note():
+    out = [pipeline.process(det(ip=f"203.0.113.{i}", ts=f"2026-12-20T10:0{i}", id=f"X{i}"), "offline") for i in range(1, 4)]
+    assert (out[2]["reason_code"], out[2]["level"]) == ("DISTRIBUTED", "참고")

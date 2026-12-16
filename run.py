@@ -62,11 +62,11 @@ def live(name, judge):
         print(f"{ev['ts'][11:]} {r['event']} {names[r['action']]:<6}{r['reason_code']:<23}{r['result'] or why[:70]}")
     print(f"\n결과물: {store.OUT}")
 
-def simulate(name, judge, votes=0, min_agreement=0.0, resume=False, analyst=None, learn=True, carry=False):
+def simulate(name, judge, votes=0, min_agreement=0.0, resume=False, analyst=None, learn=True, carry=False, label=""):
     """생성기가 만든 하루치 이벤트를 처리하고, 생성기가 아는 정체와 비교한다. 승인은 하지 않고 대기로 둔다.
     votes를 주면 통하지 않았다고 분류한 건을 그만큼 다시 묻고 일치도를 기록한다."""
     keep = pathlib.Path(__file__).parent / "records/sim"; keep.mkdir(parents=True, exist_ok=True)
-    tag = f"{name}_{judge}" + (f"_v{votes}" if votes else "") + (f"_m{min_agreement}" if min_agreement else "") + (f"_{analyst}" if analyst else "") + ("" if learn else "_nolearn") + ("_carry" if carry else "")
+    tag = f"{name}_{judge}" + (f"_v{votes}" if votes else "") + (f"_m{min_agreement}" if min_agreement else "") + (f"_{analyst}" if analyst else "") + ("" if learn else "_nolearn") + ("_carry" if carry else "") + (f"_{label}" if label else "")
     truth, rows, evs, t0 = load(f"{name}_truth"), [], load(name), time.time()
     if resume and (keep / f"{tag}.json").exists():      # 멈춘 곳부터 잇는다. state/도 멈춘 때 그대로여야 한다
         rows = json.loads((keep / f"{tag}.json").read_text(encoding="utf-8"))
@@ -106,7 +106,11 @@ def report_sim(rows, truth, title):
     ref = [r for r in shown if r.get("level") == "참고"]
     print(f"[{title}] 받은 이벤트 {len(rows)}건 → 요원에게 간 것 {len(shown)}건 (알림 {sum(r['action']=='notify' for r in shown)}, 차단 요청 {sum(r['action']=='ask_approval' for r in shown)})")
     if ref:
-        print(f"  그중 확인이 필요한 것 {len(shown) - len(ref)}건, 참고 {len(ref)}건 (중요 자산 대상 차단된 시도 {sum(r['reason_code']=='CRITICAL_ASSET' for r in ref)}, 로그인 실패 뒤 정상 로그인 {sum(r['reason_code']=='LOGIN_RETRY' for r in ref)})")
+        kinds = (("CRITICAL_ASSET", "중요 자산 대상 차단된 시도"), ("LOGIN_RETRY", "로그인 실패 뒤 정상 로그인"), ("DISTRIBUTED", "출발지가 늘어난 시점"), ("UNBLOCKED_RESPONSE", "오류 화면으로 끝난 시도"), ("REJECTED_PATTERN", "거절한 것과 같은 요청"))
+        parts = ", ".join(f"{name} {n}" for code, name in kinds for n in [sum(r["reason_code"] == code for r in ref)] if n)
+        print(f"  그중 확인이 필요한 것 {len(shown) - len(ref)}건, 참고 {len(ref)}건 ({parts})")
+        need = sum(T(r)["kind"] in ("exploited", "persistent") for r in shown if r.get("level") != "참고")
+        print(f"  확인이 필요한 것 중 실제로 대응이 필요했던 것 {need}건")
     print(f"  통한 공격 출발지 {len(bad)}곳 중 요원에게 전달 {len(bad & got)}곳" + (f", 놓침: {', '.join(sorted(bad - got))}" if bad - got else ""))
     keep = [r for r in mine if T(r)["kind"] == "persistent"]
     if keep:
@@ -176,6 +180,7 @@ if __name__ == "__main__":
     ap.add_argument("--votes", type=int, default=0, help="sim에서 통하지 않았다고 분류한 건을 다시 묻는 횟수")
     ap.add_argument("--clear", action="store_true", help="patterns에서 기억한 요청을 모두 지움")
     ap.add_argument("--analyst", choices=["oracle"], help="sim에서 정답을 아는 요원이 승인과 거절을 한다. 없으면 전부 승인 대기")
+    ap.add_argument("--label", default="", help="sim 결과 파일 이름 뒤에 붙일 말. 같은 세트의 앞선 기록을 덮어쓰지 않으려고 쓴다")
     ap.add_argument("--carry", action="store_true", help="앞선 sim 실행에서 기억한 거절을 이어받음 (여러 날을 이어서 볼 때)")
     ap.add_argument("--no-learn", action="store_true", help="거절한 요청을 기억하지 않음 (비교용)")
     ap.add_argument("--resume", action="store_true", help="sim을 멈춘 곳부터 이어서 한다")
@@ -194,5 +199,5 @@ if __name__ == "__main__":
         for p in ps: print(f"  {p['since']} {p['customer']} {p['rule']} {p['request']}  ({p['until']}까지)")
         print(f"기억한 요청 {len(ps)}건" + (", 모두 지움" if a.clear and ps else ""))
         if a.clear: store.save("rejected_patterns", [])
-    elif a.cmd == "sim": simulate(a.set, a.judge, a.votes, a.min_agreement, a.resume, a.analyst, not a.no_learn, a.carry)
+    elif a.cmd == "sim": simulate(a.set, a.judge, a.votes, a.min_agreement, a.resume, a.analyst, not a.no_learn, a.carry, a.label)
     else: personalize(a.judge)

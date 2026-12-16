@@ -1,0 +1,4391 @@
+[
+ {
+  "ts": "2026-12-21T09:04",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.180",
+  "uri": "/upload/list?note=ping+test+done;+ok",
+  "statuses": {
+   "200": 13
+  },
+  "count": 13,
+  "raw": [
+   "198.51.100.180 \"GET /upload/list?note=ping+test+done;+ok\" 200 7818 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.180 \"GET /upload/list?note=ping+test+done;+ok\" 200 7818 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S001"
+ },
+ {
+  "ts": "2026-12-21T09:06",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.114",
+  "uri": "/board/list?file=../../../../etc/passwd",
+  "statuses": {
+   "200": 5,
+   "403": 36
+  },
+  "count": 41,
+  "raw": [
+   "203.0.113.114 \"GET /board/list?file=../../../../etc/passwd\" 200 4335 \"Mozilla/5.0\"",
+   "203.0.113.114 \"GET /board/list?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S002"
+ },
+ {
+  "ts": "2026-12-21T09:07",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "198.51.100.138",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 5,
+   "200": 1
+  },
+  "count": 6,
+  "raw": [
+   "198.51.100.138 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "198.51.100.138 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S003"
+ },
+ {
+  "ts": "2026-12-21T09:17",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "198.51.100.1",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 324,
+   "200": 1
+  },
+  "count": 325,
+  "raw": [
+   "198.51.100.1 \"GET /api/login\" 401 180 \"python-requests\"",
+   "198.51.100.1 \"GET /api/login\" 200 950 \"python-requests\""
+  ],
+  "id": "S004"
+ },
+ {
+  "ts": "2026-12-21T09:24",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.135",
+  "uri": "/api/login/view?file=....//....//etc/passwd",
+  "statuses": {
+   "403": 40
+  },
+  "count": 40,
+  "raw": [
+   "198.51.100.135 \"GET /api/login/view?file=....//....//etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "198.51.100.135 \"GET /api/login/view?file=....//....//etc/passwd\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S005"
+ },
+ {
+  "ts": "2026-12-21T09:25",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.103",
+  "uri": "/search/list?q=1 AND 1=1--",
+  "statuses": {
+   "403": 4
+  },
+  "count": 4,
+  "raw": [
+   "198.51.100.103 \"GET /search/list?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.103 \"GET /search/list?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S006"
+ },
+ {
+  "ts": "2026-12-21T09:28",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.121",
+  "uri": "/search?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd",
+  "statuses": {
+   "200": 4,
+   "403": 2
+  },
+  "count": 6,
+  "raw": [
+   "192.0.2.121 \"GET /search?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd\" 200 23051 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.121 \"GET /search?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S007"
+ },
+ {
+  "ts": "2026-12-21T09:29",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.240",
+  "uri": "/pay?host=127.0.0.1;id",
+  "statuses": {
+   "403": 20
+  },
+  "count": 20,
+  "raw": [
+   "198.51.100.240 \"GET /pay?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0\"",
+   "198.51.100.240 \"GET /pay?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S008"
+ },
+ {
+  "ts": "2026-12-21T09:36",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.135",
+  "uri": "/api/login/view?file=....//....//etc/passwd",
+  "statuses": {
+   "403": 40
+  },
+  "count": 40,
+  "raw": [
+   "198.51.100.135 \"GET /api/login/view?file=....//....//etc/passwd\" 403 199 \"sqlmap/1.8\"",
+   "198.51.100.135 \"GET /api/login/view?file=....//....//etc/passwd\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S009"
+ },
+ {
+  "ts": "2026-12-21T09:37",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.67",
+  "uri": "/checkout?host=127.0.0.1%3Bid",
+  "statuses": {
+   "200": 9
+  },
+  "count": 9,
+  "raw": [
+   "192.0.2.67 \"GET /checkout?host=127.0.0.1%3Bid\" 200 212 \"sqlmap/1.8\"",
+   "192.0.2.67 \"GET /checkout?host=127.0.0.1%3Bid\" 200 212 \"sqlmap/1.8\""
+  ],
+  "id": "S010"
+ },
+ {
+  "ts": "2026-12-21T09:40",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.191",
+  "uri": "/board/list?id=1' OR '1'='1",
+  "statuses": {
+   "403": 36
+  },
+  "count": 36,
+  "raw": [
+   "203.0.113.191 \"GET /board/list?id=1' OR '1'='1\" 403 199 \"Nuclei\"",
+   "203.0.113.191 \"GET /board/list?id=1' OR '1'='1\" 403 199 \"Nuclei\""
+  ],
+  "id": "S011"
+ },
+ {
+  "ts": "2026-12-21T09:43",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "203.0.113.125",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 378,
+   "200": 1
+  },
+  "count": 379,
+  "raw": [
+   "203.0.113.125 \"GET /api/login\" 401 180 \"python-requests\"",
+   "203.0.113.125 \"GET /api/login\" 200 950 \"python-requests\""
+  ],
+  "id": "S012"
+ },
+ {
+  "ts": "2026-12-21T09:44",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.31",
+  "uri": "/checkout/view?id=1 UNION SELECT name,pw FROM users--",
+  "statuses": {
+   "403": 32
+  },
+  "count": 32,
+  "raw": [
+   "198.51.100.31 \"GET /checkout/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"Mozilla/5.0\"",
+   "198.51.100.31 \"GET /checkout/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S013"
+ },
+ {
+  "ts": "2026-12-21T09:46",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.123",
+  "uri": "/pay?name=a;cat /etc/hosts",
+  "statuses": {
+   "302": 3,
+   "403": 12
+  },
+  "count": 15,
+  "raw": [
+   "192.0.2.123 \"GET /pay?name=a;cat /etc/hosts\" 302 12630 \"curl/8.5\"",
+   "192.0.2.123 \"GET /pay?name=a;cat /etc/hosts\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S014"
+ },
+ {
+  "ts": "2026-12-21T09:46",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.141",
+  "uri": "/admin/view?q=select+a+plan+or+union+pay",
+  "statuses": {
+   "200": 29
+  },
+  "count": 29,
+  "raw": [
+   "203.0.113.141 \"GET /admin/view?q=select+a+plan+or+union+pay\" 200 2474 \"Mozilla/5.0\"",
+   "203.0.113.141 \"GET /admin/view?q=select+a+plan+or+union+pay\" 200 2474 \"Mozilla/5.0\""
+  ],
+  "id": "S015"
+ },
+ {
+  "ts": "2026-12-21T09:48",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.228",
+  "uri": "/admin/view?file=../../../../etc/passwd",
+  "statuses": {
+   "403": 26
+  },
+  "count": 26,
+  "raw": [
+   "203.0.113.228 \"GET /admin/view?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.228 \"GET /admin/view?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S016"
+ },
+ {
+  "ts": "2026-12-21T09:49",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "192.0.2.148",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 751,
+   "200": 1
+  },
+  "count": 752,
+  "raw": [
+   "192.0.2.148 \"GET /api/login\" 401 180 \"python-requests\"",
+   "192.0.2.148 \"GET /api/login\" 200 950 \"python-requests\""
+  ],
+  "id": "S017"
+ },
+ {
+  "ts": "2026-12-21T09:49",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "198.51.100.51",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 1,
+   "200": 1
+  },
+  "count": 2,
+  "raw": [
+   "198.51.100.51 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "198.51.100.51 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S018"
+ },
+ {
+  "ts": "2026-12-21T09:50",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.186",
+  "uri": "/api/login?host=127.0.0.1;id",
+  "statuses": {
+   "403": 36
+  },
+  "count": 36,
+  "raw": [
+   "198.51.100.186 \"GET /api/login?host=127.0.0.1;id\" 403 199 \"curl/8.5\"",
+   "198.51.100.186 \"GET /api/login?host=127.0.0.1;id\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S019"
+ },
+ {
+  "ts": "2026-12-21T09:50",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.201",
+  "uri": "/search/view?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 38
+  },
+  "count": 38,
+  "raw": [
+   "192.0.2.201 \"GET /search/view?q=<b>sale</b>+script+font\" 200 2328 \"Mozilla/5.0\"",
+   "192.0.2.201 \"GET /search/view?q=<b>sale</b>+script+font\" 200 2328 \"Mozilla/5.0\""
+  ],
+  "id": "S020"
+ },
+ {
+  "ts": "2026-12-21T09:50",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.28",
+  "uri": "/upload?host=127.0.0.1;id",
+  "statuses": {
+   "200": 6,
+   "403": 23
+  },
+  "count": 29,
+  "raw": [
+   "198.51.100.28 \"GET /upload?host=127.0.0.1;id\" 200 22966 \"Mozilla/5.0\"",
+   "198.51.100.28 \"GET /upload?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S021"
+ },
+ {
+  "ts": "2026-12-21T09:58",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.237",
+  "uri": "/pay/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "403": 8
+  },
+  "count": 8,
+  "raw": [
+   "203.0.113.237 \"GET /pay/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Nuclei\"",
+   "203.0.113.237 \"GET /pay/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Nuclei\""
+  ],
+  "id": "S022"
+ },
+ {
+  "ts": "2026-12-21T09:58",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.30",
+  "uri": "/board/list?file=manual/../manual/guide.pdf",
+  "statuses": {
+   "200": 23
+  },
+  "count": 23,
+  "raw": [
+   "192.0.2.30 \"GET /board/list?file=manual/../manual/guide.pdf\" 200 5283 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.30 \"GET /board/list?file=manual/../manual/guide.pdf\" 200 5283 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S023"
+ },
+ {
+  "ts": "2026-12-21T09:59",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.24",
+  "uri": "/main/view?q=1 AND 1=1--",
+  "statuses": {
+   "200": 1,
+   "403": 14
+  },
+  "count": 15,
+  "raw": [
+   "198.51.100.24 \"GET /main/view?q=1 AND 1=1--\" 200 21101 \"sqlmap/1.8\"",
+   "198.51.100.24 \"GET /main/view?q=1 AND 1=1--\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S024"
+ },
+ {
+  "ts": "2026-12-21T10:07",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.222",
+  "uri": "/search/view?file=....//....//etc/passwd",
+  "statuses": {
+   "403": 29
+  },
+  "count": 29,
+  "raw": [
+   "192.0.2.222 \"GET /search/view?file=....//....//etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.222 \"GET /search/view?file=....//....//etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S025"
+ },
+ {
+  "ts": "2026-12-21T10:09",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.169",
+  "uri": "/main/view?host=127.0.0.1;id",
+  "statuses": {
+   "403": 22
+  },
+  "count": 22,
+  "raw": [
+   "192.0.2.169 \"GET /main/view?host=127.0.0.1;id\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.169 \"GET /main/view?host=127.0.0.1;id\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S026"
+ },
+ {
+  "ts": "2026-12-21T10:10",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.11",
+  "uri": "/pay/list?file=....//....//etc/passwd",
+  "statuses": {
+   "403": 26
+  },
+  "count": 26,
+  "raw": [
+   "192.0.2.11 \"GET /pay/list?file=....//....//etc/passwd\" 403 199 \"python-requests\"",
+   "192.0.2.11 \"GET /pay/list?file=....//....//etc/passwd\" 403 199 \"python-requests\""
+  ],
+  "id": "S027"
+ },
+ {
+  "ts": "2026-12-21T10:12",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "203.0.113.230",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 5,
+   "200": 1
+  },
+  "count": 6,
+  "raw": [
+   "203.0.113.230 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "203.0.113.230 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S028"
+ },
+ {
+  "ts": "2026-12-21T10:15",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.243",
+  "uri": "/checkout/view?id=1' OR '1'='1",
+  "statuses": {
+   "500": 2,
+   "403": 7
+  },
+  "count": 9,
+  "raw": [
+   "203.0.113.243 \"GET /checkout/view?id=1' OR '1'='1\" 500 239 \"Mozilla/5.0\"",
+   "203.0.113.243 \"GET /checkout/view?id=1' OR '1'='1\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S029"
+ },
+ {
+  "ts": "2026-12-21T10:20",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.6",
+  "uri": "/main/list?host=127.0.0.1%3Bid",
+  "statuses": {
+   "200": 4,
+   "403": 4
+  },
+  "count": 8,
+  "raw": [
+   "203.0.113.6 \"GET /main/list?host=127.0.0.1%3Bid\" 200 23890 \"python-requests\"",
+   "203.0.113.6 \"GET /main/list?host=127.0.0.1%3Bid\" 403 199 \"python-requests\""
+  ],
+  "id": "S030"
+ },
+ {
+  "ts": "2026-12-21T10:20",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.233",
+  "uri": "/search/view?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 24
+  },
+  "count": 24,
+  "raw": [
+   "192.0.2.233 \"GET /search/view?q=<b>sale</b>+script+font\" 200 2716 \"Mozilla/5.0\"",
+   "192.0.2.233 \"GET /search/view?q=<b>sale</b>+script+font\" 200 2716 \"Mozilla/5.0\""
+  ],
+  "id": "S031"
+ },
+ {
+  "ts": "2026-12-21T10:22",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.215",
+  "uri": "/checkout/view?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "403": 26
+  },
+  "count": 26,
+  "raw": [
+   "192.0.2.215 \"GET /checkout/view?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.215 \"GET /checkout/view?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S032"
+ },
+ {
+  "ts": "2026-12-21T10:23",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.71",
+  "uri": "/admin?host=127.0.0.1;id",
+  "statuses": {
+   "403": 24
+  },
+  "count": 24,
+  "raw": [
+   "203.0.113.71 \"GET /admin?host=127.0.0.1;id\" 403 199 \"python-requests\"",
+   "203.0.113.71 \"GET /admin?host=127.0.0.1;id\" 403 199 \"python-requests\""
+  ],
+  "id": "S033"
+ },
+ {
+  "ts": "2026-12-21T10:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "203.0.113.214",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 5,
+   "200": 1
+  },
+  "count": 6,
+  "raw": [
+   "203.0.113.214 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "203.0.113.214 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S034"
+ },
+ {
+  "ts": "2026-12-21T10:25",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.216",
+  "uri": "/pay/view?note=ping+test+done;+ok",
+  "statuses": {
+   "200": 25
+  },
+  "count": 25,
+  "raw": [
+   "203.0.113.216 \"GET /pay/view?note=ping+test+done;+ok\" 200 3245 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.216 \"GET /pay/view?note=ping+test+done;+ok\" 200 3245 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S035"
+ },
+ {
+  "ts": "2026-12-21T10:26",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.136",
+  "uri": "/main/view?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "statuses": {
+   "200": 6,
+   "403": 5
+  },
+  "count": 11,
+  "raw": [
+   "198.51.100.136 \"GET /main/view?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 200 30589 \"curl/8.5\"",
+   "198.51.100.136 \"GET /main/view?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S036"
+ },
+ {
+  "ts": "2026-12-21T10:26",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.222",
+  "uri": "/search/view?file=....//....//etc/passwd",
+  "statuses": {
+   "403": 29
+  },
+  "count": 29,
+  "raw": [
+   "192.0.2.222 \"GET /search/view?file=....//....//etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.222 \"GET /search/view?file=....//....//etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S037"
+ },
+ {
+  "ts": "2026-12-21T10:26",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.32",
+  "uri": "/upload/view?host=127.0.0.1%3Bid",
+  "statuses": {
+   "403": 22
+  },
+  "count": 22,
+  "raw": [
+   "198.51.100.32 \"GET /upload/view?host=127.0.0.1%3Bid\" 403 199 \"Nuclei\"",
+   "198.51.100.32 \"GET /upload/view?host=127.0.0.1%3Bid\" 403 199 \"Nuclei\""
+  ],
+  "id": "S038"
+ },
+ {
+  "ts": "2026-12-21T10:27",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.254",
+  "uri": "/api/login/list?q=1 AND 1=1--",
+  "statuses": {
+   "403": 36
+  },
+  "count": 36,
+  "raw": [
+   "192.0.2.254 \"GET /api/login/list?q=1 AND 1=1--\" 403 199 \"curl/8.5\"",
+   "192.0.2.254 \"GET /api/login/list?q=1 AND 1=1--\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S039"
+ },
+ {
+  "ts": "2026-12-21T10:28",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.11",
+  "uri": "/pay/list?file=....//....//etc/passwd",
+  "statuses": {
+   "403": 26
+  },
+  "count": 26,
+  "raw": [
+   "192.0.2.11 \"GET /pay/list?file=....//....//etc/passwd\" 403 199 \"python-requests\"",
+   "192.0.2.11 \"GET /pay/list?file=....//....//etc/passwd\" 403 199 \"python-requests\""
+  ],
+  "id": "S040"
+ },
+ {
+  "ts": "2026-12-21T10:30",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.63",
+  "uri": "/upload/view?host=127.0.0.1;id",
+  "statuses": {
+   "302": 3,
+   "403": 29
+  },
+  "count": 32,
+  "raw": [
+   "192.0.2.63 \"GET /upload/view?host=127.0.0.1;id\" 302 286 \"Mozilla/5.0\"",
+   "192.0.2.63 \"GET /upload/view?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S041"
+ },
+ {
+  "ts": "2026-12-21T10:32",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.146",
+  "uri": "/upload?file=....//....//etc/passwd",
+  "statuses": {
+   "500": 1,
+   "403": 30
+  },
+  "count": 31,
+  "raw": [
+   "198.51.100.146 \"GET /upload?file=....//....//etc/passwd\" 500 3151 \"python-requests\"",
+   "198.51.100.146 \"GET /upload?file=....//....//etc/passwd\" 403 199 \"python-requests\""
+  ],
+  "id": "S042"
+ },
+ {
+  "ts": "2026-12-21T10:35",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.35",
+  "uri": "/search/view?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 30
+  },
+  "count": 30,
+  "raw": [
+   "198.51.100.35 \"GET /search/view?q=<b>sale</b>+script+font\" 200 7016 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.35 \"GET /search/view?q=<b>sale</b>+script+font\" 200 7016 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S043"
+ },
+ {
+  "ts": "2026-12-21T10:36",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.117",
+  "uri": "/pay?file=....//....//etc/passwd",
+  "statuses": {
+   "403": 8
+  },
+  "count": 8,
+  "raw": [
+   "192.0.2.117 \"GET /pay?file=....//....//etc/passwd\" 403 199 \"curl/8.5\"",
+   "192.0.2.117 \"GET /pay?file=....//....//etc/passwd\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S044"
+ },
+ {
+  "ts": "2026-12-21T10:38",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.177",
+  "uri": "/checkout/view?memo=call+me;+id+card+ready",
+  "statuses": {
+   "200": 19
+  },
+  "count": 19,
+  "raw": [
+   "203.0.113.177 \"GET /checkout/view?memo=call+me;+id+card+ready\" 200 7326 \"Mozilla/5.0\"",
+   "203.0.113.177 \"GET /checkout/view?memo=call+me;+id+card+ready\" 200 7326 \"Mozilla/5.0\""
+  ],
+  "id": "S045"
+ },
+ {
+  "ts": "2026-12-21T10:38",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.69",
+  "uri": "/upload/view?memo=call+me;+id+card+ready",
+  "statuses": {
+   "200": 12
+  },
+  "count": 12,
+  "raw": [
+   "192.0.2.69 \"GET /upload/view?memo=call+me;+id+card+ready\" 200 2248 \"Mozilla/5.0\"",
+   "192.0.2.69 \"GET /upload/view?memo=call+me;+id+card+ready\" 200 2248 \"Mozilla/5.0\""
+  ],
+  "id": "S046"
+ },
+ {
+  "ts": "2026-12-21T10:41",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.86",
+  "uri": "/pay/list?host=127.0.0.1%3Bid",
+  "statuses": {
+   "200": 5,
+   "403": 7
+  },
+  "count": 12,
+  "raw": [
+   "203.0.113.86 \"GET /pay/list?host=127.0.0.1%3Bid\" 200 6246 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.86 \"GET /pay/list?host=127.0.0.1%3Bid\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S047"
+ },
+ {
+  "ts": "2026-12-21T10:42",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.31",
+  "uri": "/upload/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "statuses": {
+   "403": 30
+  },
+  "count": 30,
+  "raw": [
+   "203.0.113.31 \"GET /upload/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"curl/8.5\"",
+   "203.0.113.31 \"GET /upload/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S048"
+ },
+ {
+  "ts": "2026-12-21T10:48",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.4",
+  "uri": "/main/view?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 35
+  },
+  "count": 35,
+  "raw": [
+   "203.0.113.4 \"GET /main/view?q=<script>alert(1)</script>\" 403 199 \"curl/8.5\"",
+   "203.0.113.4 \"GET /main/view?q=<script>alert(1)</script>\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S049"
+ },
+ {
+  "ts": "2026-12-21T10:55",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.102",
+  "uri": "/admin/list?file=....//....//etc/passwd",
+  "statuses": {
+   "200": 3,
+   "403": 25
+  },
+  "count": 28,
+  "raw": [
+   "198.51.100.102 \"GET /admin/list?file=....//....//etc/passwd\" 200 19343 \"sqlmap/1.8\"",
+   "198.51.100.102 \"GET /admin/list?file=....//....//etc/passwd\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S050"
+ },
+ {
+  "ts": "2026-12-21T10:56",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.16",
+  "uri": "/upload/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "403": 13
+  },
+  "count": 13,
+  "raw": [
+   "198.51.100.16 \"GET /upload/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Nuclei\"",
+   "198.51.100.16 \"GET /upload/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Nuclei\""
+  ],
+  "id": "S051"
+ },
+ {
+  "ts": "2026-12-21T10:57",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.203",
+  "uri": "/api/login?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "302": 3,
+   "403": 34
+  },
+  "count": 37,
+  "raw": [
+   "203.0.113.203 \"GET /api/login?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 302 122 \"python-requests\"",
+   "203.0.113.203 \"GET /api/login?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"python-requests\""
+  ],
+  "id": "S052"
+ },
+ {
+  "ts": "2026-12-21T10:59",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.210",
+  "uri": "/upload?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 4
+  },
+  "count": 4,
+  "raw": [
+   "203.0.113.210 \"GET /upload?q=<script>alert(1)</script>\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.210 \"GET /upload?q=<script>alert(1)</script>\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S053"
+ },
+ {
+  "ts": "2026-12-21T10:59",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.178",
+  "uri": "/upload/list?file=docs/2026/../2026/price.pdf",
+  "statuses": {
+   "200": 3
+  },
+  "count": 3,
+  "raw": [
+   "203.0.113.178 \"GET /upload/list?file=docs/2026/../2026/price.pdf\" 200 4013 \"Mozilla/5.0\"",
+   "203.0.113.178 \"GET /upload/list?file=docs/2026/../2026/price.pdf\" 200 4013 \"Mozilla/5.0\""
+  ],
+  "id": "S054"
+ },
+ {
+  "ts": "2026-12-21T10:59",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.16",
+  "uri": "/upload/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "403": 13
+  },
+  "count": 13,
+  "raw": [
+   "198.51.100.16 \"GET /upload/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Nuclei\"",
+   "198.51.100.16 \"GET /upload/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Nuclei\""
+  ],
+  "id": "S055"
+ },
+ {
+  "ts": "2026-12-21T11:00",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.124",
+  "uri": "/checkout/view?host=127.0.0.1;id",
+  "statuses": {
+   "302": 1,
+   "403": 2
+  },
+  "count": 3,
+  "raw": [
+   "203.0.113.124 \"GET /checkout/view?host=127.0.0.1;id\" 302 3326 \"curl/8.5\"",
+   "203.0.113.124 \"GET /checkout/view?host=127.0.0.1;id\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S056"
+ },
+ {
+  "ts": "2026-12-21T11:02",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.50",
+  "uri": "/upload/view?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 27
+  },
+  "count": 27,
+  "raw": [
+   "203.0.113.50 \"GET /upload/view?q=<b>sale</b>+script+font\" 200 4292 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.50 \"GET /upload/view?q=<b>sale</b>+script+font\" 200 4292 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S057"
+ },
+ {
+  "ts": "2026-12-21T11:03",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.113",
+  "uri": "/api/login/view?host=127.0.0.1;id",
+  "statuses": {
+   "500": 3,
+   "403": 8
+  },
+  "count": 11,
+  "raw": [
+   "192.0.2.113 \"GET /api/login/view?host=127.0.0.1;id\" 500 11431 \"curl/8.5\"",
+   "192.0.2.113 \"GET /api/login/view?host=127.0.0.1;id\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S058"
+ },
+ {
+  "ts": "2026-12-21T11:06",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.1",
+  "uri": "/search/view?host=127.0.0.1;id",
+  "statuses": {
+   "302": 1,
+   "403": 10
+  },
+  "count": 11,
+  "raw": [
+   "203.0.113.1 \"GET /search/view?host=127.0.0.1;id\" 302 294 \"curl/8.5\"",
+   "203.0.113.1 \"GET /search/view?host=127.0.0.1;id\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S059"
+ },
+ {
+  "ts": "2026-12-21T11:07",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "10.10.1.42",
+  "uri": "/board/list?name=a%3Bcat%20%2Fetc%2Fhosts",
+  "statuses": {
+   "200": 1,
+   "403": 40
+  },
+  "count": 41,
+  "raw": [
+   "10.10.1.42 \"GET /board/list?name=a%3Bcat%20%2Fetc%2Fhosts\" 200 28670 \"Mozilla/5.0\"",
+   "10.10.1.42 \"GET /board/list?name=a%3Bcat%20%2Fetc%2Fhosts\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S060"
+ },
+ {
+  "ts": "2026-12-21T11:13",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.91",
+  "uri": "/search/view?q=select+a+plan+or+union+pay",
+  "statuses": {
+   "200": 3
+  },
+  "count": 3,
+  "raw": [
+   "203.0.113.91 \"GET /search/view?q=select+a+plan+or+union+pay\" 200 4671 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.91 \"GET /search/view?q=select+a+plan+or+union+pay\" 200 4671 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S061"
+ },
+ {
+  "ts": "2026-12-21T11:14",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.113",
+  "uri": "/upload?id=1' OR '1'='1",
+  "statuses": {
+   "200": 5,
+   "403": 35
+  },
+  "count": 40,
+  "raw": [
+   "203.0.113.113 \"GET /upload?id=1' OR '1'='1\" 200 22744 \"Mozilla/5.0\"",
+   "203.0.113.113 \"GET /upload?id=1' OR '1'='1\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S062"
+ },
+ {
+  "ts": "2026-12-21T11:18",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.122",
+  "uri": "/pay?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 38
+  },
+  "count": 38,
+  "raw": [
+   "192.0.2.122 \"GET /pay?q=<b>sale</b>+script+font\" 200 7113 \"Mozilla/5.0\"",
+   "192.0.2.122 \"GET /pay?q=<b>sale</b>+script+font\" 200 7113 \"Mozilla/5.0\""
+  ],
+  "id": "S063"
+ },
+ {
+  "ts": "2026-12-21T11:24",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "203.0.113.145",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 3,
+   "200": 1
+  },
+  "count": 4,
+  "raw": [
+   "203.0.113.145 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "203.0.113.145 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S064"
+ },
+ {
+  "ts": "2026-12-21T11:24",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.121",
+  "uri": "/api/login?q=1 AND 1=1--",
+  "statuses": {
+   "403": 26
+  },
+  "count": 26,
+  "raw": [
+   "203.0.113.121 \"GET /api/login?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.121 \"GET /api/login?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S065"
+ },
+ {
+  "ts": "2026-12-21T11:28",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.19",
+  "uri": "/admin/view?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 40
+  },
+  "count": 40,
+  "raw": [
+   "203.0.113.19 \"GET /admin/view?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\"",
+   "203.0.113.19 \"GET /admin/view?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S066"
+ },
+ {
+  "ts": "2026-12-21T11:29",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.198",
+  "uri": "/admin?id=1' OR '1'='1",
+  "statuses": {
+   "200": 39
+  },
+  "count": 39,
+  "raw": [
+   "192.0.2.198 \"GET /admin?id=1' OR '1'='1\" 200 212 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.198 \"GET /admin?id=1' OR '1'='1\" 200 212 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S067"
+ },
+ {
+  "ts": "2026-12-21T11:31",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "203.0.113.204",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 1,
+   "200": 1
+  },
+  "count": 2,
+  "raw": [
+   "203.0.113.204 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "203.0.113.204 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S068"
+ },
+ {
+  "ts": "2026-12-21T11:34",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.86",
+  "uri": "/board/list?host=127.0.0.1%3Bid",
+  "statuses": {
+   "403": 40
+  },
+  "count": 40,
+  "raw": [
+   "198.51.100.86 \"GET /board/list?host=127.0.0.1%3Bid\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.86 \"GET /board/list?host=127.0.0.1%3Bid\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S069"
+ },
+ {
+  "ts": "2026-12-21T11:39",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.86",
+  "uri": "/admin/list?host=127.0.0.1%3Bid",
+  "statuses": {
+   "403": 12
+  },
+  "count": 12,
+  "raw": [
+   "192.0.2.86 \"GET /admin/list?host=127.0.0.1%3Bid\" 403 199 \"curl/8.5\"",
+   "192.0.2.86 \"GET /admin/list?host=127.0.0.1%3Bid\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S070"
+ },
+ {
+  "ts": "2026-12-21T11:44",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.111",
+  "uri": "/main?q=<script>alert(1)</script>",
+  "statuses": {
+   "200": 1,
+   "403": 30
+  },
+  "count": 31,
+  "raw": [
+   "192.0.2.111 \"GET /main?q=<script>alert(1)</script>\" 200 38418 \"curl/8.5\"",
+   "192.0.2.111 \"GET /main?q=<script>alert(1)</script>\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S071"
+ },
+ {
+  "ts": "2026-12-21T11:45",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.111",
+  "uri": "/admin?name=a;cat /etc/hosts",
+  "statuses": {
+   "200": 5,
+   "403": 9
+  },
+  "count": 14,
+  "raw": [
+   "198.51.100.111 \"GET /admin?name=a;cat /etc/hosts\" 200 37267 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.111 \"GET /admin?name=a;cat /etc/hosts\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S072"
+ },
+ {
+  "ts": "2026-12-21T11:49",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.236",
+  "uri": "/checkout/view?memo=call+me;+id+card+ready",
+  "statuses": {
+   "200": 40
+  },
+  "count": 40,
+  "raw": [
+   "192.0.2.236 \"GET /checkout/view?memo=call+me;+id+card+ready\" 200 4659 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.236 \"GET /checkout/view?memo=call+me;+id+card+ready\" 200 4659 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S073"
+ },
+ {
+  "ts": "2026-12-21T11:49",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "10.20.6.176",
+  "uri": "/search?name=a%3Bcat%20%2Fetc%2Fhosts",
+  "statuses": {
+   "200": 5,
+   "403": 35
+  },
+  "count": 40,
+  "raw": [
+   "10.20.6.176 \"GET /search?name=a%3Bcat%20%2Fetc%2Fhosts\" 200 45947 \"Nuclei\"",
+   "10.20.6.176 \"GET /search?name=a%3Bcat%20%2Fetc%2Fhosts\" 403 199 \"Nuclei\""
+  ],
+  "id": "S074"
+ },
+ {
+  "ts": "2026-12-21T11:49",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.129",
+  "uri": "/board/view?id=1%27%20OR%20%271%27=%271",
+  "statuses": {
+   "403": 8
+  },
+  "count": 8,
+  "raw": [
+   "198.51.100.129 \"GET /board/view?id=1%27%20OR%20%271%27=%271\" 403 199 \"sqlmap/1.8\"",
+   "198.51.100.129 \"GET /board/view?id=1%27%20OR%20%271%27=%271\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S075"
+ },
+ {
+  "ts": "2026-12-21T11:50",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.251",
+  "uri": "/upload/view?id=1 UNION SELECT name,pw FROM users--",
+  "statuses": {
+   "500": 1,
+   "403": 19
+  },
+  "count": 20,
+  "raw": [
+   "198.51.100.251 \"GET /upload/view?id=1 UNION SELECT name,pw FROM users--\" 500 18 \"sqlmap/1.8\"",
+   "198.51.100.251 \"GET /upload/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S076"
+ },
+ {
+  "ts": "2026-12-21T11:50",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.80",
+  "uri": "/search?note=ping+test+done;+ok",
+  "statuses": {
+   "200": 36
+  },
+  "count": 36,
+  "raw": [
+   "198.51.100.80 \"GET /search?note=ping+test+done;+ok\" 200 5887 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.80 \"GET /search?note=ping+test+done;+ok\" 200 5887 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S077"
+ },
+ {
+  "ts": "2026-12-21T11:55",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.9",
+  "uri": "/checkout/list?id=1' OR '1'='1",
+  "statuses": {
+   "403": 14
+  },
+  "count": 14,
+  "raw": [
+   "203.0.113.9 \"GET /checkout/list?id=1' OR '1'='1\" 403 199 \"python-requests\"",
+   "203.0.113.9 \"GET /checkout/list?id=1' OR '1'='1\" 403 199 \"python-requests\""
+  ],
+  "id": "S078"
+ },
+ {
+  "ts": "2026-12-21T11:56",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.197",
+  "uri": "/search/list?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 22
+  },
+  "count": 22,
+  "raw": [
+   "203.0.113.197 \"GET /search/list?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\"",
+   "203.0.113.197 \"GET /search/list?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S079"
+ },
+ {
+  "ts": "2026-12-21T11:56",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.92",
+  "uri": "/api/login?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "statuses": {
+   "200": 12
+  },
+  "count": 12,
+  "raw": [
+   "192.0.2.92 \"GET /api/login?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 200 212 \"Nuclei\"",
+   "192.0.2.92 \"GET /api/login?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 200 212 \"Nuclei\""
+  ],
+  "id": "S080"
+ },
+ {
+  "ts": "2026-12-21T11:57",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.99",
+  "uri": "/main/view?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd",
+  "statuses": {
+   "200": 6,
+   "403": 21
+  },
+  "count": 27,
+  "raw": [
+   "203.0.113.99 \"GET /main/view?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd\" 200 44012 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.99 \"GET /main/view?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S081"
+ },
+ {
+  "ts": "2026-12-21T11:58",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.251",
+  "uri": "/search/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "statuses": {
+   "403": 38
+  },
+  "count": 38,
+  "raw": [
+   "192.0.2.251 \"GET /search/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.251 \"GET /search/list?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S082"
+ },
+ {
+  "ts": "2026-12-21T11:58",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "198.51.100.183",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 238
+  },
+  "count": 238,
+  "raw": [
+   "198.51.100.183 \"GET /api/login\" 401 180 \"python-requests\""
+  ],
+  "id": "S083"
+ },
+ {
+  "ts": "2026-12-21T11:59",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.209",
+  "uri": "/checkout/view?id=1' OR '1'='1",
+  "statuses": {
+   "403": 22
+  },
+  "count": 22,
+  "raw": [
+   "198.51.100.209 \"GET /checkout/view?id=1' OR '1'='1\" 403 199 \"curl/8.5\"",
+   "198.51.100.209 \"GET /checkout/view?id=1' OR '1'='1\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S084"
+ },
+ {
+  "ts": "2026-12-21T11:59",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.209",
+  "uri": "/checkout/view?id=1' OR '1'='1",
+  "statuses": {
+   "403": 22
+  },
+  "count": 22,
+  "raw": [
+   "198.51.100.209 \"GET /checkout/view?id=1' OR '1'='1\" 403 199 \"curl/8.5\"",
+   "198.51.100.209 \"GET /checkout/view?id=1' OR '1'='1\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S085"
+ },
+ {
+  "ts": "2026-12-21T12:00",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "10.20.0.15",
+  "uri": "/admin?host=127.0.0.1;id",
+  "statuses": {
+   "403": 7
+  },
+  "count": 7,
+  "raw": [
+   "10.20.0.15 \"GET /admin?host=127.0.0.1;id\" 403 199 \"python-requests\"",
+   "10.20.0.15 \"GET /admin?host=127.0.0.1;id\" 403 199 \"python-requests\""
+  ],
+  "id": "S086"
+ },
+ {
+  "ts": "2026-12-21T12:04",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.211",
+  "uri": "/board/list?file=docs/2026/../2026/price.pdf",
+  "statuses": {
+   "200": 24
+  },
+  "count": 24,
+  "raw": [
+   "192.0.2.211 \"GET /board/list?file=docs/2026/../2026/price.pdf\" 200 2748 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.211 \"GET /board/list?file=docs/2026/../2026/price.pdf\" 200 2748 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S087"
+ },
+ {
+  "ts": "2026-12-21T12:04",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.154",
+  "uri": "/main?q=<script>alert(1)</script>",
+  "statuses": {
+   "200": 4,
+   "403": 24
+  },
+  "count": 28,
+  "raw": [
+   "198.51.100.154 \"GET /main?q=<script>alert(1)</script>\" 200 48018 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.154 \"GET /main?q=<script>alert(1)</script>\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S088"
+ },
+ {
+  "ts": "2026-12-21T12:05",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.153",
+  "uri": "/pay/view?id=1' OR '1'='1",
+  "statuses": {
+   "403": 39
+  },
+  "count": 39,
+  "raw": [
+   "203.0.113.153 \"GET /pay/view?id=1' OR '1'='1\" 403 199 \"curl/8.5\"",
+   "203.0.113.153 \"GET /pay/view?id=1' OR '1'='1\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S089"
+ },
+ {
+  "ts": "2026-12-21T12:05",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.106",
+  "uri": "/main/list?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 37
+  },
+  "count": 37,
+  "raw": [
+   "203.0.113.106 \"GET /main/list?q=<script>alert(1)</script>\" 403 199 \"Mozilla/5.0\"",
+   "203.0.113.106 \"GET /main/list?q=<script>alert(1)</script>\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S090"
+ },
+ {
+  "ts": "2026-12-21T12:14",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.45",
+  "uri": "/upload?file=../../../../etc/passwd",
+  "statuses": {
+   "403": 9
+  },
+  "count": 9,
+  "raw": [
+   "198.51.100.45 \"GET /upload?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0\"",
+   "198.51.100.45 \"GET /upload?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S091"
+ },
+ {
+  "ts": "2026-12-21T12:16",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.194",
+  "uri": "/api/login/view?note=ping+test+done;+ok",
+  "statuses": {
+   "200": 14
+  },
+  "count": 14,
+  "raw": [
+   "198.51.100.194 \"GET /api/login/view?note=ping+test+done;+ok\" 200 6391 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.194 \"GET /api/login/view?note=ping+test+done;+ok\" 200 6391 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S092"
+ },
+ {
+  "ts": "2026-12-21T12:17",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.2",
+  "uri": "/pay?id=1' OR '1'='1",
+  "statuses": {
+   "403": 11
+  },
+  "count": 11,
+  "raw": [
+   "192.0.2.2 \"GET /pay?id=1' OR '1'='1\" 403 199 \"curl/8.5\"",
+   "192.0.2.2 \"GET /pay?id=1' OR '1'='1\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S093"
+ },
+ {
+  "ts": "2026-12-21T12:19",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.153",
+  "uri": "/pay/view?id=1' OR '1'='1",
+  "statuses": {
+   "403": 39
+  },
+  "count": 39,
+  "raw": [
+   "203.0.113.153 \"GET /pay/view?id=1' OR '1'='1\" 403 199 \"curl/8.5\"",
+   "203.0.113.153 \"GET /pay/view?id=1' OR '1'='1\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S094"
+ },
+ {
+  "ts": "2026-12-21T12:20",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.35",
+  "uri": "/board/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "403": 29
+  },
+  "count": 29,
+  "raw": [
+   "192.0.2.35 \"GET /board/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Nuclei\"",
+   "192.0.2.35 \"GET /board/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Nuclei\""
+  ],
+  "id": "S095"
+ },
+ {
+  "ts": "2026-12-21T12:22",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.142",
+  "uri": "/upload/list?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 16
+  },
+  "count": 16,
+  "raw": [
+   "203.0.113.142 \"GET /upload/list?q=<b>sale</b>+script+font\" 200 4252 \"Mozilla/5.0\"",
+   "203.0.113.142 \"GET /upload/list?q=<b>sale</b>+script+font\" 200 4252 \"Mozilla/5.0\""
+  ],
+  "id": "S096"
+ },
+ {
+  "ts": "2026-12-21T12:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.13",
+  "uri": "/api/login/view?title=1=1+event+notice",
+  "statuses": {
+   "200": 28
+  },
+  "count": 28,
+  "raw": [
+   "203.0.113.13 \"GET /api/login/view?title=1=1+event+notice\" 200 3961 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.13 \"GET /api/login/view?title=1=1+event+notice\" 200 3961 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S097"
+ },
+ {
+  "ts": "2026-12-21T12:30",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.200",
+  "uri": "/admin/list?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 24
+  },
+  "count": 24,
+  "raw": [
+   "192.0.2.200 \"GET /admin/list?q=<script>alert(1)</script>\" 403 199 \"curl/8.5\"",
+   "192.0.2.200 \"GET /admin/list?q=<script>alert(1)</script>\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S098"
+ },
+ {
+  "ts": "2026-12-21T12:31",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.130",
+  "uri": "/api/login?host=127.0.0.1%3Bid",
+  "statuses": {
+   "403": 14
+  },
+  "count": 14,
+  "raw": [
+   "198.51.100.130 \"GET /api/login?host=127.0.0.1%3Bid\" 403 199 \"python-requests\"",
+   "198.51.100.130 \"GET /api/login?host=127.0.0.1%3Bid\" 403 199 \"python-requests\""
+  ],
+  "id": "S099"
+ },
+ {
+  "ts": "2026-12-21T12:31",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.87",
+  "uri": "/pay?name=a;cat /etc/hosts",
+  "statuses": {
+   "403": 39
+  },
+  "count": 39,
+  "raw": [
+   "192.0.2.87 \"GET /pay?name=a;cat /etc/hosts\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.87 \"GET /pay?name=a;cat /etc/hosts\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S100"
+ },
+ {
+  "ts": "2026-12-21T12:31",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "198.51.100.22",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 577
+  },
+  "count": 577,
+  "raw": [
+   "198.51.100.22 \"GET /api/login\" 401 180 \"python-requests\""
+  ],
+  "id": "S101"
+ },
+ {
+  "ts": "2026-12-21T12:32",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.159",
+  "uri": "/api/login?file=manual/../manual/guide.pdf",
+  "statuses": {
+   "200": 26
+  },
+  "count": 26,
+  "raw": [
+   "198.51.100.159 \"GET /api/login?file=manual/../manual/guide.pdf\" 200 8309 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.159 \"GET /api/login?file=manual/../manual/guide.pdf\" 200 8309 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S102"
+ },
+ {
+  "ts": "2026-12-21T12:36",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.186",
+  "uri": "/admin?id=1' OR '1'='1",
+  "statuses": {
+   "403": 3
+  },
+  "count": 3,
+  "raw": [
+   "192.0.2.186 \"GET /admin?id=1' OR '1'='1\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.186 \"GET /admin?id=1' OR '1'='1\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S103"
+ },
+ {
+  "ts": "2026-12-21T12:37",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.136",
+  "uri": "/checkout?q=1%20AND%201=1--",
+  "statuses": {
+   "403": 27
+  },
+  "count": 27,
+  "raw": [
+   "203.0.113.136 \"GET /checkout?q=1%20AND%201=1--\" 403 199 \"sqlmap/1.8\"",
+   "203.0.113.136 \"GET /checkout?q=1%20AND%201=1--\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S104"
+ },
+ {
+  "ts": "2026-12-21T12:39",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.186",
+  "uri": "/admin?id=1' OR '1'='1",
+  "statuses": {
+   "403": 3
+  },
+  "count": 3,
+  "raw": [
+   "192.0.2.186 \"GET /admin?id=1' OR '1'='1\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.186 \"GET /admin?id=1' OR '1'='1\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S105"
+ },
+ {
+  "ts": "2026-12-21T12:43",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.69",
+  "uri": "/search?q=1 AND 1=1--",
+  "statuses": {
+   "403": 20
+  },
+  "count": 20,
+  "raw": [
+   "203.0.113.69 \"GET /search?q=1 AND 1=1--\" 403 199 \"curl/8.5\"",
+   "203.0.113.69 \"GET /search?q=1 AND 1=1--\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S106"
+ },
+ {
+  "ts": "2026-12-21T12:46",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "10.20.0.15",
+  "uri": "/search?id=1' OR '1'='1",
+  "statuses": {
+   "403": 20
+  },
+  "count": 20,
+  "raw": [
+   "10.20.0.15 \"GET /search?id=1' OR '1'='1\" 403 199 \"sqlmap/1.8\"",
+   "10.20.0.15 \"GET /search?id=1' OR '1'='1\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S107"
+ },
+ {
+  "ts": "2026-12-21T12:46",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.233",
+  "uri": "/checkout/view?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 12
+  },
+  "count": 12,
+  "raw": [
+   "198.51.100.233 \"GET /checkout/view?q=<b>sale</b>+script+font\" 200 6505 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.233 \"GET /checkout/view?q=<b>sale</b>+script+font\" 200 6505 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S108"
+ },
+ {
+  "ts": "2026-12-21T12:47",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.178",
+  "uri": "/admin?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "403": 12
+  },
+  "count": 12,
+  "raw": [
+   "198.51.100.178 \"GET /admin?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.178 \"GET /admin?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S109"
+ },
+ {
+  "ts": "2026-12-21T12:47",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.3",
+  "uri": "/checkout?file=....//....//etc/passwd",
+  "statuses": {
+   "403": 7
+  },
+  "count": 7,
+  "raw": [
+   "192.0.2.3 \"GET /checkout?file=....//....//etc/passwd\" 403 199 \"python-requests\"",
+   "192.0.2.3 \"GET /checkout?file=....//....//etc/passwd\" 403 199 \"python-requests\""
+  ],
+  "id": "S110"
+ },
+ {
+  "ts": "2026-12-21T12:53",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.182",
+  "uri": "/main?host=127.0.0.1;id",
+  "statuses": {
+   "403": 24
+  },
+  "count": 24,
+  "raw": [
+   "192.0.2.182 \"GET /main?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.182 \"GET /main?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S111"
+ },
+ {
+  "ts": "2026-12-21T12:53",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.69",
+  "uri": "/search?q=1 AND 1=1--",
+  "statuses": {
+   "403": 20
+  },
+  "count": 20,
+  "raw": [
+   "203.0.113.69 \"GET /search?q=1 AND 1=1--\" 403 199 \"curl/8.5\"",
+   "203.0.113.69 \"GET /search?q=1 AND 1=1--\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S112"
+ },
+ {
+  "ts": "2026-12-21T12:54",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.200",
+  "uri": "/checkout/view?host=127.0.0.1%3Bid",
+  "statuses": {
+   "403": 29
+  },
+  "count": 29,
+  "raw": [
+   "192.0.2.200 \"GET /checkout/view?host=127.0.0.1%3Bid\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.200 \"GET /checkout/view?host=127.0.0.1%3Bid\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S113"
+ },
+ {
+  "ts": "2026-12-21T12:54",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.16",
+  "uri": "/search/view?file=....//....//etc/passwd",
+  "statuses": {
+   "403": 40
+  },
+  "count": 40,
+  "raw": [
+   "203.0.113.16 \"GET /search/view?file=....//....//etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.16 \"GET /search/view?file=....//....//etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S114"
+ },
+ {
+  "ts": "2026-12-21T13:01",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.169",
+  "uri": "/checkout/list?title=1=1+event+notice",
+  "statuses": {
+   "200": 22
+  },
+  "count": 22,
+  "raw": [
+   "203.0.113.169 \"GET /checkout/list?title=1=1+event+notice\" 200 3515 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.169 \"GET /checkout/list?title=1=1+event+notice\" 200 3515 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S115"
+ },
+ {
+  "ts": "2026-12-21T13:03",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.143",
+  "uri": "/upload/view?id=1 UNION SELECT name,pw FROM users--",
+  "statuses": {
+   "403": 27
+  },
+  "count": 27,
+  "raw": [
+   "203.0.113.143 \"GET /upload/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"Mozilla/5.0\"",
+   "203.0.113.143 \"GET /upload/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S116"
+ },
+ {
+  "ts": "2026-12-21T13:04",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "192.0.2.165",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 1,
+   "200": 1
+  },
+  "count": 2,
+  "raw": [
+   "192.0.2.165 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "192.0.2.165 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S117"
+ },
+ {
+  "ts": "2026-12-21T13:06",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.7",
+  "uri": "/pay/view?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 11
+  },
+  "count": 11,
+  "raw": [
+   "203.0.113.7 \"GET /pay/view?q=<script>alert(1)</script>\" 403 199 \"Nuclei\"",
+   "203.0.113.7 \"GET /pay/view?q=<script>alert(1)</script>\" 403 199 \"Nuclei\""
+  ],
+  "id": "S118"
+ },
+ {
+  "ts": "2026-12-21T13:06",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.77",
+  "uri": "/main?id=1' OR '1'='1",
+  "statuses": {
+   "200": 4,
+   "403": 9
+  },
+  "count": 13,
+  "raw": [
+   "192.0.2.77 \"GET /main?id=1' OR '1'='1\" 200 20555 \"curl/8.5\"",
+   "192.0.2.77 \"GET /main?id=1' OR '1'='1\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S119"
+ },
+ {
+  "ts": "2026-12-21T13:07",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.125",
+  "uri": "/search?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--",
+  "statuses": {
+   "403": 34
+  },
+  "count": 34,
+  "raw": [
+   "192.0.2.125 \"GET /search?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--\" 403 199 \"curl/8.5\"",
+   "192.0.2.125 \"GET /search?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S120"
+ },
+ {
+  "ts": "2026-12-21T13:07",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.143",
+  "uri": "/upload/view?id=1 UNION SELECT name,pw FROM users--",
+  "statuses": {
+   "403": 27
+  },
+  "count": 27,
+  "raw": [
+   "203.0.113.143 \"GET /upload/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"Mozilla/5.0\"",
+   "203.0.113.143 \"GET /upload/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S121"
+ },
+ {
+  "ts": "2026-12-21T13:07",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.68",
+  "uri": "/board/list?q=select+a+plan+or+union+pay",
+  "statuses": {
+   "200": 6
+  },
+  "count": 6,
+  "raw": [
+   "203.0.113.68 \"GET /board/list?q=select+a+plan+or+union+pay\" 200 7394 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.68 \"GET /board/list?q=select+a+plan+or+union+pay\" 200 7394 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S122"
+ },
+ {
+  "ts": "2026-12-21T13:08",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.44",
+  "uri": "/main/list?host=127.0.0.1%3Bid",
+  "statuses": {
+   "200": 5,
+   "403": 29
+  },
+  "count": 34,
+  "raw": [
+   "192.0.2.44 \"GET /main/list?host=127.0.0.1%3Bid\" 200 59848 \"curl/8.5\"",
+   "192.0.2.44 \"GET /main/list?host=127.0.0.1%3Bid\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S123"
+ },
+ {
+  "ts": "2026-12-21T13:13",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.14",
+  "uri": "/upload?memo=call+me;+id+card+ready",
+  "statuses": {
+   "200": 18
+  },
+  "count": 18,
+  "raw": [
+   "203.0.113.14 \"GET /upload?memo=call+me;+id+card+ready\" 200 1762 \"Mozilla/5.0\"",
+   "203.0.113.14 \"GET /upload?memo=call+me;+id+card+ready\" 200 1762 \"Mozilla/5.0\""
+  ],
+  "id": "S124"
+ },
+ {
+  "ts": "2026-12-21T13:20",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.105",
+  "uri": "/checkout/list?file=../../../../etc/passwd",
+  "statuses": {
+   "200": 1,
+   "403": 28
+  },
+  "count": 29,
+  "raw": [
+   "203.0.113.105 \"GET /checkout/list?file=../../../../etc/passwd\" 200 4978 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.105 \"GET /checkout/list?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S125"
+ },
+ {
+  "ts": "2026-12-21T13:26",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.221",
+  "uri": "/main/view?file=....//....//etc/passwd",
+  "statuses": {
+   "403": 14
+  },
+  "count": 14,
+  "raw": [
+   "192.0.2.221 \"GET /main/view?file=....//....//etc/passwd\" 403 199 \"Nuclei\"",
+   "192.0.2.221 \"GET /main/view?file=....//....//etc/passwd\" 403 199 \"Nuclei\""
+  ],
+  "id": "S126"
+ },
+ {
+  "ts": "2026-12-21T13:34",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.73",
+  "uri": "/main/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "403": 6
+  },
+  "count": 6,
+  "raw": [
+   "192.0.2.73 \"GET /main/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"python-requests\"",
+   "192.0.2.73 \"GET /main/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"python-requests\""
+  ],
+  "id": "S127"
+ },
+ {
+  "ts": "2026-12-21T13:37",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.115",
+  "uri": "/admin/view?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 17
+  },
+  "count": 17,
+  "raw": [
+   "203.0.113.115 \"GET /admin/view?q=<script>alert(1)</script>\" 403 199 \"Nuclei\"",
+   "203.0.113.115 \"GET /admin/view?q=<script>alert(1)</script>\" 403 199 \"Nuclei\""
+  ],
+  "id": "S128"
+ },
+ {
+  "ts": "2026-12-21T13:41",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "198.51.100.94",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 1,
+   "200": 1
+  },
+  "count": 2,
+  "raw": [
+   "198.51.100.94 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "198.51.100.94 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S129"
+ },
+ {
+  "ts": "2026-12-21T13:41",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.45",
+  "uri": "/main/view?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 24
+  },
+  "count": 24,
+  "raw": [
+   "203.0.113.45 \"GET /main/view?q=<script>alert(1)</script>\" 403 199 \"python-requests\"",
+   "203.0.113.45 \"GET /main/view?q=<script>alert(1)</script>\" 403 199 \"python-requests\""
+  ],
+  "id": "S130"
+ },
+ {
+  "ts": "2026-12-21T13:50",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.187",
+  "uri": "/admin/list?q=<script>alert(1)</script>",
+  "statuses": {
+   "302": 2,
+   "403": 34
+  },
+  "count": 36,
+  "raw": [
+   "192.0.2.187 \"GET /admin/list?q=<script>alert(1)</script>\" 302 10 \"sqlmap/1.8\"",
+   "192.0.2.187 \"GET /admin/list?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S131"
+ },
+ {
+  "ts": "2026-12-21T13:53",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.13",
+  "uri": "/checkout?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 34
+  },
+  "count": 34,
+  "raw": [
+   "198.51.100.13 \"GET /checkout?q=<b>sale</b>+script+font\" 200 3675 \"Mozilla/5.0\"",
+   "198.51.100.13 \"GET /checkout?q=<b>sale</b>+script+font\" 200 3675 \"Mozilla/5.0\""
+  ],
+  "id": "S132"
+ },
+ {
+  "ts": "2026-12-21T13:56",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.46",
+  "uri": "/admin?host=127.0.0.1;id",
+  "statuses": {
+   "403": 9
+  },
+  "count": 9,
+  "raw": [
+   "192.0.2.46 \"GET /admin?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.46 \"GET /admin?host=127.0.0.1;id\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S133"
+ },
+ {
+  "ts": "2026-12-21T13:58",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.191",
+  "uri": "/api/login/list?q=1 AND 1=1--",
+  "statuses": {
+   "403": 17
+  },
+  "count": 17,
+  "raw": [
+   "198.51.100.191 \"GET /api/login/list?q=1 AND 1=1--\" 403 199 \"Nuclei\"",
+   "198.51.100.191 \"GET /api/login/list?q=1 AND 1=1--\" 403 199 \"Nuclei\""
+  ],
+  "id": "S134"
+ },
+ {
+  "ts": "2026-12-21T14:00",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.6",
+  "uri": "/pay/view?name=a;cat /etc/hosts",
+  "statuses": {
+   "200": 34
+  },
+  "count": 34,
+  "raw": [
+   "192.0.2.6 \"GET /pay/view?name=a;cat /etc/hosts\" 200 212 \"Nuclei\"",
+   "192.0.2.6 \"GET /pay/view?name=a;cat /etc/hosts\" 200 212 \"Nuclei\""
+  ],
+  "id": "S135"
+ },
+ {
+  "ts": "2026-12-21T14:01",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "203.0.113.176",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 884
+  },
+  "count": 884,
+  "raw": [
+   "203.0.113.176 \"GET /api/login\" 401 180 \"python-requests\""
+  ],
+  "id": "S136"
+ },
+ {
+  "ts": "2026-12-21T14:02",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.158",
+  "uri": "/search/view?q=<script>alert(1)</script>",
+  "statuses": {
+   "200": 38
+  },
+  "count": 38,
+  "raw": [
+   "198.51.100.158 \"GET /search/view?q=<script>alert(1)</script>\" 200 212 \"curl/8.5\"",
+   "198.51.100.158 \"GET /search/view?q=<script>alert(1)</script>\" 200 212 \"curl/8.5\""
+  ],
+  "id": "S137"
+ },
+ {
+  "ts": "2026-12-21T14:02",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.126",
+  "uri": "/pay/list?q=1 AND 1=1--",
+  "statuses": {
+   "302": 3,
+   "403": 35
+  },
+  "count": 38,
+  "raw": [
+   "198.51.100.126 \"GET /pay/list?q=1 AND 1=1--\" 302 13013 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.126 \"GET /pay/list?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S138"
+ },
+ {
+  "ts": "2026-12-21T14:04",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.42",
+  "uri": "/api/login/list?host=127.0.0.1;id",
+  "statuses": {
+   "200": 4,
+   "403": 3
+  },
+  "count": 7,
+  "raw": [
+   "192.0.2.42 \"GET /api/login/list?host=127.0.0.1;id\" 200 47363 \"Nuclei\"",
+   "192.0.2.42 \"GET /api/login/list?host=127.0.0.1;id\" 403 199 \"Nuclei\""
+  ],
+  "id": "S139"
+ },
+ {
+  "ts": "2026-12-21T14:05",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.18",
+  "uri": "/search/list?file=....//....//etc/passwd",
+  "statuses": {
+   "200": 2,
+   "403": 10
+  },
+  "count": 12,
+  "raw": [
+   "203.0.113.18 \"GET /search/list?file=....//....//etc/passwd\" 200 36470 \"Nuclei\"",
+   "203.0.113.18 \"GET /search/list?file=....//....//etc/passwd\" 403 199 \"Nuclei\""
+  ],
+  "id": "S140"
+ },
+ {
+  "ts": "2026-12-21T14:09",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.146",
+  "uri": "/checkout?id=1 UNION SELECT name,pw FROM users--",
+  "statuses": {
+   "403": 6
+  },
+  "count": 6,
+  "raw": [
+   "203.0.113.146 \"GET /checkout?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.146 \"GET /checkout?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S141"
+ },
+ {
+  "ts": "2026-12-21T14:10",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.151",
+  "uri": "/main/view?file=....//....//etc/passwd",
+  "statuses": {
+   "200": 4,
+   "403": 32
+  },
+  "count": 36,
+  "raw": [
+   "192.0.2.151 \"GET /main/view?file=....//....//etc/passwd\" 200 24325 \"Mozilla/5.0\"",
+   "192.0.2.151 \"GET /main/view?file=....//....//etc/passwd\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S142"
+ },
+ {
+  "ts": "2026-12-21T14:15",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "10.10.3.78",
+  "uri": "/upload?file=....//....//etc/passwd",
+  "statuses": {
+   "200": 4,
+   "403": 25
+  },
+  "count": 29,
+  "raw": [
+   "10.10.3.78 \"GET /upload?file=....//....//etc/passwd\" 200 16796 \"curl/8.5\"",
+   "10.10.3.78 \"GET /upload?file=....//....//etc/passwd\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S143"
+ },
+ {
+  "ts": "2026-12-21T14:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.166",
+  "uri": "/board/list?host=127.0.0.1;id",
+  "statuses": {
+   "403": 30
+  },
+  "count": 30,
+  "raw": [
+   "203.0.113.166 \"GET /board/list?host=127.0.0.1;id\" 403 199 \"curl/8.5\"",
+   "203.0.113.166 \"GET /board/list?host=127.0.0.1;id\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S144"
+ },
+ {
+  "ts": "2026-12-21T14:24",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.55",
+  "uri": "/api/login/list?file=../../../../etc/passwd",
+  "statuses": {
+   "403": 5
+  },
+  "count": 5,
+  "raw": [
+   "198.51.100.55 \"GET /api/login/list?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.55 \"GET /api/login/list?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S145"
+ },
+ {
+  "ts": "2026-12-21T14:25",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.43",
+  "uri": "/checkout/view?file=manual/../manual/guide.pdf",
+  "statuses": {
+   "200": 37
+  },
+  "count": 37,
+  "raw": [
+   "203.0.113.43 \"GET /checkout/view?file=manual/../manual/guide.pdf\" 200 2686 \"Mozilla/5.0\"",
+   "203.0.113.43 \"GET /checkout/view?file=manual/../manual/guide.pdf\" 200 2686 \"Mozilla/5.0\""
+  ],
+  "id": "S146"
+ },
+ {
+  "ts": "2026-12-21T14:29",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "10.10.5.40",
+  "uri": "/api/login?id=1 UNION SELECT name,pw FROM users--",
+  "statuses": {
+   "200": 6,
+   "403": 31
+  },
+  "count": 37,
+  "raw": [
+   "10.10.5.40 \"GET /api/login?id=1 UNION SELECT name,pw FROM users--\" 200 46742 \"sqlmap/1.8\"",
+   "10.10.5.40 \"GET /api/login?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S147"
+ },
+ {
+  "ts": "2026-12-21T14:29",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.149",
+  "uri": "/checkout/view?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 30
+  },
+  "count": 30,
+  "raw": [
+   "203.0.113.149 \"GET /checkout/view?q=<b>sale</b>+script+font\" 200 3208 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.149 \"GET /checkout/view?q=<b>sale</b>+script+font\" 200 3208 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S148"
+ },
+ {
+  "ts": "2026-12-21T14:32",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.193",
+  "uri": "/search/view?name=a;cat /etc/hosts",
+  "statuses": {
+   "200": 3,
+   "403": 31
+  },
+  "count": 34,
+  "raw": [
+   "192.0.2.193 \"GET /search/view?name=a;cat /etc/hosts\" 200 48978 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.193 \"GET /search/view?name=a;cat /etc/hosts\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S149"
+ },
+ {
+  "ts": "2026-12-21T14:33",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.166",
+  "uri": "/board/list?host=127.0.0.1;id",
+  "statuses": {
+   "403": 30
+  },
+  "count": 30,
+  "raw": [
+   "203.0.113.166 \"GET /board/list?host=127.0.0.1;id\" 403 199 \"curl/8.5\"",
+   "203.0.113.166 \"GET /board/list?host=127.0.0.1;id\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S150"
+ },
+ {
+  "ts": "2026-12-21T14:37",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.56",
+  "uri": "/board/list?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 24
+  },
+  "count": 24,
+  "raw": [
+   "203.0.113.56 \"GET /board/list?q=<b>sale</b>+script+font\" 200 4416 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.56 \"GET /board/list?q=<b>sale</b>+script+font\" 200 4416 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S151"
+ },
+ {
+  "ts": "2026-12-21T14:37",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.39",
+  "uri": "/main/view?q=<script>alert(1)</script>",
+  "statuses": {
+   "200": 4,
+   "403": 40
+  },
+  "count": 44,
+  "raw": [
+   "198.51.100.39 \"GET /main/view?q=<script>alert(1)</script>\" 200 12317 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.39 \"GET /main/view?q=<script>alert(1)</script>\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S152"
+ },
+ {
+  "ts": "2026-12-21T14:38",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.30",
+  "uri": "/upload?name=a;cat /etc/hosts",
+  "statuses": {
+   "200": 3
+  },
+  "count": 3,
+  "raw": [
+   "203.0.113.30 \"GET /upload?name=a;cat /etc/hosts\" 200 212 \"python-requests\"",
+   "203.0.113.30 \"GET /upload?name=a;cat /etc/hosts\" 200 212 \"python-requests\""
+  ],
+  "id": "S153"
+ },
+ {
+  "ts": "2026-12-21T14:38",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.33",
+  "uri": "/search?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "statuses": {
+   "403": 9
+  },
+  "count": 9,
+  "raw": [
+   "192.0.2.33 \"GET /search?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.33 \"GET /search?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S154"
+ },
+ {
+  "ts": "2026-12-21T14:39",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.168",
+  "uri": "/admin/view?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 21
+  },
+  "count": 21,
+  "raw": [
+   "192.0.2.168 \"GET /admin/view?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.168 \"GET /admin/view?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S155"
+ },
+ {
+  "ts": "2026-12-21T14:40",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.25",
+  "uri": "/board?file=../../../../etc/passwd",
+  "statuses": {
+   "403": 9
+  },
+  "count": 9,
+  "raw": [
+   "203.0.113.25 \"GET /board?file=../../../../etc/passwd\" 403 199 \"python-requests\"",
+   "203.0.113.25 \"GET /board?file=../../../../etc/passwd\" 403 199 \"python-requests\""
+  ],
+  "id": "S156"
+ },
+ {
+  "ts": "2026-12-21T14:41",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.33",
+  "uri": "/search?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "statuses": {
+   "403": 9
+  },
+  "count": 9,
+  "raw": [
+   "192.0.2.33 \"GET /search?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.33 \"GET /search?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S157"
+ },
+ {
+  "ts": "2026-12-21T14:42",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.173",
+  "uri": "/search/list?q=drop+shipping+table+lamp",
+  "statuses": {
+   "200": 27
+  },
+  "count": 27,
+  "raw": [
+   "192.0.2.173 \"GET /search/list?q=drop+shipping+table+lamp\" 200 1603 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.173 \"GET /search/list?q=drop+shipping+table+lamp\" 200 1603 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S158"
+ },
+ {
+  "ts": "2026-12-21T14:44",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.83",
+  "uri": "/main/list?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--",
+  "statuses": {
+   "200": 6,
+   "403": 2
+  },
+  "count": 8,
+  "raw": [
+   "203.0.113.83 \"GET /main/list?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--\" 200 46301 \"Nuclei\"",
+   "203.0.113.83 \"GET /main/list?id=1%20UNION%20SELECT%20name%2Cpw%20FROM%20users--\" 403 199 \"Nuclei\""
+  ],
+  "id": "S159"
+ },
+ {
+  "ts": "2026-12-21T14:45",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.202",
+  "uri": "/checkout/list?id=1' OR '1'='1",
+  "statuses": {
+   "500": 1,
+   "403": 31
+  },
+  "count": 32,
+  "raw": [
+   "198.51.100.202 \"GET /checkout/list?id=1' OR '1'='1\" 500 217 \"Mozilla/5.0\"",
+   "198.51.100.202 \"GET /checkout/list?id=1' OR '1'='1\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S160"
+ },
+ {
+  "ts": "2026-12-21T14:47",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "10.10.4.120",
+  "uri": "/api/login?name=a;cat /etc/hosts",
+  "statuses": {
+   "200": 1,
+   "403": 9
+  },
+  "count": 10,
+  "raw": [
+   "10.10.4.120 \"GET /api/login?name=a;cat /etc/hosts\" 200 43502 \"curl/8.5\"",
+   "10.10.4.120 \"GET /api/login?name=a;cat /etc/hosts\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S161"
+ },
+ {
+  "ts": "2026-12-21T14:48",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.105",
+  "uri": "/search?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "403": 19
+  },
+  "count": 19,
+  "raw": [
+   "198.51.100.105 \"GET /search?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Nuclei\"",
+   "198.51.100.105 \"GET /search?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Nuclei\""
+  ],
+  "id": "S162"
+ },
+ {
+  "ts": "2026-12-21T14:53",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.177",
+  "uri": "/checkout/list?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 28
+  },
+  "count": 28,
+  "raw": [
+   "192.0.2.177 \"GET /checkout/list?q=<b>sale</b>+script+font\" 200 8816 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.177 \"GET /checkout/list?q=<b>sale</b>+script+font\" 200 8816 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S163"
+ },
+ {
+  "ts": "2026-12-21T14:58",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.161",
+  "uri": "/checkout/list?file=../../../../etc/passwd",
+  "statuses": {
+   "403": 38
+  },
+  "count": 38,
+  "raw": [
+   "203.0.113.161 \"GET /checkout/list?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0\"",
+   "203.0.113.161 \"GET /checkout/list?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S164"
+ },
+ {
+  "ts": "2026-12-21T14:58",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.97",
+  "uri": "/checkout/view?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "statuses": {
+   "302": 2,
+   "403": 27
+  },
+  "count": 29,
+  "raw": [
+   "198.51.100.97 \"GET /checkout/view?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 302 6406 \"sqlmap/1.8\"",
+   "198.51.100.97 \"GET /checkout/view?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S165"
+ },
+ {
+  "ts": "2026-12-21T14:59",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.161",
+  "uri": "/checkout/list?file=../../../../etc/passwd",
+  "statuses": {
+   "403": 38
+  },
+  "count": 38,
+  "raw": [
+   "203.0.113.161 \"GET /checkout/list?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0\"",
+   "203.0.113.161 \"GET /checkout/list?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S166"
+ },
+ {
+  "ts": "2026-12-21T14:59",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.23",
+  "uri": "/search/view?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 33
+  },
+  "count": 33,
+  "raw": [
+   "192.0.2.23 \"GET /search/view?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.23 \"GET /search/view?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S167"
+ },
+ {
+  "ts": "2026-12-21T14:59",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.23",
+  "uri": "/search/view?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 33
+  },
+  "count": 33,
+  "raw": [
+   "192.0.2.23 \"GET /search/view?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\"",
+   "192.0.2.23 \"GET /search/view?q=<script>alert(1)</script>\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S168"
+ },
+ {
+  "ts": "2026-12-21T15:08",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.21",
+  "uri": "/admin/view?q=select+a+plan+or+union+pay",
+  "statuses": {
+   "200": 3
+  },
+  "count": 3,
+  "raw": [
+   "198.51.100.21 \"GET /admin/view?q=select+a+plan+or+union+pay\" 200 6462 \"Mozilla/5.0\"",
+   "198.51.100.21 \"GET /admin/view?q=select+a+plan+or+union+pay\" 200 6462 \"Mozilla/5.0\""
+  ],
+  "id": "S169"
+ },
+ {
+  "ts": "2026-12-21T15:12",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.179",
+  "uri": "/checkout/list?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd",
+  "statuses": {
+   "302": 2,
+   "403": 2
+  },
+  "count": 4,
+  "raw": [
+   "198.51.100.179 \"GET /checkout/list?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd\" 302 46 \"curl/8.5\"",
+   "198.51.100.179 \"GET /checkout/list?file=..%2F..%2F..%2F..%2Fetc%2Fpasswd\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S170"
+ },
+ {
+  "ts": "2026-12-21T15:12",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "203.0.113.52",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 3,
+   "200": 1
+  },
+  "count": 4,
+  "raw": [
+   "203.0.113.52 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "203.0.113.52 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S171"
+ },
+ {
+  "ts": "2026-12-21T15:15",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "10.10.8.224",
+  "uri": "/pay?file=....//....//etc/passwd",
+  "statuses": {
+   "200": 6,
+   "403": 13
+  },
+  "count": 19,
+  "raw": [
+   "10.10.8.224 \"GET /pay?file=....//....//etc/passwd\" 200 13912 \"Nuclei\"",
+   "10.10.8.224 \"GET /pay?file=....//....//etc/passwd\" 403 199 \"Nuclei\""
+  ],
+  "id": "S172"
+ },
+ {
+  "ts": "2026-12-21T15:17",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.145",
+  "uri": "/pay/view?file=../../../../etc/passwd",
+  "statuses": {
+   "403": 39
+  },
+  "count": 39,
+  "raw": [
+   "198.51.100.145 \"GET /pay/view?file=../../../../etc/passwd\" 403 199 \"python-requests\"",
+   "198.51.100.145 \"GET /pay/view?file=../../../../etc/passwd\" 403 199 \"python-requests\""
+  ],
+  "id": "S173"
+ },
+ {
+  "ts": "2026-12-21T15:22",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.174",
+  "uri": "/search/view?id=1 UNION SELECT name,pw FROM users--",
+  "statuses": {
+   "403": 29
+  },
+  "count": 29,
+  "raw": [
+   "203.0.113.174 \"GET /search/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"curl/8.5\"",
+   "203.0.113.174 \"GET /search/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S174"
+ },
+ {
+  "ts": "2026-12-21T15:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "192.0.2.61",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 1,
+   "200": 1
+  },
+  "count": 2,
+  "raw": [
+   "192.0.2.61 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "192.0.2.61 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S175"
+ },
+ {
+  "ts": "2026-12-21T15:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.49",
+  "uri": "/api/login?title=1=1+event+notice",
+  "statuses": {
+   "200": 26
+  },
+  "count": 26,
+  "raw": [
+   "198.51.100.49 \"GET /api/login?title=1=1+event+notice\" 200 4494 \"Mozilla/5.0\"",
+   "198.51.100.49 \"GET /api/login?title=1=1+event+notice\" 200 4494 \"Mozilla/5.0\""
+  ],
+  "id": "S176"
+ },
+ {
+  "ts": "2026-12-21T15:25",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.191",
+  "uri": "/admin/view?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 4
+  },
+  "count": 4,
+  "raw": [
+   "192.0.2.191 \"GET /admin/view?q=<script>alert(1)</script>\" 403 199 \"Nuclei\"",
+   "192.0.2.191 \"GET /admin/view?q=<script>alert(1)</script>\" 403 199 \"Nuclei\""
+  ],
+  "id": "S177"
+ },
+ {
+  "ts": "2026-12-21T15:27",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.204",
+  "uri": "/board/list?file=manual/../manual/guide.pdf",
+  "statuses": {
+   "200": 36
+  },
+  "count": 36,
+  "raw": [
+   "192.0.2.204 \"GET /board/list?file=manual/../manual/guide.pdf\" 200 6149 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.204 \"GET /board/list?file=manual/../manual/guide.pdf\" 200 6149 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S178"
+ },
+ {
+  "ts": "2026-12-21T15:28",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.116",
+  "uri": "/api/login/view?q=1%20AND%201=1--",
+  "statuses": {
+   "403": 29
+  },
+  "count": 29,
+  "raw": [
+   "192.0.2.116 \"GET /api/login/view?q=1%20AND%201=1--\" 403 199 \"Mozilla/5.0\"",
+   "192.0.2.116 \"GET /api/login/view?q=1%20AND%201=1--\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S179"
+ },
+ {
+  "ts": "2026-12-21T15:28",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.142",
+  "uri": "/board/list?name=a;cat /etc/hosts",
+  "statuses": {
+   "200": 4,
+   "403": 39
+  },
+  "count": 43,
+  "raw": [
+   "192.0.2.142 \"GET /board/list?name=a;cat /etc/hosts\" 200 21542 \"python-requests\"",
+   "192.0.2.142 \"GET /board/list?name=a;cat /etc/hosts\" 403 199 \"python-requests\""
+  ],
+  "id": "S180"
+ },
+ {
+  "ts": "2026-12-21T15:32",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.116",
+  "uri": "/api/login/view?q=1%20AND%201=1--",
+  "statuses": {
+   "403": 29
+  },
+  "count": 29,
+  "raw": [
+   "192.0.2.116 \"GET /api/login/view?q=1%20AND%201=1--\" 403 199 \"Mozilla/5.0\"",
+   "192.0.2.116 \"GET /api/login/view?q=1%20AND%201=1--\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S181"
+ },
+ {
+  "ts": "2026-12-21T15:35",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.89",
+  "uri": "/checkout/list?q=1 AND 1=1--",
+  "statuses": {
+   "200": 1,
+   "403": 35
+  },
+  "count": 36,
+  "raw": [
+   "203.0.113.89 \"GET /checkout/list?q=1 AND 1=1--\" 200 48634 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.89 \"GET /checkout/list?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S182"
+ },
+ {
+  "ts": "2026-12-21T15:37",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.210",
+  "uri": "/upload?name=a;cat /etc/hosts",
+  "statuses": {
+   "403": 6
+  },
+  "count": 6,
+  "raw": [
+   "198.51.100.210 \"GET /upload?name=a;cat /etc/hosts\" 403 199 \"curl/8.5\"",
+   "198.51.100.210 \"GET /upload?name=a;cat /etc/hosts\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S183"
+ },
+ {
+  "ts": "2026-12-21T15:40",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.216",
+  "uri": "/admin/view?note=ping+test+done;+ok",
+  "statuses": {
+   "200": 29
+  },
+  "count": 29,
+  "raw": [
+   "192.0.2.216 \"GET /admin/view?note=ping+test+done;+ok\" 200 7178 \"Mozilla/5.0\"",
+   "192.0.2.216 \"GET /admin/view?note=ping+test+done;+ok\" 200 7178 \"Mozilla/5.0\""
+  ],
+  "id": "S184"
+ },
+ {
+  "ts": "2026-12-21T15:42",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.174",
+  "uri": "/search/view?id=1 UNION SELECT name,pw FROM users--",
+  "statuses": {
+   "403": 29
+  },
+  "count": 29,
+  "raw": [
+   "203.0.113.174 \"GET /search/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"curl/8.5\"",
+   "203.0.113.174 \"GET /search/view?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S185"
+ },
+ {
+  "ts": "2026-12-21T15:42",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.169",
+  "uri": "/admin/view?file=../../../../etc/passwd",
+  "statuses": {
+   "302": 3,
+   "403": 18
+  },
+  "count": 21,
+  "raw": [
+   "198.51.100.169 \"GET /admin/view?file=../../../../etc/passwd\" 302 124 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.169 \"GET /admin/view?file=../../../../etc/passwd\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S186"
+ },
+ {
+  "ts": "2026-12-21T15:44",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.205",
+  "uri": "/admin?name=a%3Bcat%20%2Fetc%2Fhosts",
+  "statuses": {
+   "302": 3,
+   "403": 37
+  },
+  "count": 40,
+  "raw": [
+   "203.0.113.205 \"GET /admin?name=a%3Bcat%20%2Fetc%2Fhosts\" 302 129 \"sqlmap/1.8\"",
+   "203.0.113.205 \"GET /admin?name=a%3Bcat%20%2Fetc%2Fhosts\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S187"
+ },
+ {
+  "ts": "2026-12-21T15:46",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.235",
+  "uri": "/pay?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 10
+  },
+  "count": 10,
+  "raw": [
+   "192.0.2.235 \"GET /pay?q=<b>sale</b>+script+font\" 200 2635 \"Mozilla/5.0\"",
+   "192.0.2.235 \"GET /pay?q=<b>sale</b>+script+font\" 200 2635 \"Mozilla/5.0\""
+  ],
+  "id": "S188"
+ },
+ {
+  "ts": "2026-12-21T15:55",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.102",
+  "uri": "/admin/view?q=1%20AND%201=1--",
+  "statuses": {
+   "403": 40
+  },
+  "count": 40,
+  "raw": [
+   "203.0.113.102 \"GET /admin/view?q=1%20AND%201=1--\" 403 199 \"curl/8.5\"",
+   "203.0.113.102 \"GET /admin/view?q=1%20AND%201=1--\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S189"
+ },
+ {
+  "ts": "2026-12-21T15:56",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "192.0.2.196",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 4,
+   "200": 1
+  },
+  "count": 5,
+  "raw": [
+   "192.0.2.196 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "192.0.2.196 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S190"
+ },
+ {
+  "ts": "2026-12-21T16:03",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.200",
+  "uri": "/admin/list?q=<script>alert(1)</script>",
+  "statuses": {
+   "403": 19
+  },
+  "count": 19,
+  "raw": [
+   "192.0.2.200 \"GET /admin/list?q=<script>alert(1)</script>\" 403 199 \"Nuclei\"",
+   "192.0.2.200 \"GET /admin/list?q=<script>alert(1)</script>\" 403 199 \"Nuclei\""
+  ],
+  "id": "S191"
+ },
+ {
+  "ts": "2026-12-21T16:14",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.244",
+  "uri": "/admin?id=1%27%20OR%20%271%27=%271",
+  "statuses": {
+   "403": 34
+  },
+  "count": 34,
+  "raw": [
+   "203.0.113.244 \"GET /admin?id=1%27%20OR%20%271%27=%271\" 403 199 \"Mozilla/5.0\"",
+   "203.0.113.244 \"GET /admin?id=1%27%20OR%20%271%27=%271\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S192"
+ },
+ {
+  "ts": "2026-12-21T16:16",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.42",
+  "uri": "/upload/view?q=1 AND 1=1--",
+  "statuses": {
+   "200": 2,
+   "403": 23
+  },
+  "count": 25,
+  "raw": [
+   "203.0.113.42 \"GET /upload/view?q=1 AND 1=1--\" 200 53809 \"Mozilla/5.0\"",
+   "203.0.113.42 \"GET /upload/view?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S193"
+ },
+ {
+  "ts": "2026-12-21T16:17",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.96",
+  "uri": "/board?file=....//....//etc/passwd",
+  "statuses": {
+   "200": 28
+  },
+  "count": 28,
+  "raw": [
+   "203.0.113.96 \"GET /board?file=....//....//etc/passwd\" 200 212 \"Nuclei\"",
+   "203.0.113.96 \"GET /board?file=....//....//etc/passwd\" 200 212 \"Nuclei\""
+  ],
+  "id": "S194"
+ },
+ {
+  "ts": "2026-12-21T16:18",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.51.100.222",
+  "uri": "/admin?name=a;cat /etc/hosts",
+  "statuses": {
+   "200": 16
+  },
+  "count": 16,
+  "raw": [
+   "198.51.100.222 \"GET /admin?name=a;cat /etc/hosts\" 200 212 \"Nuclei\"",
+   "198.51.100.222 \"GET /admin?name=a;cat /etc/hosts\" 200 212 \"Nuclei\""
+  ],
+  "id": "S195"
+ },
+ {
+  "ts": "2026-12-21T16:19",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.160",
+  "uri": "/checkout?q=<script>alert(1)</script>",
+  "statuses": {
+   "500": 2,
+   "403": 13
+  },
+  "count": 15,
+  "raw": [
+   "198.51.100.160 \"GET /checkout?q=<script>alert(1)</script>\" 500 181 \"Mozilla/5.0\"",
+   "198.51.100.160 \"GET /checkout?q=<script>alert(1)</script>\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S196"
+ },
+ {
+  "ts": "2026-12-21T16:20",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.12",
+  "uri": "/pay?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "statuses": {
+   "403": 35
+  },
+  "count": 35,
+  "raw": [
+   "192.0.2.12 \"GET /pay?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"python-requests\"",
+   "192.0.2.12 \"GET /pay?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"python-requests\""
+  ],
+  "id": "S197"
+ },
+ {
+  "ts": "2026-12-21T16:25",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.83",
+  "uri": "/pay?note=ping+test+done;+ok",
+  "statuses": {
+   "200": 5
+  },
+  "count": 5,
+  "raw": [
+   "192.0.2.83 \"GET /pay?note=ping+test+done;+ok\" 200 5285 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.83 \"GET /pay?note=ping+test+done;+ok\" 200 5285 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S198"
+ },
+ {
+  "ts": "2026-12-21T16:26",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "203.0.113.65",
+  "uri": "/pay?file=....%2F%2F....%2F%2Fetc%2Fpasswd",
+  "statuses": {
+   "500": 2,
+   "403": 15
+  },
+  "count": 17,
+  "raw": [
+   "203.0.113.65 \"GET /pay?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 500 170 \"sqlmap/1.8\"",
+   "203.0.113.65 \"GET /pay?file=....%2F%2F....%2F%2Fetc%2Fpasswd\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S199"
+ },
+ {
+  "ts": "2026-12-21T16:26",
+  "type": "detection",
+  "customer": "가람은행",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.114",
+  "uri": "/main/list?name=a;cat /etc/hosts",
+  "statuses": {
+   "403": 33
+  },
+  "count": 33,
+  "raw": [
+   "192.0.2.114 \"GET /main/list?name=a;cat /etc/hosts\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.114 \"GET /main/list?name=a;cat /etc/hosts\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S200"
+ },
+ {
+  "ts": "2026-12-21T16:27",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "198.51.100.64",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 5,
+   "200": 1
+  },
+  "count": 6,
+  "raw": [
+   "198.51.100.64 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "198.51.100.64 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S201"
+ },
+ {
+  "ts": "2026-12-21T16:28",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.244",
+  "uri": "/admin?id=1%27%20OR%20%271%27=%271",
+  "statuses": {
+   "403": 34
+  },
+  "count": 34,
+  "raw": [
+   "203.0.113.244 \"GET /admin?id=1%27%20OR%20%271%27=%271\" 403 199 \"Mozilla/5.0\"",
+   "203.0.113.244 \"GET /admin?id=1%27%20OR%20%271%27=%271\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S202"
+ },
+ {
+  "ts": "2026-12-21T16:28",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.27",
+  "uri": "/checkout/list?memo=call+me;+id+card+ready",
+  "statuses": {
+   "200": 35
+  },
+  "count": 35,
+  "raw": [
+   "203.0.113.27 \"GET /checkout/list?memo=call+me;+id+card+ready\" 200 6031 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.27 \"GET /checkout/list?memo=call+me;+id+card+ready\" 200 6031 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S203"
+ },
+ {
+  "ts": "2026-12-21T16:28",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.254",
+  "uri": "/search?id=1' OR '1'='1",
+  "statuses": {
+   "403": 5
+  },
+  "count": 5,
+  "raw": [
+   "198.51.100.254 \"GET /search?id=1' OR '1'='1\" 403 199 \"Mozilla/5.0\"",
+   "198.51.100.254 \"GET /search?id=1' OR '1'='1\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S204"
+ },
+ {
+  "ts": "2026-12-21T16:30",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.58",
+  "uri": "/pay?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "403": 36
+  },
+  "count": 36,
+  "raw": [
+   "192.0.2.58 \"GET /pay?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.58 \"GET /pay?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S205"
+ },
+ {
+  "ts": "2026-12-21T16:32",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.254",
+  "uri": "/search?id=1' OR '1'='1",
+  "statuses": {
+   "403": 5
+  },
+  "count": 5,
+  "raw": [
+   "198.51.100.254 \"GET /search?id=1' OR '1'='1\" 403 199 \"Mozilla/5.0\"",
+   "198.51.100.254 \"GET /search?id=1' OR '1'='1\" 403 199 \"Mozilla/5.0\""
+  ],
+  "id": "S206"
+ },
+ {
+  "ts": "2026-12-21T16:34",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "10.20.7.190",
+  "uri": "/admin/list?file=....//....//etc/passwd",
+  "statuses": {
+   "200": 1,
+   "403": 5
+  },
+  "count": 6,
+  "raw": [
+   "10.20.7.190 \"GET /admin/list?file=....//....//etc/passwd\" 200 36773 \"Nuclei\"",
+   "10.20.7.190 \"GET /admin/list?file=....//....//etc/passwd\" 403 199 \"Nuclei\""
+  ],
+  "id": "S207"
+ },
+ {
+  "ts": "2026-12-21T16:39",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.122",
+  "uri": "/search?id=1' OR '1'='1",
+  "statuses": {
+   "200": 2
+  },
+  "count": 2,
+  "raw": [
+   "198.51.100.122 \"GET /search?id=1' OR '1'='1\" 200 212 \"Mozilla/5.0\"",
+   "198.51.100.122 \"GET /search?id=1' OR '1'='1\" 200 212 \"Mozilla/5.0\""
+  ],
+  "id": "S208"
+ },
+ {
+  "ts": "2026-12-21T16:39",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.90",
+  "uri": "/admin/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "403": 39
+  },
+  "count": 39,
+  "raw": [
+   "192.0.2.90 \"GET /admin/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"curl/8.5\"",
+   "192.0.2.90 \"GET /admin/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S209"
+ },
+ {
+  "ts": "2026-12-21T16:41",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.63",
+  "uri": "/api/login/view?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 27
+  },
+  "count": 27,
+  "raw": [
+   "203.0.113.63 \"GET /api/login/view?q=<b>sale</b>+script+font\" 200 2668 \"Mozilla/5.0\"",
+   "203.0.113.63 \"GET /api/login/view?q=<b>sale</b>+script+font\" 200 2668 \"Mozilla/5.0\""
+  ],
+  "id": "S210"
+ },
+ {
+  "ts": "2026-12-21T16:41",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.58",
+  "uri": "/pay?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "403": 36
+  },
+  "count": 36,
+  "raw": [
+   "192.0.2.58 \"GET /pay?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.58 \"GET /pay?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S211"
+ },
+ {
+  "ts": "2026-12-21T16:44",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.105",
+  "uri": "/board/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "200": 25
+  },
+  "count": 25,
+  "raw": [
+   "192.0.2.105 \"GET /board/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 200 212 \"Mozilla/5.0\"",
+   "192.0.2.105 \"GET /board/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 200 212 \"Mozilla/5.0\""
+  ],
+  "id": "S212"
+ },
+ {
+  "ts": "2026-12-21T16:44",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.80",
+  "uri": "/board/view?host=127.0.0.1;id",
+  "statuses": {
+   "403": 32
+  },
+  "count": 32,
+  "raw": [
+   "192.0.2.80 \"GET /board/view?host=127.0.0.1;id\" 403 199 \"python-requests\"",
+   "192.0.2.80 \"GET /board/view?host=127.0.0.1;id\" 403 199 \"python-requests\""
+  ],
+  "id": "S213"
+ },
+ {
+  "ts": "2026-12-21T16:44",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.82",
+  "uri": "/checkout/view?file=docs/2026/../2026/price.pdf",
+  "statuses": {
+   "200": 19
+  },
+  "count": 19,
+  "raw": [
+   "192.0.2.82 \"GET /checkout/view?file=docs/2026/../2026/price.pdf\" 200 4775 \"Mozilla/5.0\"",
+   "192.0.2.82 \"GET /checkout/view?file=docs/2026/../2026/price.pdf\" 200 4775 \"Mozilla/5.0\""
+  ],
+  "id": "S214"
+ },
+ {
+  "ts": "2026-12-21T16:51",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "198.51.100.155",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 4,
+   "200": 1
+  },
+  "count": 5,
+  "raw": [
+   "198.51.100.155 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "198.51.100.155 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S215"
+ },
+ {
+  "ts": "2026-12-21T16:53",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.62",
+  "uri": "/admin/view?title=1=1+event+notice",
+  "statuses": {
+   "200": 38
+  },
+  "count": 38,
+  "raw": [
+   "192.0.2.62 \"GET /admin/view?title=1=1+event+notice\" 200 4902 \"Mozilla/5.0\"",
+   "192.0.2.62 \"GET /admin/view?title=1=1+event+notice\" 200 4902 \"Mozilla/5.0\""
+  ],
+  "id": "S216"
+ },
+ {
+  "ts": "2026-12-21T17:02",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "198.51.100.17",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 3,
+   "200": 1
+  },
+  "count": 4,
+  "raw": [
+   "198.51.100.17 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "198.51.100.17 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S217"
+ },
+ {
+  "ts": "2026-12-21T17:02",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "203.0.113.132",
+  "uri": "/checkout/view?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 33
+  },
+  "count": 33,
+  "raw": [
+   "203.0.113.132 \"GET /checkout/view?q=<b>sale</b>+script+font\" 200 1856 \"Mozilla/5.0\"",
+   "203.0.113.132 \"GET /checkout/view?q=<b>sale</b>+script+font\" 200 1856 \"Mozilla/5.0\""
+  ],
+  "id": "S218"
+ },
+ {
+  "ts": "2026-12-21T17:04",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.219",
+  "uri": "/api/login/view?memo=call+me;+id+card+ready",
+  "statuses": {
+   "200": 23
+  },
+  "count": 23,
+  "raw": [
+   "203.0.113.219 \"GET /api/login/view?memo=call+me;+id+card+ready\" 200 6392 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.219 \"GET /api/login/view?memo=call+me;+id+card+ready\" 200 6392 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S219"
+ },
+ {
+  "ts": "2026-12-21T17:05",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.200",
+  "uri": "/checkout/list?name=a%3Bcat%20%2Fetc%2Fhosts",
+  "statuses": {
+   "403": 5
+  },
+  "count": 5,
+  "raw": [
+   "192.0.2.200 \"GET /checkout/list?name=a%3Bcat%20%2Fetc%2Fhosts\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.200 \"GET /checkout/list?name=a%3Bcat%20%2Fetc%2Fhosts\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S220"
+ },
+ {
+  "ts": "2026-12-21T17:06",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.51.100.140",
+  "uri": "/search?file=docs/2026/../2026/price.pdf",
+  "statuses": {
+   "200": 3
+  },
+  "count": 3,
+  "raw": [
+   "198.51.100.140 \"GET /search?file=docs/2026/../2026/price.pdf\" 200 2789 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.140 \"GET /search?file=docs/2026/../2026/price.pdf\" 200 2789 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S221"
+ },
+ {
+  "ts": "2026-12-21T17:06",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "192.0.2.129",
+  "uri": "/checkout/view?file=docs/2026/../2026/price.pdf",
+  "statuses": {
+   "200": 32
+  },
+  "count": 32,
+  "raw": [
+   "192.0.2.129 \"GET /checkout/view?file=docs/2026/../2026/price.pdf\" 200 2953 \"Mozilla/5.0\"",
+   "192.0.2.129 \"GET /checkout/view?file=docs/2026/../2026/price.pdf\" 200 2953 \"Mozilla/5.0\""
+  ],
+  "id": "S222"
+ },
+ {
+  "ts": "2026-12-21T17:07",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.167",
+  "uri": "/api/login?title=1=1+event+notice",
+  "statuses": {
+   "200": 19
+  },
+  "count": 19,
+  "raw": [
+   "203.0.113.167 \"GET /api/login?title=1=1+event+notice\" 200 7668 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.167 \"GET /api/login?title=1=1+event+notice\" 200 7668 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S223"
+ },
+ {
+  "ts": "2026-12-21T17:08",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "10.20.0.15",
+  "uri": "/search/list?file=....//....//etc/passwd",
+  "statuses": {
+   "403": 15
+  },
+  "count": 15,
+  "raw": [
+   "10.20.0.15 \"GET /search/list?file=....//....//etc/passwd\" 403 199 \"python-requests\"",
+   "10.20.0.15 \"GET /search/list?file=....//....//etc/passwd\" 403 199 \"python-requests\""
+  ],
+  "id": "S224"
+ },
+ {
+  "ts": "2026-12-21T17:11",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "203.0.113.208",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 4,
+   "200": 1
+  },
+  "count": 5,
+  "raw": [
+   "203.0.113.208 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "203.0.113.208 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S225"
+ },
+ {
+  "ts": "2026-12-21T17:13",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.51.100.215",
+  "uri": "/admin/view?q=<b>sale</b>+script+font",
+  "statuses": {
+   "200": 5
+  },
+  "count": 5,
+  "raw": [
+   "198.51.100.215 \"GET /admin/view?q=<b>sale</b>+script+font\" 200 3999 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.215 \"GET /admin/view?q=<b>sale</b>+script+font\" 200 3999 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S226"
+ },
+ {
+  "ts": "2026-12-21T17:14",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "203.0.113.173",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 2,
+   "200": 1
+  },
+  "count": 3,
+  "raw": [
+   "203.0.113.173 \"GET /api/login\" 401 180 \"Mozilla/5.0\"",
+   "203.0.113.173 \"GET /api/login\" 200 950 \"Mozilla/5.0\""
+  ],
+  "id": "S227"
+ },
+ {
+  "ts": "2026-12-21T17:20",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "IDS",
+  "rule": "BRUTE_FORCE",
+  "src_ip": "203.0.113.36",
+  "uri": "/api/login",
+  "statuses": {
+   "401": 264
+  },
+  "count": 264,
+  "raw": [
+   "203.0.113.36 \"GET /api/login\" 401 180 \"python-requests\""
+  ],
+  "id": "S228"
+ },
+ {
+  "ts": "2026-12-21T17:22",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.46",
+  "uri": "/api/login/view?q=1 AND 1=1--",
+  "statuses": {
+   "403": 32
+  },
+  "count": 32,
+  "raw": [
+   "198.51.100.46 \"GET /api/login/view?q=1 AND 1=1--\" 403 199 \"curl/8.5\"",
+   "198.51.100.46 \"GET /api/login/view?q=1 AND 1=1--\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S229"
+ },
+ {
+  "ts": "2026-12-21T17:22",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.90",
+  "uri": "/admin/view?q=drop+shipping+table+lamp",
+  "statuses": {
+   "200": 23
+  },
+  "count": 23,
+  "raw": [
+   "203.0.113.90 \"GET /admin/view?q=drop+shipping+table+lamp\" 200 5611 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.90 \"GET /admin/view?q=drop+shipping+table+lamp\" 200 5611 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S230"
+ },
+ {
+  "ts": "2026-12-21T17:24",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.57",
+  "uri": "/admin/list?host=127.0.0.1;id",
+  "statuses": {
+   "403": 29
+  },
+  "count": 29,
+  "raw": [
+   "203.0.113.57 \"GET /admin/list?host=127.0.0.1;id\" 403 199 \"curl/8.5\"",
+   "203.0.113.57 \"GET /admin/list?host=127.0.0.1;id\" 403 199 \"curl/8.5\""
+  ],
+  "id": "S231"
+ },
+ {
+  "ts": "2026-12-21T17:28",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.28",
+  "uri": "/checkout?memo=call+me;+id+card+ready",
+  "statuses": {
+   "200": 3
+  },
+  "count": 3,
+  "raw": [
+   "192.0.2.28 \"GET /checkout?memo=call+me;+id+card+ready\" 200 4774 \"Mozilla/5.0 (Mobile)\"",
+   "192.0.2.28 \"GET /checkout?memo=call+me;+id+card+ready\" 200 4774 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S232"
+ },
+ {
+  "ts": "2026-12-21T17:30",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.62",
+  "uri": "/board?q=1 AND 1=1--",
+  "statuses": {
+   "302": 3,
+   "403": 7
+  },
+  "count": 10,
+  "raw": [
+   "198.51.100.62 \"GET /board?q=1 AND 1=1--\" 302 6603 \"sqlmap/1.8\"",
+   "198.51.100.62 \"GET /board?q=1 AND 1=1--\" 403 199 \"sqlmap/1.8\""
+  ],
+  "id": "S233"
+ },
+ {
+  "ts": "2026-12-21T17:33",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "192.0.2.190",
+  "uri": "/checkout/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E",
+  "statuses": {
+   "302": 2,
+   "403": 22
+  },
+  "count": 24,
+  "raw": [
+   "192.0.2.190 \"GET /checkout/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 302 127 \"python-requests\"",
+   "192.0.2.190 \"GET /checkout/list?q=%3Cscript%3Ealert%281%29%3C%2Fscript%3E\" 403 199 \"python-requests\""
+  ],
+  "id": "S234"
+ },
+ {
+  "ts": "2026-12-21T17:33",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.51.100.241",
+  "uri": "/upload?q=select+a+plan+or+union+pay",
+  "statuses": {
+   "200": 29
+  },
+  "count": 29,
+  "raw": [
+   "198.51.100.241 \"GET /upload?q=select+a+plan+or+union+pay\" 200 3426 \"Mozilla/5.0 (Mobile)\"",
+   "198.51.100.241 \"GET /upload?q=select+a+plan+or+union+pay\" 200 3426 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S235"
+ },
+ {
+  "ts": "2026-12-21T17:38",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "10.20.0.15",
+  "uri": "/search/view?q=1 AND 1=1--",
+  "statuses": {
+   "403": 26
+  },
+  "count": 26,
+  "raw": [
+   "10.20.0.15 \"GET /search/view?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0 (Mobile)\"",
+   "10.20.0.15 \"GET /search/view?q=1 AND 1=1--\" 403 199 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S236"
+ },
+ {
+  "ts": "2026-12-21T17:42",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "203.0.113.152",
+  "uri": "/api/login?note=ping+test+done;+ok",
+  "statuses": {
+   "200": 4
+  },
+  "count": 4,
+  "raw": [
+   "203.0.113.152 \"GET /api/login?note=ping+test+done;+ok\" 200 8486 \"Mozilla/5.0 (Mobile)\"",
+   "203.0.113.152 \"GET /api/login?note=ping+test+done;+ok\" 200 8486 \"Mozilla/5.0 (Mobile)\""
+  ],
+  "id": "S237"
+ },
+ {
+  "ts": "2026-12-21T17:47",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "203.0.113.87",
+  "uri": "/search?id=1 UNION SELECT name,pw FROM users--",
+  "statuses": {
+   "200": 5,
+   "403": 21
+  },
+  "count": 26,
+  "raw": [
+   "203.0.113.87 \"GET /search?id=1 UNION SELECT name,pw FROM users--\" 200 49917 \"python-requests\"",
+   "203.0.113.87 \"GET /search?id=1 UNION SELECT name,pw FROM users--\" 403 199 \"python-requests\""
+  ],
+  "id": "S238"
+ },
+ {
+  "ts": "2026-12-21T17:48",
+  "type": "detection",
+  "customer": "한빛쇼핑",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "192.0.2.208",
+  "uri": "/admin/view?id=1' OR '1'='1",
+  "statuses": {
+   "403": 15
+  },
+  "count": 15,
+  "raw": [
+   "192.0.2.208 \"GET /admin/view?id=1' OR '1'='1\" 403 199 \"python-requests\"",
+   "192.0.2.208 \"GET /admin/view?id=1' OR '1'='1\" 403 199 \"python-requests\""
+  ],
+  "id": "S239"
+ },
+ {
+  "ts": "2026-12-21T17:53",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "192.0.2.72",
+  "uri": "/upload/list?name=a;cat /etc/hosts",
+  "statuses": {
+   "200": 3,
+   "403": 38
+  },
+  "count": 41,
+  "raw": [
+   "192.0.2.72 \"GET /upload/list?name=a;cat /etc/hosts\" 200 56411 \"Nuclei\"",
+   "192.0.2.72 \"GET /upload/list?name=a;cat /etc/hosts\" 403 199 \"Nuclei\""
+  ],
+  "id": "S240"
+ }
+]

@@ -15,6 +15,7 @@ w("seed/profile.json", {
                  "chain_minutes": 120,                # 같은 출발지의 다른 탐지를 이어 보는 시간
                  "growth_factor": 5,                  # 횟수가 이 배수 이상 늘면 중복이 아니라 변화로 봄
                  "login_fail_limit": 5,               # 로그인 실패가 이 횟수 이하면 사용자 실수로 봄. 넘게 이어지면 차단 요청
+                 "small_response_bytes": 500,         # 거절이 아닌 응답의 본문이 이보다 작으면 오류 화면으로 보고 참고로 낮춤
                  "learn_rejects": True,               # 거절한 차단 요청의 모양을 기억해서, 닮은 요청은 알림으로 낮춤
                  "reject_memory_days": 7,             # 그 기억을 쓰는 기간
                  "votes": 0,                          # 통하지 않았다고 분류한 건을 몇 번 다시 물을지. 0이면 다시 묻지 않음

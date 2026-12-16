@@ -41,7 +41,7 @@ def read_profile() -> str:
 @tool
 def finish(verdict: Literal["BENIGN", "BLOCKED_BY_DEVICE", "UNSURE"], evidence_lines: list[int], note: str = "") -> str:
     """차단을 요청하지 않을 때 판단을 끝내는 도구.
-    BENIGN: 공격 시도가 아님. BLOCKED_BY_DEVICE: 공격 시도지만 장비가 전부 막음.
+    BENIGN: 공격 시도가 아님. BLOCKED_BY_DEVICE: 공격 시도지만 통한 응답이 없음 (장비가 막았거나 오류 화면만 돌아옴).
     UNSURE: 공격인지 판단이 서지 않음 (무엇이 애매한지 note에 짧게 적는다).
     evidence_lines에는 판단을 가른 원본 로그의 줄 번호를 넣는다. 예: [1]"""
     ev_lines = lines(evidence_lines) + ([f"애매한 점: {note}"] if note and verdict == "UNSURE" else [])

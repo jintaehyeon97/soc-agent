@@ -48,7 +48,7 @@ def make(seed, n, gen=None):
     달라진 점: 정상 로그인의 실패는 잠금 기준인 5회 이하, 실패만 이어진 무차별 대입은 차단이 필요한 건으로 분류,
     내부 출발지와 막혔지만 다른 응답이 섞인 시도를 추가. gen 3은 어려운 유형이 빠지던 버그를 고친 것(sim4~sim6),
     gen 4는 통한 공격이 드문 구성비로 바꾼 것(sim7부터)이다."""
-    gen = gen or (1 if seed <= 2 else 2 if seed == 3 else 3 if seed <= 6 else 4)      # gen 1, 2는 이미 측정에 쓴 sim1~sim3을 그대로 재현하려고 남겨 둔다
+    gen = gen or {1: 1, 2: 1, 3: 2, 4: 3, 5: 3, 6: 3, 9: 3}.get(seed, 4)      # sim9는 통한 공격이 많은 구성으로 놓침을 보려고 만든 날      # gen 1, 2는 이미 측정에 쓴 sim1~sim3을 그대로 재현하려고 남겨 둔다
     r = random.Random(seed)
     day, events, truth = "2026-12-21", [], {}
     pool = [f"{net}.{i}" for net in ("203.0.113", "198.51.100", "192.0.2") for i in range(1, 255)]     # 문서용 대역

@@ -16,6 +16,12 @@ def passed(ev):
     """거절(4xx)도 방화벽 차단(drop)도 아닌 응답만 모은다."""
     return {k: v for k, v in ev["statuses"].items() if not (k.startswith("4") or k == "drop")}
 
+SIZE = re.compile(r'" (\d{3}) (\d+) "')
+
+def passed_sizes(ev):
+    """거절이 아닌 응답의 본문 크기. 원본 로그 줄에 크기가 적혀 있을 때만 알 수 있다."""
+    return [int(m.group(2)) for line in ev.get("raw", []) for m in [SIZE.search(line)] if m and m.group(1) in passed(ev)]
+
 def internal(ev):
     """출발지가 그 고객사의 내부 대역인가."""
     ip = ipaddress.ip_address(ev["src_ip"])

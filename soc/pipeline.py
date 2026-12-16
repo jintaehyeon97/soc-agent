@@ -114,8 +114,8 @@ def tally(handled):
     out = [f"- 받은 이벤트 {len(recs)}건: " + ", ".join(parts)]
     ref = [r for r in recs if r.get("level") == "참고"]
     if ref:
-        ca, lg, rj = (sum(r["reason_code"] == c for r in ref) for c in ("CRITICAL_ASSET", "LOGIN_RETRY", "REJECTED_PATTERN"))
-        out.append(f"- 알림 중 참고 {len(ref)}건: " + ", ".join(x for x in (f"중요 자산 대상 차단된 시도 {ca}건" if ca else "", f"로그인 실패 뒤 정상 로그인 {lg}건" if lg else "", f"전에 거절한 것과 같은 요청 {rj}건" if rj else "") if x))
+        ca, lg, rj, ds, ub = (sum(r["reason_code"] == c for r in ref) for c in ("CRITICAL_ASSET", "LOGIN_RETRY", "REJECTED_PATTERN", "DISTRIBUTED", "UNBLOCKED_RESPONSE"))
+        out.append(f"- 알림 중 참고 {len(ref)}건: " + ", ".join(x for x in (f"중요 자산 대상 차단된 시도 {ca}건" if ca else "", f"로그인 실패 뒤 정상 로그인 {lg}건" if lg else "", f"전에 거절한 것과 같은 요청 {rj}건" if rj else "", f"같은 자산을 노린 출발지가 늘어난 시점 {ds}건" if ds else "", f"오류 화면이나 돌려보내기로 끝난 시도 {ub}건" if ub else "") if x))
     asked = [x.get("result") or "" for x in handled if not x.get("handed_over") and x["action"] == "ask_approval"]
     kinds = (("approved", "승인 후 발송"), ("auto-approved", "사전 승인으로 발송"), ("released", "사전 승인 차단 후 해제"), ("rejected", "거절"), ("withdrawn", "고객사 확인으로 철회"), ("pending", "승인 대기"))
     done = [f"{name} {sum(1 for r in asked if r.startswith(k))}건" for k, name in kinds if any(r.startswith(k) for r in asked)]
@@ -191,8 +191,15 @@ def _process(ev, judge="offline", human=None):
             (store.OUT / f"report_{ev['id']}.md").write_text(report.render(ev, ev["raw"][:2], rules.followup(ev))[0], encoding="utf-8")
         elif d["reason_code"] == "BLOCKED_BY_DEVICE" and odd:
             # 장비가 막았다는 판단인데 차단 응답이 아닌 응답이 섞여 있다. 조용히 넘기지 않는다.
-            d = {"action": "notify", "reason_code": "UNBLOCKED_RESPONSE",
-                 "evidence": d["evidence"] + [f"차단 응답이 아닌 응답이 섞여 있어 확인 필요: {', '.join(odd)}"]}
+            sizes, small = rules.passed_sizes(ev), pref.get("small_response_bytes", 500)
+            if sizes and max(sizes) <= small:
+                # 본문이 작아서 오류 화면이나 돌려보내기로 보인다. 그래도 조용히 넘기지 않고 참고로 남긴다.
+                d = {"action": "notify", "reason_code": "UNBLOCKED_RESPONSE",
+                     "evidence": d["evidence"] + [f"거절이 아닌 응답이 있지만 본문이 {max(sizes)}바이트 이하로 작음: {', '.join(odd)}"]}
+                meta["level"] = "참고"
+            else:
+                d = {"action": "notify", "reason_code": "UNBLOCKED_RESPONSE",
+                     "evidence": d["evidence"] + [f"차단 응답이 아닌 응답이 섞여 있어 확인 필요: {', '.join(odd)}"]}
         if d["reason_code"] == "BLOCKED_BY_DEVICE" and adv:    # 주의보 대상의 첫 탐지는 장비가 막았더라도 알린다
             d = {**d, "action": "notify", "reason_code": "ADVISORY_HIT", "evidence": d["evidence"] + [f"주의보 {adv['name']} 대상 첫 탐지"]}
         elif d["reason_code"] == "BLOCKED_BY_DEVICE" and not store.load("profile")["preference"]["notify_blocked_attempts"]:
@@ -203,7 +210,7 @@ def _process(ev, judge="offline", human=None):
             else:
                 d = {**d, "action": "silent", "evidence": d["evidence"] + ["장비가 전부 차단한 시도라 기록만 함"]}
     result = None
-    if d["reason_code"] == "LOGIN_RETRY": meta["level"] = "참고"
+    if d["reason_code"] in ("LOGIN_RETRY", "DISTRIBUTED"): meta["level"] = "참고"     # 분산 시도 알림은 전부 거절된 시도일 때만 나온다
     inside = d["action"] == "ask_approval" and ev["type"] == "detection" and rules.internal(ev)
     if inside:      # 내부 출발지는 관계자의 점검일 수 있다. 요청은 올리되 사전 승인으로는 보내지 않는다.
         d = {**d, "evidence": d["evidence"] + ["내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"]}
