@@ -35,11 +35,20 @@ def line(ip, uri, status, ua, size):
 
 INTERNAL = {"누리통신": "10.10", "한빛쇼핑": "10.20"}       # data/ontology.json의 내부 대역
 
+# gen 4의 구성비. 합이 1이다. 근거와 한계는 README의 "하루치 시뮬레이션"에 적었다.
+FIELD_MIX = {"other": 0.07, "known_fp": 0.05, "blocked": 0.40, "error_page": 0.04, "odd": 0.04, "benign": 0.28, "login_user": 0.06,
+             "exploited": 0.02, "brute_won": 0.005, "brute_fail": 0.02, "internal": 0.015}
+FIELD_EDGES, _acc = [], 0.0
+for _k, _v in FIELD_MIX.items():
+    _acc += _v; FIELD_EDGES.append((_k, _acc))
+FIELD_EDGES[-1] = (FIELD_EDGES[-1][0], 1.01)
+
 def make(seed, n, gen=None):
     """gen 1은 처음 만든 생성기(sim1, sim2). gen 2는 관제 근무 때의 기준을 반영해 고친 것(sim3부터)이다.
     달라진 점: 정상 로그인의 실패는 잠금 기준인 5회 이하, 실패만 이어진 무차별 대입은 차단이 필요한 건으로 분류,
-    내부 출발지와 막혔지만 다른 응답이 섞인 시도를 추가."""
-    gen = gen or (1 if seed <= 2 else 2 if seed == 3 else 3)      # gen 1, 2는 이미 측정에 쓴 sim1~sim3을 그대로 재현하려고 남겨 둔다
+    내부 출발지와 막혔지만 다른 응답이 섞인 시도를 추가. gen 3은 어려운 유형이 빠지던 버그를 고친 것(sim4~sim6),
+    gen 4는 통한 공격이 드문 구성비로 바꾼 것(sim7부터)이다."""
+    gen = gen or (1 if seed <= 2 else 2 if seed == 3 else 3 if seed <= 6 else 4)      # gen 1, 2는 이미 측정에 쓴 sim1~sim3을 그대로 재현하려고 남겨 둔다
     r = random.Random(seed)
     day, events, truth = "2026-12-21", [], {}
     pool = [f"{net}.{i}" for net in ("203.0.113", "198.51.100", "192.0.2") for i in range(1, 255)]     # 문서용 대역
@@ -75,6 +84,36 @@ def make(seed, n, gen=None):
         add(nature if not hard else f"{nature}:{hard}", cust, rule, ip, uri, st, [line(ip, uri, c, ua, s) for c, s in codes])
 
     mine = list(ASSETS)
+    def login_user(ip):      # 비밀번호를 여러 번 틀린 실제 사용자
+        f = r.randint(1, 5); u = "/api/login"
+        add("benign", "누리통신", "BRUTE_FORCE", ip, u, {"401": f, "200": 1},
+            [line(ip, u, 401, "Mozilla/5.0", 180), line(ip, u, 200, "Mozilla/5.0", 950)], dev="IDS")
+    def brute(ip, won):      # 무차별 대입
+        f = r.randint(150, 900); u = "/api/login"
+        add("exploited" if won else "persistent", "누리통신", "BRUTE_FORCE", ip, u, {"401": f, **({"200": 1} if won else {})},
+            [line(ip, u, 401, "python-requests", 180)] + ([line(ip, u, 200, "python-requests", 950)] if won else []), dev="IDS")
+    while gen == 4 and len(events) < n:
+        # 관제 근무 때의 구성에 가깝게 잡은 비율(FIELD_MIX). 대부분이 막힌 시도와 오탐이고 통한 공격은 드물다.
+        x, cust, ip = r.random(), r.choice(mine), next(ips)
+        kind = next(k for k, edge in FIELD_EDGES if x < edge)
+        if kind == "other": web(r.choice(["blocked", "exploited"]), OTHER, ip)
+        elif kind == "known_fp":
+            c, fp = r.choice(KNOWN_FP); web("blocked", c, fp)
+        elif kind == "benign": web("benign", cust, ip)
+        elif kind == "login_user": login_user(ip)
+        elif kind == "blocked":
+            web("blocked", cust, ip)
+            if r.random() < 0.3:      # 같은 출발지가 조금 뒤에 한 번 더 온다
+                e = dict(events[-1]); h, m = map(int, e["ts"][11:].split(":"))
+                e["ts"] = f"{day}T{h:02d}:{min(m + r.randint(3, 20), 59):02d}"; events.append(e)
+        elif kind == "error_page": web("blocked", cust, ip, hard="error_page")
+        elif kind == "odd": web("blocked", cust, ip, hard="odd")
+        elif kind == "exploited": web("exploited", cust, ip, hard="no_200" if r.random() < 0.25 else None)
+        elif kind == "brute_won": brute(ip, True)
+        elif kind == "brute_fail": brute(ip, False)
+        else:
+            ip = f"{INTERNAL[cust]}.{r.randint(1, 9)}.{r.randint(20, 250)}"
+            web("exploited", cust, ip); events[-1]["_internal"] = True
     while len(events) < n:
         x, cust, ip = r.random(), r.choice(mine), next(ips)
         y = r.random() if gen >= 2 else 1
