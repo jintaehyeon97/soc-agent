@@ -14,6 +14,7 @@ w("seed/profile.json", {
                  "campaign_sources": 3,               # 출발지가 이만큼 되면 분산 시도로 한 번 알림
                  "chain_minutes": 120,                # 같은 출발지의 다른 탐지를 이어 보는 시간
                  "growth_factor": 5,                  # 횟수가 이 배수 이상 늘면 중복이 아니라 변화로 봄
+                 "login_fail_limit": 5,               # 로그인 실패가 이 횟수 이하면 사용자 실수로 봄. 넘게 이어지면 차단 요청
                  "votes": 0,                          # 통하지 않았다고 분류한 건을 몇 번 다시 물을지. 0이면 다시 묻지 않음
                  "min_agreement": 0}})                # 같은 답의 비율이 이보다 낮으면 요원에게 넘김. calibrate.py로 정함
 w("seed/blocklist.json", [{"ip": "198.51.100.9", "since": "2026-12-10T11:00", "by": "관제 요원 A"}])

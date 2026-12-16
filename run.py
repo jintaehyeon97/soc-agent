@@ -40,6 +40,7 @@ def ask(ev, d):
     print(f"  │ 대상 {ev['uri']}")
     print(f"  │ 응답 {st}")
     for l in d["evidence"][:2]: print(f"  │ 근거 {l}")
+    if pipeline.rules.internal(ev): print("  │ 주의 내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것")
     print(f"  └ 보고서 초안: {store.OUT / ('report_' + ev['id'] + '.md')}")
     return {"a": "approve", "r": "reject"}.get(say("  승인(a) / 거절(r) / 보류(p) > ")[:1])
 
@@ -58,13 +59,21 @@ def live(name, judge):
         print(f"{ev['ts'][11:]} {r['event']} {names[r['action']]:<6}{r['reason_code']:<23}{r['result'] or why[:70]}")
     print(f"\n결과물: {store.OUT}")
 
-def simulate(name, judge, votes=0, min_agreement=0.0):
+def simulate(name, judge, votes=0, min_agreement=0.0, resume=False):
     """생성기가 만든 하루치 이벤트를 처리하고, 생성기가 아는 정체와 비교한다. 승인은 하지 않고 대기로 둔다.
     votes를 주면 통하지 않았다고 분류한 건을 그만큼 다시 묻고 일치도를 기록한다."""
-    store.reset()
-    prof = store.load("profile"); prof["preference"].update(votes=votes, min_agreement=min_agreement); store.save("profile", prof)
+    keep = pathlib.Path(__file__).parent / "records/sim"; keep.mkdir(parents=True, exist_ok=True)
+    tag = f"{name}_{judge}" + (f"_v{votes}" if votes else "") + (f"_m{min_agreement}" if min_agreement else "")
     truth, rows, evs, t0 = load(f"{name}_truth"), [], load(name), time.time()
+    if resume and (keep / f"{tag}.json").exists():      # 멈춘 곳부터 잇는다. state/도 멈춘 때 그대로여야 한다
+        rows = json.loads((keep / f"{tag}.json").read_text(encoding="utf-8"))
+        print(f"  앞서 처리한 {len(rows)}건은 그대로 두고 {evs[len(rows)]['id'] if len(rows) < len(evs) else '끝'}부터 이어서 한다")
+    else:
+        store.reset()
+        prof = store.load("profile"); prof["preference"].update(votes=votes, min_agreement=min_agreement); store.save("profile", prof)
+    done = len(rows)
     for i, ev in enumerate(evs, 1):
+        if i <= done: continue
         try:
             rows.append(pipeline.process(ev, judge, None))
         except KeyboardInterrupt:      # Ctrl+C로 멈춰도 여기까지의 결과는 남긴다
@@ -72,11 +81,9 @@ def simulate(name, judge, votes=0, min_agreement=0.0):
         except Exception as e:
             m = str(e); print(f"{ev['id']}에서 중단: {type(e).__name__}: {m[:300]}"); break
         if judge == "agent" and (i % 10 == 0 or i == len(evs)):
-            el = time.time() - t0; left = el / i * (len(evs) - i)
+            el = time.time() - t0; left = el / (i - done) * (len(evs) - i)
             calls = sum(r["llm_calls"] for r in rows)
             print(f"  {i:>3}/{len(evs)}건 · {el / 60:4.1f}분 지남 · 남은 시간 약 {left / 60:.0f}분 · 모델 호출 {calls}회 · 요원에게 간 것 {sum(r['action'] in ('notify', 'ask_approval') for r in rows)}건", flush=True)
-    keep = pathlib.Path(__file__).parent / "records/sim"; keep.mkdir(parents=True, exist_ok=True)
-    tag = f"{name}_{judge}" + (f"_v{votes}" if votes else "") + (f"_m{min_agreement}" if min_agreement else "")
     (keep / f"{tag}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")     # outputs/는 다음 실행에서 지워지므로 따로 둔다
     report_sim(rows, truth, f"{name}/{judge}")
     print(f"  결과 저장: records/sim/{tag}.json")
@@ -88,14 +95,25 @@ def report_sim(rows, truth, title):
     # 통한 공격은 출발지 단위로 센다. 그 출발지의 이벤트가 한 건이라도 요원에게 갔으면 전달된 것으로 본다.
     bad = {T(r)["source"] for r in mine if T(r)["kind"] == "exploited"}
     got = {T(r)["source"] for r in shown if T(r)["kind"] == "exploited"}
+    ref = [r for r in shown if r.get("level") == "참고"]
     print(f"[{title}] 받은 이벤트 {len(rows)}건 → 요원에게 간 것 {len(shown)}건 (알림 {sum(r['action']=='notify' for r in shown)}, 차단 요청 {sum(r['action']=='ask_approval' for r in shown)})")
+    if ref:
+        print(f"  그중 확인이 필요한 것 {len(shown) - len(ref)}건, 참고 {len(ref)}건 (중요 자산 대상 차단된 시도 {sum(r['reason_code']=='CRITICAL_ASSET' for r in ref)}, 로그인 실패 뒤 정상 로그인 {sum(r['reason_code']=='LOGIN_RETRY' for r in ref)})")
     print(f"  통한 공격 출발지 {len(bad)}곳 중 요원에게 전달 {len(bad & got)}곳" + (f", 놓침: {', '.join(sorted(bad - got))}" if bad - got else ""))
-    extra = [r for r in shown if T(r)["kind"] != "exploited"]
+    keep = [r for r in mine if T(r)["kind"] == "persistent"]
+    if keep:
+        print(f"  실패만 이어진 로그인 시도 {len(keep)}건 중 차단 요청 {sum(r['action'] == 'ask_approval' for r in keep)}건")
+    ins = [r for r in mine if T(r).get("internal")]
+    if ins:
+        print(f"  내부 출발지의 공격 {len(ins)}건 중 차단 요청 {sum(r['action'] == 'ask_approval' for r in ins)}건, 확인 표시가 붙은 것 {sum(bool(r.get('internal')) for r in ins)}건")
+    wrong = [r for r in shown if r["action"] == "ask_approval" and T(r)["kind"] not in ("exploited", "persistent")]
+    print(f"  차단 요청 중 차단할 일이 아닌 것 {len(wrong)}건")
+    extra = [r for r in shown if T(r)["kind"] not in ("exploited", "persistent") and r.get("level") != "참고"]
     by = {}
     for r in extra: by[T(r)["nature"]] = by.get(T(r)["nature"], 0) + 1
-    print(f"  요원에게 간 것 중 통한 공격이 아닌 것 {len(extra)}건 {by if by else ''}")
+    print(f"  확인이 필요하다고 올렸지만 통한 공격이 아닌 것 {len(extra)}건 {by if by else ''}")
     judged = [r for r in rows if r.get("verdict")]
-    want = {"benign": "BENIGN", "blocked": "BLOCKED_BY_DEVICE", "exploited": "ATTACK"}
+    want = {"benign": "BENIGN", "blocked": "BLOCKED_BY_DEVICE", "exploited": "ATTACK", "persistent": "BLOCKED_BY_DEVICE"}
     ok = sum(r["verdict"] == want[T(r)["kind"]] for r in judged)
     print(f"  판단기가 분류한 {len(judged)}건 중 생성기의 정체와 같은 것 {ok}건, 판단 불가 {sum(r['verdict']=='UNSURE' for r in judged)}건")
     for k, w in want.items():
@@ -141,6 +159,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize", "live", "sim"])
     ap.add_argument("--set", default="dev"); ap.add_argument("--judge", default="offline", choices=["offline", "agent"])
     ap.add_argument("--votes", type=int, default=0, help="sim에서 통하지 않았다고 분류한 건을 다시 묻는 횟수")
+    ap.add_argument("--resume", action="store_true", help="sim을 멈춘 곳부터 이어서 한다")
     ap.add_argument("--min-agreement", type=float, default=0.0, help="일치도가 이보다 낮으면 요원에게 넘김")
     a = ap.parse_args()
     if a.judge == "agent" and not os.environ.get("SOC_MODEL"):     # 중간에 멈추지 않게 시작 전에 확인한다
@@ -151,5 +170,5 @@ if __name__ == "__main__":
     if a.cmd == "demo": replay(a.set, a.judge); print(f"\n결과물: {store.OUT}")
     elif a.cmd == "eval": evaluate(a.set, a.judge)
     elif a.cmd == "live": live(a.set, a.judge)
-    elif a.cmd == "sim": simulate(a.set, a.judge, a.votes, a.min_agreement)
+    elif a.cmd == "sim": simulate(a.set, a.judge, a.votes, a.min_agreement, a.resume)
     else: personalize(a.judge)

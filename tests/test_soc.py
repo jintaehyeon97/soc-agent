@@ -221,3 +221,86 @@ def test_simulation_is_reproducible():
 def test_simulation_truth_covers_every_event():
     ev, tr = simulate.make(5, 80)
     assert {e["id"] for e in ev} == set(tr) and all(e["count"] == sum(e["statuses"].values()) for e in ev)
+
+# ---- 관제 근무 기준: 로그인, 내부 출발지, 거절이 아닌 응답 ----
+LOGIN = dict(rule="BRUTE_FORCE", uri="/api/login")
+
+def test_few_login_failures_then_success_is_a_reference_note():
+    r = pipeline.process(det(st={"401": 3, "200": 1}, **LOGIN), "offline")
+    assert (r["action"], r["reason_code"], r["level"]) == ("notify", "LOGIN_RETRY", "참고") and r["llm_calls"] == 0
+
+def test_login_limit_is_a_personal_setting():
+    prof = store.load("profile"); prof["preference"]["login_fail_limit"] = 2; store.save("profile", prof)
+    assert rules.gate(det(st={"401": 3, "200": 1}, **LOGIN)) is None      # 기준을 넘었고 성공도 있어 판단으로 넘어간다
+
+def test_persistent_login_failures_request_a_block_without_success():
+    r = pipeline.process(det(st={"401": 400}, **LOGIN), "offline", "approve")
+    assert (r["action"], r["reason_code"], r["stage"]) == ("ask_approval", "PERSISTENT_LOGIN", "rule_gate")
+    assert r["result"].startswith("approved") and any(b["ip"] == "203.0.113.10" for b in store.load("blocklist"))
+    assert (store.OUT / "report_X01.md").exists()
+
+def test_persistent_login_is_not_folded_into_a_campaign():
+    out = [pipeline.process(det(ip=f"203.0.113.{i}", ts=f"2026-12-20T10:0{i}", id=f"X{i}", st={"401": 300}, **LOGIN), "offline") for i in range(1, 4)]
+    assert [r["reason_code"] for r in out] == ["PERSISTENT_LOGIN"] * 3
+
+def test_persistent_login_with_success_still_goes_to_the_judge():
+    assert rules.gate(det(st={"401": 400, "200": 1}, **LOGIN)) is None
+
+def test_internal_source_is_flagged_and_never_auto_blocked():
+    adv_on(auto=True, cap=3)
+    r = pipeline.process(det(ip="10.10.3.40", st={"200": 1}), "offline", None)
+    assert r["action"] == "ask_approval" and r["internal"] and "내부 출발지" in r["evidence"][-1]
+    assert r["result"].startswith("pending") and "approved_by" not in r
+
+def test_external_source_is_not_flagged():
+    assert "internal" not in pipeline.process(det(st={"200": 1}), "offline", None)
+
+def test_other_customers_internal_range_does_not_count():
+    assert not rules.internal(det(ip="10.20.3.40")) and rules.internal(det(ip="10.20.3.40", cust="한빛쇼핑"))
+
+def test_non_block_response_is_not_folded_into_a_campaign():
+    pipeline.process(det(), "offline")
+    assert rules.gate(det(ip="203.0.113.11", st={"500": 2, "403": 9}, ts="2026-12-20T10:02", id="X02")) is None
+
+def test_blocked_verdict_with_other_responses_is_handed_over():
+    r = pipeline.process(det(st={"302": 2, "403": 9}), "offline")
+    assert (r["action"], r["reason_code"]) == ("notify", "UNBLOCKED_RESPONSE") and "level" not in r
+
+def test_blocked_attempt_on_critical_asset_is_a_reference_note():
+    r = pipeline.process(det(uri="/pay/view?id=1 UNION SELECT a,b FROM t--"), "offline")
+    assert (r["action"], r["reason_code"], r["level"]) == ("notify", "CRITICAL_ASSET", "참고")
+
+def test_handover_counts_reference_notes():
+    pipeline.process(det(uri="/pay/view?id=1 UNION SELECT a,b FROM t--"), "offline")
+    pipeline.process(det(ip="203.0.113.77", st={"401": 2, "200": 1}, ts="2026-12-20T10:05", id="X02", **LOGIN), "offline")
+    pipeline.process(dict(id="Z", ts="2026-12-20T18:00", type="shift_end", customer="-", src_ip="-", rule="-", note="", raw=[]), "offline")
+    text = (store.OUT / "handover.md").read_text(encoding="utf-8")
+    assert "알림 중 참고 2건: 중요 자산 대상 차단된 시도 1건, 로그인 실패 뒤 정상 로그인 1건" in text
+
+def test_success_response_under_a_blocked_verdict_is_handed_over(monkeypatch):
+    says_blocked = lambda ev: ({"action": "silent", "reason_code": "BLOCKED_BY_DEVICE", "evidence": ev["raw"][:1]}, {"llm_calls": 1, "tools": []})
+    monkeypatch.setattr(pipeline, "offline_judge", says_blocked)      # 판단기가 성공 응답을 보고도 막혔다고 답한 경우
+    r = pipeline.process(det(st={"200": 2, "403": 9}), "offline")
+    assert (r["action"], r["reason_code"], r["verdict"]) == ("notify", "UNBLOCKED_RESPONSE", "BLOCKED_BY_DEVICE")
+    assert pipeline.process(det(ip="203.0.113.99", uri="/upload/a?id=1", st={"403": 9}, id="X02"), "offline")["action"] == "silent"
+
+def test_firewall_drop_counts_as_refused():
+    assert rules.refused_only(det(st={"drop": 500})) and not rules.refused_only(det(st={"302": 1, "403": 3}))
+
+def test_measured_generators_are_unchanged():
+    for s in (1, 2, 3):
+        ev, tr = simulate.make(s, 240)
+        assert ev == load(f"sim{s}") and tr == load(f"sim{s}_truth")
+
+def test_second_generator_follows_the_lockout_rule():
+    ev, tr = simulate.make(7, 240)
+    logins = [e for e in ev if e["rule"] == "BRUTE_FORCE"]
+    assert all(e["statuses"]["401"] <= 5 for e in logins if tr[e["id"]]["nature"] == "benign")
+    assert all("200" not in e["statuses"] for e in logins if tr[e["id"]]["nature"] == "persistent")
+    assert all(e["src_ip"].startswith("10.") for e in ev if tr[e["id"]].get("internal"))
+
+def test_third_generator_makes_the_hard_cases():
+    ev, tr = simulate.make(4, 240)
+    st = lambda n: [e["statuses"] for e in ev if tr[e["id"]]["nature"] == n]
+    assert st("blocked:error_page") and all(set(x) == {"200"} for x in st("blocked:error_page"))
+    assert st("blocked:odd") and all(set(x) & {"302", "500"} for x in st("blocked:odd"))

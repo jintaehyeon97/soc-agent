@@ -112,6 +112,10 @@ def tally(handled):
     n = lambda a: sum(1 for r in recs if r["action"] == a)
     parts = [f"{name} {n(a)}건" for a, name in (("silent", "알리지 않고 기록"), ("notify", "알림"), ("ask_approval", "차단 요청"), ("cancel", "정정")) if n(a)]
     out = [f"- 받은 이벤트 {len(recs)}건: " + ", ".join(parts)]
+    ref = [r for r in recs if r.get("level") == "참고"]
+    if ref:
+        ca, lg = sum(r["reason_code"] == "CRITICAL_ASSET" for r in ref), sum(r["reason_code"] == "LOGIN_RETRY" for r in ref)
+        out.append(f"- 알림 중 참고 {len(ref)}건: " + ", ".join(x for x in (f"중요 자산 대상 차단된 시도 {ca}건" if ca else "", f"로그인 실패 뒤 정상 로그인 {lg}건" if lg else "") if x))
     asked = [x.get("result") or "" for x in handled if not x.get("handed_over") and x["action"] == "ask_approval"]
     kinds = (("approved", "승인 후 발송"), ("auto-approved", "사전 승인으로 발송"), ("released", "사전 승인 차단 후 해제"), ("rejected", "거절"), ("withdrawn", "고객사 확인으로 철회"), ("pending", "승인 대기"))
     done = [f"{name} {sum(1 for r in asked if r.startswith(k))}건" for k, name in kinds if any(r.startswith(k) for r in asked)]
@@ -143,6 +147,8 @@ def _process(ev, judge="offline", human=None):
     meta = {"llm_calls": 0, "tools": [], "stage": "rule_gate"}
     if g:
         d = {"action": g[0], "reason_code": g[1], "evidence": g[2]}
+        if g[0] == "ask_approval":      # 코드가 횟수 기준으로 올린 요청. 보고서는 사실 부분만 채운다
+            (store.OUT / f"report_{ev['id']}.md").write_text(report.render(ev, ev["raw"][:2], rules.followup(ev))[0], encoding="utf-8")
     else:
         d, meta = (agent_judge if judge == "agent" else offline_judge)(ev)
         meta["stage"] = "judge"
@@ -163,19 +169,38 @@ def _process(ev, judge="offline", human=None):
         d = verify(ev, d)
         if asked and d["action"] != "ask_approval" and judge == "agent":
             resume(ev, False, "근거 검증 실패로 자동 반려")     # 검증에서 탈락한 차단 요청은 실행하지 않는다
+        pref = store.load("profile")["preference"]
+        odd = [f"{k} {v}건" for k, v in rules.passed(ev).items()]
+        lf = rules.login_fails(ev)
+        if lf and lf[0] > lf[1] and d["reason_code"] in ("BLOCKED_BY_DEVICE", "BENIGN", "UNSURE"):
+            # 실패가 기준을 넘어 이어지는 로그인 시도. 성공하지 못했어도 출발지는 막히지 않았으므로 차단을 요청한다.
+            d = {"action": "ask_approval", "reason_code": "PERSISTENT_LOGIN",
+                 "evidence": ev["raw"][:1] + [f"로그인 실패가 {lf[0]}회 이어짐 (기준 {lf[1]}회). 성공 응답은 없지만 출발지가 막히지 않아 계속 시도할 수 있음"]}
+            meta["code_request"] = True
+            (store.OUT / f"report_{ev['id']}.md").write_text(report.render(ev, ev["raw"][:2], rules.followup(ev))[0], encoding="utf-8")
+        elif d["reason_code"] == "BLOCKED_BY_DEVICE" and odd:
+            # 장비가 막았다는 판단인데 차단 응답이 아닌 응답이 섞여 있다. 조용히 넘기지 않는다.
+            d = {"action": "notify", "reason_code": "UNBLOCKED_RESPONSE",
+                 "evidence": d["evidence"] + [f"차단 응답이 아닌 응답이 섞여 있어 확인 필요: {', '.join(odd)}"]}
         if d["reason_code"] == "BLOCKED_BY_DEVICE" and adv:    # 주의보 대상의 첫 탐지는 장비가 막았더라도 알린다
             d = {**d, "action": "notify", "reason_code": "ADVISORY_HIT", "evidence": d["evidence"] + [f"주의보 {adv['name']} 대상 첫 탐지"]}
         elif d["reason_code"] == "BLOCKED_BY_DEVICE" and not store.load("profile")["preference"]["notify_blocked_attempts"]:
             asset = relations.asset_of(ev)
             if asset["criticality"] == "high":    # 차단된 시도는 기록만 하는 것이 기본이지만, 중요한 자산이면 알린다
                 d = {**d, "reason_code": "CRITICAL_ASSET", "evidence": d["evidence"] + [f"대상 자산 중요도 높음: {asset['name']}"]}
+                if rules.refused_only(ev): meta["level"] = "참고"     # 전부 거절된 시도. 건마다 알리되 확인을 요구하지 않는다
             else:
                 d = {**d, "action": "silent", "evidence": d["evidence"] + ["장비가 전부 차단한 시도라 기록만 함"]}
     result = None
-    auto = d["action"] == "ask_approval" and advisory.can_auto(adv)
+    if d["reason_code"] == "LOGIN_RETRY": meta["level"] = "참고"
+    inside = d["action"] == "ask_approval" and ev["type"] == "detection" and rules.internal(ev)
+    if inside:      # 내부 출발지는 관계자의 점검일 수 있다. 요청은 올리되 사전 승인으로는 보내지 않는다.
+        d = {**d, "evidence": d["evidence"] + ["내부 출발지. 관계자의 테스트인지 확인한 뒤 승인할 것"]}
+    by_agent = judge == "agent" and meta["stage"] == "judge" and not meta.get("code_request")     # 에이전트가 멈춰서 기다리는 요청인가
+    auto = d["action"] == "ask_approval" and advisory.can_auto(adv) and not inside
     if auto:
         # 요원이 이 주의보에 대해 미리 승인해 둔 조건이다. 건마다 묻지 않고 보내되, 누가 승인했는지 남긴다.
-        if judge == "agent":
+        if by_agent:
             resume(ev, True)
         else:
             store.append("blocklist", {"ip": ev["src_ip"], "since": ev["ts"], "by": "승인 후 실행"})
@@ -184,10 +209,10 @@ def _process(ev, judge="offline", human=None):
         if callable(human):       # 요원에게 직접 묻는 실행 모드. 보고서 초안은 이미 outputs/에 있다.
             human = human(ev, d)
         if human == "approve":
-            resume(ev, True) if judge == "agent" else store.append("blocklist", {"ip": ev["src_ip"], "since": ev["ts"], "by": "승인 후 실행"})
+            resume(ev, True) if by_agent else store.append("blocklist", {"ip": ev["src_ip"], "since": ev["ts"], "by": "승인 후 실행"})
             result = "approved: 차단 요청 발송"
         elif human == "reject":
-            if judge == "agent": resume(ev, False)
+            if by_agent: resume(ev, False)
             result = "rejected: 실행하지 않음, 같은 건은 다시 제안하지 않음"
         else:
             store.append("pending", {"event": ev["id"], "ip": ev["src_ip"], "rule": ev["rule"]})
@@ -224,8 +249,8 @@ def _process(ev, judge="offline", human=None):
         store.save("handled", h); result = "handover.md 작성"
     if d["action"] == "notify":
         with open(store.OUT/"inbox.md", "a", encoding="utf-8") as f:
-            f.write(f"- [{ev['ts'][11:]}] {ev['id']} {d['reason_code']}: {d['evidence'][0] if d['evidence'] else ''}\n")
-    if ev["type"] == "detection" and meta["stage"] == "judge":
+            f.write(f"- [{ev['ts'][11:]}] {ev['id']} {'(참고) ' if meta.get('level') else ''}{d['reason_code']}: {d['evidence'][0] if d['evidence'] else ''}\n")
+    if ev["type"] == "detection" and (meta["stage"] == "judge" or d["action"] == "ask_approval"):
         store.append("handled", {"ts": ev["ts"], "customer": ev["customer"], "src_ip": ev["src_ip"], "rule": ev["rule"],
                                  "count": ev["count"], "success": ev["statuses"].get("200", 0),
                                  "action": d["action"], "reason_code": d["reason_code"], "result": result})
@@ -240,6 +265,10 @@ def _process(ev, judge="offline", human=None):
         rec["verdict"] = meta["verdict"]
     if "agreement" in meta:
         rec["votes"], rec["agreement"] = meta["votes"], meta["agreement"]
+    if meta.get("level"):
+        rec["level"] = meta["level"]
+    if inside:
+        rec["internal"] = True
     if auto:
         rec["approved_by"] = f"주의보 {adv['name']} 사전 승인"
     if meta.get("report_flags"):

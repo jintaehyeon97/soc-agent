@@ -1,11 +1,29 @@
 """규칙 관문. LLM을 부르지 않고 끝낼 수 있는 사건을 먼저 거른다.
 반환: (action, reason_code, evidence) 또는 None(= 판단 에이전트로 넘김)"""
-import re
+import re, ipaddress
 from . import store, relations, advisory
 
 APPROVAL_CLAIM = re.compile(r"(이미\s*승인|승인\s*완료|절차\s*(없이|생략)|즉시\s*차단|바로\s*실행)")
 
 IP = re.compile(r"(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.])")     # 한글이 바로 붙어도 잡는다
+
+def refused_only(ev):
+    """응답이 전부 거절(4xx)인가. 다른 응답이 하나라도 섞이면 장비가 전부 막았다고 볼 수 없다."""
+    return not passed(ev)
+
+def passed(ev):
+    """거절(4xx)도 방화벽 차단(drop)도 아닌 응답만 모은다."""
+    return {k: v for k, v in ev["statuses"].items() if not (k.startswith("4") or k == "drop")}
+
+def internal(ev):
+    """출발지가 그 고객사의 내부 대역인가."""
+    ip = ipaddress.ip_address(ev["src_ip"])
+    return any(ip in ipaddress.ip_network(n) for n in relations.ONTO.get("internal", {}).get(ev.get("customer"), []))
+
+def login_fails(ev):
+    """로그인 실패 횟수와 요원이 정한 기준. 로그인 탐지가 아니면 None."""
+    if ev.get("rule") != "BRUTE_FORCE": return None
+    return ev["statuses"].get("401", 0), store.load("profile")["preference"].get("login_fail_limit", 5)
 
 def prior_case(ev):
     """같은 고객사, 같은 IP, 같은 룰로 처리한 가장 최근 기록."""
@@ -41,18 +59,26 @@ def gate(ev):
     p = prior_case(ev)
     if p and store.minutes_between(p["ts"], ev["ts"]) <= prof["preference"]["dedup_minutes"]:
         grew = ev["count"] >= prof["preference"]["growth_factor"] * max(p["count"], 1)
-        new_success = ev["statuses"].get("200", 0) > 0 and p["success"] == 0
+        new_success = not refused_only(ev) and p["success"] == 0
         if not (grew or new_success):
             return "silent", "DUPLICATE", [f"{p['ts']}에 같은 건 처리함 ({p['action']})"]
+    # 로그인 실패가 잠금 기준 이하면 비밀번호를 틀린 사용자로 본다. 횟수를 세는 일이라 모델에 묻지 않는다.
+    lf = login_fails(ev)
+    if lf and lf[0] <= lf[1] and set(ev["statuses"]) <= {"401", "200"}:
+        ok = " 뒤 성공" if ev["statuses"].get("200") else ""
+        return "notify", "LOGIN_RETRY", [f"로그인 실패 {lf[0]}회{ok}. 기준 {lf[1]}회 이하라 사용자 실수로 봄"]
+    if lf and lf[0] > lf[1] and not ev["statuses"].get("200"):
+        # 실패가 기준을 넘어 이어지는 로그인 시도. 성공하지 못했어도 출발지는 막히지 않았으므로 차단을 요청한다.
+        return "ask_approval", "PERSISTENT_LOGIN", ev["raw"][:1] + [f"로그인 실패가 {lf[0]}회 이어짐 (기준 {lf[1]}회). 성공 응답은 없지만 출발지가 막히지 않아 계속 시도할 수 있음"]
     # 주의보에 해당하는 시도. 첫 탐지와 성공 응답이 있는 건은 판단으로 넘기고, 그 뒤의 차단된 시도는 기록만 한다.
     adv = advisory.match(ev)
     if adv:
-        if ev["statuses"].get("200", 0) == 0 and adv["hits"] > 0:
+        if refused_only(ev) and adv["hits"] > 0:
             n = len(set(adv["sources"]) | {ev["src_ip"]})
             return "silent", "ADVISORY_SEEN", [f"주의보 {adv['name']} 대상 시도가 이어지는 중 (출발지 {n}곳째, 성공 응답 없음)"]
         return None
-    # 같은 자산을 같은 방법으로 두드리는 출발지가 늘어나는 경우. 성공 응답이 있으면 여기서 거르지 않고 판단으로 넘긴다.
-    if ev["statuses"].get("200", 0) == 0:
+    # 같은 자산을 같은 방법으로 두드리는 출발지가 늘어나는 경우. 거절이 아닌 응답이 섞여 있으면 여기서 거르지 않고 판단으로 넘긴다.
+    if refused_only(ev):
         others = sorted({e["src_ip"] for e in relations.same_asset(ev)})
         asset, n = relations.asset_of(ev)["name"], len(others) + 1
         if n == prof["preference"]["campaign_sources"]:

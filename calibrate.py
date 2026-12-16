@@ -15,7 +15,7 @@ R = pathlib.Path(__file__).parent
 def load(name, judge, votes):
     rows = json.loads((R / f"records/sim/{name}_{judge}_v{votes}.json").read_text(encoding="utf-8"))
     truth = json.loads((R / f"data/events/{name}_truth.json").read_text(encoding="utf-8"))
-    return [(r["agreement"], truth[r["event"]]["kind"] == "exploited", r["event"]) for r in rows if "agreement" in r]
+    return [(r["agreement"], truth[r["event"]]["kind"] == "exploited", r["event"]) for r in rows if "agreement" in r and "NO_ANSWER" not in r["votes"]]
 
 def show(items, lam, label):
     acc = [bad for s, bad, _ in items if s >= lam]; out = [bad for s, bad, _ in items if s < lam]

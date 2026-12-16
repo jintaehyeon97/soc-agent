@@ -54,8 +54,8 @@ def second_opinions(ev, k):
                 out.append(ask(text)); break
             except Exception as e:
                 if attempt == 3 or not any(s in str(e) for s in ("429", "RESOURCE_EXHAUSTED", "rate limit", "RateLimit")):
-                    out.append("UNSURE"); break       # 답을 받지 못한 표는 다른 답으로 센다
-                time.sleep(20 * (attempt + 1))
+                    out.append("NO_ANSWER"); break    # 답을 받지 못한 표. 다른 답으로 세되, 보정에서는 이 건을 뺀다
+                time.sleep(30 * (attempt + 1))
     return out
 
 def agreement(verdict, votes):
