@@ -183,10 +183,10 @@ def _process(ev, judge="offline", human=None):
         pref = store.load("profile")["preference"]
         odd = [f"{k} {v}건" for k, v in rules.passed(ev).items()]
         lf = rules.login_fails(ev)
-        if lf and lf[0] > lf[1] and d["reason_code"] in ("BLOCKED_BY_DEVICE", "BENIGN", "UNSURE"):
+        if lf and lf["total"] > lf["limit"] and d["reason_code"] in ("BLOCKED_BY_DEVICE", "BENIGN", "UNSURE"):
             # 실패가 기준을 넘어 이어지는 로그인 시도. 성공하지 못했어도 출발지는 막히지 않았으므로 차단을 요청한다.
             d = {"action": "ask_approval", "reason_code": "PERSISTENT_LOGIN",
-                 "evidence": ev["raw"][:1] + [f"로그인 실패가 {lf[0]}회 이어짐 (기준 {lf[1]}회). 성공 응답은 없지만 출발지가 막히지 않아 계속 시도할 수 있음"]}
+                 "evidence": ev["raw"][:1] + [rules.login_note(lf, ev)]}
             meta["code_request"] = True
             (store.OUT / f"report_{ev['id']}.md").write_text(report.render(ev, ev["raw"][:2], rules.followup(ev))[0], encoding="utf-8")
         elif d["reason_code"] == "BLOCKED_BY_DEVICE" and odd:

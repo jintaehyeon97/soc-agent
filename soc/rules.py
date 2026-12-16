@@ -22,9 +22,26 @@ def internal(ev):
     return any(ip in ipaddress.ip_network(n) for n in relations.ONTO.get("internal", {}).get(ev.get("customer"), []))
 
 def login_fails(ev):
-    """로그인 실패 횟수와 요원이 정한 기준. 로그인 탐지가 아니면 None."""
+    """로그인 실패를 센다. 같은 출발지가 조금씩 나눠서 다시 시도하는 경우를 보려고, 앞선 탐지의 실패도 시간 창 안에서 합친다.
+    로그인 탐지가 아니면 None."""
     if ev.get("rule") != "BRUTE_FORCE": return None
-    return ev["statuses"].get("401", 0), store.load("profile")["preference"].get("login_fail_limit", 5)
+    pref = store.load("profile")["preference"]
+    prior = [e for e in store.load("events_seen")
+             if (e["customer"], e["src_ip"], e["rule"]) == (ev["customer"], ev["src_ip"], "BRUTE_FORCE") and e["id"] != ev["id"]
+             and e["ts"] <= ev["ts"] and store.minutes_between(e["ts"], ev["ts"]) <= pref["chain_minutes"]]
+    now = ev["statuses"].get("401", 0)
+    return {"now": now, "total": now + sum(e.get("fails", 0) for e in prior), "limit": pref.get("login_fail_limit", 5),
+            "prior": [(e["ts"][11:], e.get("fails", 0)) for e in prior], "window": pref["chain_minutes"]}
+
+def login_note(lf, ev):
+    """차단 요청에 붙는 근거 문장."""
+    if lf["prior"]:
+        seen = ", ".join(f"{t}에 {n}회" for t, n in lf["prior"])
+        count = f"같은 출발지의 로그인 실패가 {lf['window']}분 안에 {lf['total']}회 (이번 {lf['now']}회, 앞서 {seen})"
+    else:
+        count = f"로그인 실패가 {lf['total']}회 이어짐"
+    tail = "그 뒤 성공 응답이 있음" if ev["statuses"].get("200") else "성공 응답은 없지만 출발지가 막히지 않아 계속 시도할 수 있음"
+    return f"{count}. 기준 {lf['limit']}회를 넘음. {tail}"
 
 def shape(ev):
     """요청의 모양: 경로와 파라미터 이름. 값은 뺀다. 질의가 없는 요청은 모양으로 구분할 수 없어 None이다."""
@@ -88,12 +105,13 @@ def gate(ev):
             return "silent", "DUPLICATE", [f"{p['ts']}에 같은 건 처리함 ({p['action']})"]
     # 로그인 실패가 잠금 기준 이하면 비밀번호를 틀린 사용자로 본다. 횟수를 세는 일이라 모델에 묻지 않는다.
     lf = login_fails(ev)
-    if lf and lf[0] <= lf[1] and set(ev["statuses"]) <= {"401", "200"}:
+    if lf and lf["total"] <= lf["limit"] and set(ev["statuses"]) <= {"401", "200"}:
         ok = " 뒤 성공" if ev["statuses"].get("200") else ""
-        return "notify", "LOGIN_RETRY", [f"로그인 실패 {lf[0]}회{ok}. 기준 {lf[1]}회 이하라 사용자 실수로 봄"]
-    if lf and lf[0] > lf[1] and not ev["statuses"].get("200"):
+        more = f" (앞선 시도를 합쳐 {lf['window']}분 안에 {lf['total']}회)" if lf["prior"] else ""
+        return "notify", "LOGIN_RETRY", [f"로그인 실패 {lf['now']}회{ok}{more}. 기준 {lf['limit']}회 이하라 사용자 실수로 봄"]
+    if lf and lf["total"] > lf["limit"] and not ev["statuses"].get("200"):
         # 실패가 기준을 넘어 이어지는 로그인 시도. 성공하지 못했어도 출발지는 막히지 않았으므로 차단을 요청한다.
-        return "ask_approval", "PERSISTENT_LOGIN", ev["raw"][:1] + [f"로그인 실패가 {lf[0]}회 이어짐 (기준 {lf[1]}회). 성공 응답은 없지만 출발지가 막히지 않아 계속 시도할 수 있음"]
+        return "ask_approval", "PERSISTENT_LOGIN", ev["raw"][:1] + [login_note(lf, ev)]
     # 주의보에 해당하는 시도. 첫 탐지와 성공 응답이 있는 건은 판단으로 넘기고, 그 뒤의 차단된 시도는 기록만 한다.
     adv = advisory.match(ev)
     if adv:

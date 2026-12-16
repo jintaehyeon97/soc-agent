@@ -346,3 +346,28 @@ def test_another_customers_rejection_does_not_apply():
     pipeline.process(det(st=OK), "offline", "reject_fp")
     r = pipeline.process(det(ip="203.0.113.11", cust="한빛쇼핑", st=OK, ts="2026-12-20T10:30", id="X02"), "offline", None)
     assert r["action"] == "ask_approval" and "similar_to" not in r
+
+# ---- 로그인 시도가 나뉘어 반복되는 경우 ----
+def login(i, fails, ok=0, ts="10:00", ip="203.0.113.10"):
+    st = {"401": fails, **({"200": ok} if ok else {})}
+    return det(ip=ip, st=st, ts=f"2026-12-20T{ts}", id=f"L{i}", **LOGIN)
+
+def test_small_login_failures_add_up_across_events():
+    out = [pipeline.process(login(1, 3), "offline"), pipeline.process(login(2, 2, ts="10:20"), "offline"), pipeline.process(login(3, 3, ts="10:45"), "offline")]
+    assert [r["reason_code"] for r in out] == ["LOGIN_RETRY", "LOGIN_RETRY", "PERSISTENT_LOGIN"]
+    assert "120분 안에 8회 (이번 3회, 앞서 10:00에 3회, 10:20에 2회)" in out[2]["evidence"][-1]
+
+def test_login_failures_outside_the_window_do_not_add_up():
+    pipeline.process(login(1, 4), "offline")
+    assert pipeline.process(login(2, 4, ts="13:00"), "offline")["reason_code"] == "LOGIN_RETRY"
+
+def test_login_failures_from_another_source_do_not_add_up():
+    pipeline.process(login(1, 4), "offline")
+    assert pipeline.process(login(2, 4, ts="10:10", ip="203.0.113.11"), "offline")["reason_code"] == "LOGIN_RETRY"
+
+def test_repeated_failures_then_success_asks_and_says_so(monkeypatch):
+    benign = lambda ev: ({"action": "silent", "reason_code": "BENIGN", "evidence": ev["raw"][:1]}, {"llm_calls": 1, "tools": []})
+    monkeypatch.setattr(pipeline, "offline_judge", benign)      # 판단기가 이번 건만 보고 정상이라고 답한 경우
+    pipeline.process(login(1, 4), "offline")
+    r = pipeline.process(login(2, 3, ok=1, ts="10:30"), "offline", None)
+    assert (r["action"], r["reason_code"]) == ("ask_approval", "PERSISTENT_LOGIN") and "그 뒤 성공 응답이 있음" in r["evidence"][-1]

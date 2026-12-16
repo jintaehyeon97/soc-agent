@@ -21,7 +21,7 @@ def remember(ev, action):
     a = asset_of(ev)
     store.append("events_seen", {"id": ev["id"], "ts": ev["ts"], "customer": ev["customer"], "src_ip": ev["src_ip"],
                                  "rule": ev["rule"], "stage": stage_of(ev["rule"])[0], "asset": a["prefix"],
-                                 "success": ev["statuses"].get("200", 0), "action": action})
+                                 "success": ev["statuses"].get("200", 0), "fails": ev["statuses"].get("401", 0), "action": action})
 
 def pref(key):
     return store.load("profile")["preference"][key]
