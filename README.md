@@ -458,7 +458,7 @@ PowerShell에서 `set`을 쓰면 환경 변수가 설정되지 않습니다. 이
 5. 개인정보의 안전성 확보조치 기준 제5조 제6항. 조문은 직접 확인하지 못했고 [법률신문의 개정 해설](https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=213530)에서 읽었다
 6. Microsoft Sentinel Blog, [Handling sliding windows in Azure Sentinel rules](https://techcommunity.microsoft.com/blog/microsoftsentinelblog/handling-sliding-windows-in-azure-sentinel-rules/1505394)
 7. Elastic Security, [Potential Password Spraying Attack via SSH](https://www.elastic.co/guide/en/security/current/potential-password-spraying-attack-via-ssh.html) (한 출발지에서 계정 10개 초과, 실패 30회 이상)
-8. Sureda Riera 외, "A new multi-label dataset for Web attacks CAPEC classification using machine learning techniques", Computers & Security 120 (2022). 데이터는 Harvard Dataverse의 "SR-BH 2020 multi-label dataset"
+8. Sureda Riera 외, "A new multi-label dataset for Web attacks CAPEC classification using machine learning techniques", Computers & Security 120 (2022). 데이터는 Harvard Dataverse의 "SR-BH 2020 multi-label dataset" (버전 1.2, CC0 1.0)
 
 ## 한계
 
