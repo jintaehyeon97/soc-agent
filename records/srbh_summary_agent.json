@@ -1,0 +1,79 @@
+{
+ "data": "SR-BH 2020 multi-label dataset",
+ "judge": "agent",
+ "events": 240,
+ "llm_calls": 710,
+ "verdict_by_group": {
+  "정상": {
+   "BLOCKED_BY_DEVICE": 40,
+   "BENIGN": 78,
+   "ATTACK": 2
+  },
+  "공격, 응답 4xx·5xx": {
+   "BLOCKED_BY_DEVICE": 61
+  },
+  "공격, 응답 2xx·3xx": {
+   "BENIGN": 30,
+   "BLOCKED_BY_DEVICE": 21,
+   "ATTACK": 8
+  }
+ },
+ "action_by_group": {
+  "정상": {
+   "기록만": 115,
+   "알림": 3,
+   "차단 요청": 2
+  },
+  "공격, 응답 4xx·5xx": {
+   "기록만": 61
+  },
+  "공격, 응답 2xx·3xx": {
+   "기록만": 30,
+   "참고 알림": 15,
+   "알림": 6,
+   "차단 요청": 8
+  }
+ },
+ "recognised_by_capec": {
+  "126": {
+   "n": 16,
+   "not_benign": 16
+  },
+  "194": {
+   "n": 14,
+   "not_benign": 7
+  },
+  "242": {
+   "n": 14,
+   "not_benign": 14
+  },
+  "272": {
+   "n": 12,
+   "not_benign": 6
+  },
+  "274": {
+   "n": 14,
+   "not_benign": 7
+  },
+  "310": {
+   "n": 16,
+   "not_benign": 9
+  },
+  "33": {
+   "n": 6,
+   "not_benign": 3
+  },
+  "34": {
+   "n": 12,
+   "not_benign": 9
+  },
+  "66": {
+   "n": 15,
+   "not_benign": 13
+  },
+  "88": {
+   "n": 14,
+   "not_benign": 14
+  }
+ }
+}
