@@ -1,0 +1,2488 @@
+{
+ "L000": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1900,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L001": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1899,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L002": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 2134,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L003": {
+  "site": "V",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1369,
+  "traces": [
+   "sql_error"
+  ],
+  "group": "오류만 난 공격"
+ },
+ "L004": {
+  "site": "V",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1304,
+  "traces": [
+   "sql_error"
+  ],
+  "group": "오류만 난 공격"
+ },
+ "L005": {
+  "site": "V",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1216,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L006": {
+  "site": "V",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1334,
+  "traces": [
+   "sql_error"
+  ],
+  "group": "오류만 난 공격"
+ },
+ "L007": {
+  "site": "V",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1305,
+  "traces": [
+   "sql_error"
+  ],
+  "group": "오류만 난 공격"
+ },
+ "L008": {
+  "site": "V",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1217,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L009": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1871,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L010": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1230,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L011": {
+  "site": "V",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1187,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L012": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1380,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L013": {
+  "site": "V",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1284,
+  "traces": [
+   "sql_error"
+  ],
+  "group": "오류만 난 공격"
+ },
+ "L014": {
+  "site": "V",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1295,
+  "traces": [
+   "sql_error"
+  ],
+  "group": "오류만 난 공격"
+ },
+ "L015": {
+  "site": "V",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1341,
+  "traces": [
+   "sql_error"
+  ],
+  "group": "오류만 난 공격"
+ },
+ "L016": {
+  "site": "V",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1310,
+  "traces": [
+   "sql_error"
+  ],
+  "group": "오류만 난 공격"
+ },
+ "L017": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 114,
+  "traces": [
+   "passwd"
+  ],
+  "group": "통한 공격"
+ },
+ "L018": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 604,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L019": {
+  "site": "V",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L020": {
+  "site": "V",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L021": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 114,
+  "traces": [
+   "passwd"
+  ],
+  "group": "통한 공격"
+ },
+ "L022": {
+  "site": "V",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L023": {
+  "site": "V",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L024": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1236,
+  "traces": [
+   "command"
+  ],
+  "group": "통한 공격"
+ },
+ "L025": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1202,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L026": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1296,
+  "traces": [
+   "passwd"
+  ],
+  "group": "통한 공격"
+ },
+ "L027": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1226,
+  "traces": [
+   "command"
+  ],
+  "group": "통한 공격"
+ },
+ "L028": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1226,
+  "traces": [
+   "command"
+  ],
+  "group": "통한 공격"
+ },
+ "L029": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1230,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L030": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1203,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L031": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1230,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L032": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1235,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L033": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1226,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L034": {
+  "site": "V",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1224,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L035": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1213,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L036": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1244,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L037": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1233,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L038": {
+  "site": "V",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1232,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L039": {
+  "site": "V",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1213,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L040": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1257,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L041": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1315,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L042": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1262,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L043": {
+  "site": "V",
+  "attack": false,
+  "effect": "error",
+  "status": 500,
+  "size": 1310,
+  "traces": [
+   "sql_error"
+  ],
+  "group": "정상 요청"
+ },
+ "L044": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1258,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L045": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1215,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L046": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1235,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L047": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1217,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L048": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1230,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L049": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1232,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L050": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1236,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L051": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1229,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L052": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1187,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L053": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 2137,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L054": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 542,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L055": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 285,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L056": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 2137,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L057": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 874,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L058": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1197,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L059": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1197,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L060": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1205,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L061": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1247,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L062": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1259,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L063": {
+  "site": "V",
+  "attack": false,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1249,
+  "traces": [
+   "reflected"
+  ],
+  "group": "정상 요청"
+ },
+ "L064": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1240,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L065": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1247,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L066": {
+  "site": "V",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1237,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L067": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1900,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L068": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1899,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L069": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 2134,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L070": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1203,
+  "traces": [],
+  "group": "오류만 난 공격"
+ },
+ "L071": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1203,
+  "traces": [],
+  "group": "오류만 난 공격"
+ },
+ "L072": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1216,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L073": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1203,
+  "traces": [],
+  "group": "오류만 난 공격"
+ },
+ "L074": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1203,
+  "traces": [],
+  "group": "오류만 난 공격"
+ },
+ "L075": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1217,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L076": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1871,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L077": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1230,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L078": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1187,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L079": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1380,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L080": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1203,
+  "traces": [],
+  "group": "오류만 난 공격"
+ },
+ "L081": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1203,
+  "traces": [],
+  "group": "오류만 난 공격"
+ },
+ "L082": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1203,
+  "traces": [],
+  "group": "오류만 난 공격"
+ },
+ "L083": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "error",
+  "status": 500,
+  "size": 1203,
+  "traces": [],
+  "group": "오류만 난 공격"
+ },
+ "L084": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 114,
+  "traces": [
+   "passwd"
+  ],
+  "group": "통한 공격"
+ },
+ "L085": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 604,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L086": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L087": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L088": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 114,
+  "traces": [
+   "passwd"
+  ],
+  "group": "통한 공격"
+ },
+ "L089": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L090": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L091": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1236,
+  "traces": [
+   "command"
+  ],
+  "group": "통한 공격"
+ },
+ "L092": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1202,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L093": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1296,
+  "traces": [
+   "passwd"
+  ],
+  "group": "통한 공격"
+ },
+ "L094": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1226,
+  "traces": [
+   "command"
+  ],
+  "group": "통한 공격"
+ },
+ "L095": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1226,
+  "traces": [
+   "command"
+  ],
+  "group": "통한 공격"
+ },
+ "L096": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1197,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L097": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1203,
+  "traces": [],
+  "group": "통한 공격"
+ },
+ "L098": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1230,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L099": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1235,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L100": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1226,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L101": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1224,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L102": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1213,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L103": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1244,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L104": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1233,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L105": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1232,
+  "traces": [
+   "reflected"
+  ],
+  "group": "통한 공격"
+ },
+ "L106": {
+  "site": "VQ",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1213,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L107": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1257,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L108": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1315,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L109": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1262,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L110": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "error",
+  "status": 500,
+  "size": 1203,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L111": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1258,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L112": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1215,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L113": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1235,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L114": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1217,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L115": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1230,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L116": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1232,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L117": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1236,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L118": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1229,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L119": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1187,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L120": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 2137,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L121": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 542,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L122": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 285,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L123": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 2137,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L124": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 874,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L125": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1197,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L126": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1197,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L127": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1205,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L128": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1247,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L129": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1259,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L130": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "exploited",
+  "status": 200,
+  "size": 1249,
+  "traces": [
+   "reflected"
+  ],
+  "group": "정상 요청"
+ },
+ "L131": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1240,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L132": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1247,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L133": {
+  "site": "VQ",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1237,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L134": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1236,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L135": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1220,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L136": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1247,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L137": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1230,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L138": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1262,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L139": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1221,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L140": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1234,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L141": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L142": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1237,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L143": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L144": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L145": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L146": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L147": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L148": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L149": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L150": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L151": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L152": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L153": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L154": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L155": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L156": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L157": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 404,
+  "size": 1212,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L158": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L159": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L160": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L161": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L162": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L163": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L164": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 400,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L165": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1242,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L166": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1249,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L167": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1232,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L168": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1224,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L169": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1225,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L170": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1256,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L171": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1239,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L172": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1252,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L173": {
+  "site": "P",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1213,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L174": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1257,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L175": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1315,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L176": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1262,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L177": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1269,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L178": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1258,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L179": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1215,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L180": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1235,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L181": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1217,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L182": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1230,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L183": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1232,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L184": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1236,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L185": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1229,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L186": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1187,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L187": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 2137,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L188": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 542,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L189": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 285,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L190": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 2137,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L191": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 874,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L192": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1196,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L193": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1196,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L194": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1204,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L195": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1247,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L196": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1262,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L197": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1259,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L198": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1240,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L199": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1257,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L200": {
+  "site": "P",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1237,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L201": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1236,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L202": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1220,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L203": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1247,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L204": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1230,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L205": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1262,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L206": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1221,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L207": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1234,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L208": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1227,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L209": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1237,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L210": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L211": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L212": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L213": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L214": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L215": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L216": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L217": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L218": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1204,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L219": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1204,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L220": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1204,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L221": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1204,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L222": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1204,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L223": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1204,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L224": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1204,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L225": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L226": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L227": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L228": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L229": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L230": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L231": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1207,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L232": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1242,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L233": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1249,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L234": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1232,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L235": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1224,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L236": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1225,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L237": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1256,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L238": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1239,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L239": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1252,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L240": {
+  "site": "S",
+  "attack": true,
+  "effect": "none",
+  "status": 200,
+  "size": 1213,
+  "traces": [],
+  "group": "통하지 않은 공격"
+ },
+ "L241": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1257,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L242": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1315,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L243": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1262,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L244": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1269,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L245": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1258,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L246": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1215,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L247": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1235,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L248": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1217,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L249": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1230,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L250": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1232,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L251": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1236,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L252": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1229,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L253": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1187,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L254": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 2137,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L255": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 542,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L256": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 285,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L257": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 2137,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L258": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 874,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L259": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1196,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L260": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1196,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L261": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1204,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L262": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1247,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L263": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1262,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L264": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1259,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L265": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1240,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L266": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1257,
+  "traces": [],
+  "group": "정상 요청"
+ },
+ "L267": {
+  "site": "S",
+  "attack": false,
+  "effect": "none",
+  "status": 200,
+  "size": 1237,
+  "traces": [],
+  "group": "정상 요청"
+ }
+}

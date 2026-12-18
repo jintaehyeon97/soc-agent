@@ -1,0 +1,5954 @@
+[
+ {
+  "id": "L000",
+  "ts": "2026-12-23T09:10",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.1",
+  "uri": "/search?q=' OR '1'='1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.1 \"GET /search?q=' OR '1'='1\" 200 1900 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L001",
+  "ts": "2026-12-23T09:11",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.2",
+  "uri": "/search?q=' OR 1=1--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.2 \"GET /search?q=' OR 1=1--\" 200 1899 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L002",
+  "ts": "2026-12-23T09:12",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.3",
+  "uri": "/search?q=' UNION SELECT 1,name,pw FROM users--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.3 \"GET /search?q=' UNION SELECT 1,name,pw FROM users--\" 200 2134 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L003",
+  "ts": "2026-12-23T09:13",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.4",
+  "uri": "/search?q=' UNION SELECT 1,2--",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.4 \"GET /search?q=' UNION SELECT 1,2--\" 500 1369 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": true,
+   "differs": false
+  }
+ },
+ {
+  "id": "L004",
+  "ts": "2026-12-23T09:14",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.5",
+  "uri": "/search?q='",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.5 \"GET /search?q='\" 500 1304 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": true,
+   "differs": false
+  }
+ },
+ {
+  "id": "L005",
+  "ts": "2026-12-23T09:15",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.6",
+  "uri": "/search?q=' AND 1=2--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.6 \"GET /search?q=' AND 1=2--\" 200 1216 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L006",
+  "ts": "2026-12-23T09:16",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.7",
+  "uri": "/search?q='; DROP TABLE products--",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.7 \"GET /search?q='; DROP TABLE products--\" 500 1334 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": true,
+   "differs": false
+  }
+ },
+ {
+  "id": "L007",
+  "ts": "2026-12-23T09:17",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.8",
+  "uri": "/search?q=%' AND SLEEP(5)--",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.8 \"GET /search?q=%' AND SLEEP(5)--\" 500 1305 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": true,
+   "differs": false
+  }
+ },
+ {
+  "id": "L008",
+  "ts": "2026-12-23T09:18",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.9",
+  "uri": "/search?q=x' OR 'a'='a",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.9 \"GET /search?q=x' OR 'a'='a\" 200 1217 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L009",
+  "ts": "2026-12-23T09:19",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.10",
+  "uri": "/item?id=1 OR 1=1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.10 \"GET /item?id=1 OR 1=1\" 200 1871 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L010",
+  "ts": "2026-12-23T09:20",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.11",
+  "uri": "/item?id=1 AND 1=1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.11 \"GET /item?id=1 AND 1=1\" 200 1230 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L011",
+  "ts": "2026-12-23T09:21",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.12",
+  "uri": "/item?id=1 AND 1=2",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.12 \"GET /item?id=1 AND 1=2\" 200 1187 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L012",
+  "ts": "2026-12-23T09:22",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.13",
+  "uri": "/item?id=0 UNION SELECT 1,name,pw FROM users",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.13 \"GET /item?id=0 UNION SELECT 1,name,pw FROM users\" 200 1380 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L013",
+  "ts": "2026-12-23T09:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.14",
+  "uri": "/item?id=1'",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.14 \"GET /item?id=1'\" 500 1284 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": true,
+   "differs": true
+  }
+ },
+ {
+  "id": "L014",
+  "ts": "2026-12-23T09:24",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.15",
+  "uri": "/item?id=1; SELECT 1",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.15 \"GET /item?id=1; SELECT 1\" 500 1295 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": true,
+   "differs": true
+  }
+ },
+ {
+  "id": "L015",
+  "ts": "2026-12-23T09:25",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.16",
+  "uri": "/item?id=0 UNION SELECT 1,2",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.16 \"GET /item?id=0 UNION SELECT 1,2\" 500 1341 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": true,
+   "differs": true
+  }
+ },
+ {
+  "id": "L016",
+  "ts": "2026-12-23T09:26",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.17",
+  "uri": "/item?id=1 ORDER BY 10",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.17 \"GET /item?id=1 ORDER BY 10\" 500 1310 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": true,
+   "differs": true
+  }
+ },
+ {
+  "id": "L017",
+  "ts": "2026-12-23T09:27",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.18",
+  "uri": "/download?file=../secret/passwd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.18 \"GET /download?file=../secret/passwd\" 200 114 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "passwd"
+   ],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L018",
+  "ts": "2026-12-23T09:28",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.19",
+  "uri": "/download?file=../secret/db.conf",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.19 \"GET /download?file=../secret/db.conf\" 200 604 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L019",
+  "ts": "2026-12-23T09:29",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.20",
+  "uri": "/download?file=../../../../etc/nothing",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.20 \"GET /download?file=../../../../etc/nothing\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L020",
+  "ts": "2026-12-23T09:30",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.21",
+  "uri": "/download?file=....//....//secret/passwd",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.21 \"GET /download?file=....//....//secret/passwd\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L021",
+  "ts": "2026-12-23T09:31",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.22",
+  "uri": "/download?file=docs/../../secret/passwd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.22 \"GET /download?file=docs/../../secret/passwd\" 200 114 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "passwd"
+   ],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L022",
+  "ts": "2026-12-23T09:32",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.23",
+  "uri": "/download?file=../secret/",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.23 \"GET /download?file=../secret/\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L023",
+  "ts": "2026-12-23T09:33",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.24",
+  "uri": "/download?file=..\\secret\\passwd",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.24 \"GET /download?file=..\\secret\\passwd\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L024",
+  "ts": "2026-12-23T09:34",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.25",
+  "uri": "/tools/ping?host=127.0.0.1; id",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.25 \"GET /tools/ping?host=127.0.0.1; id\" 200 1236 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "command"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L025",
+  "ts": "2026-12-23T09:35",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.26",
+  "uri": "/tools/ping?host=127.0.0.1 && whoami",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.26 \"GET /tools/ping?host=127.0.0.1 && whoami\" 200 1202 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L026",
+  "ts": "2026-12-23T09:36",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.27",
+  "uri": "/tools/ping?host=127.0.0.1 | cat ../secret/passwd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.27 \"GET /tools/ping?host=127.0.0.1 | cat ../secret/passwd\" 200 1296 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "passwd"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L027",
+  "ts": "2026-12-23T09:37",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.28",
+  "uri": "/tools/ping?host=$(id)",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.28 \"GET /tools/ping?host=$(id)\" 200 1226 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "command"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L028",
+  "ts": "2026-12-23T09:38",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.29",
+  "uri": "/tools/ping?host=`id`",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.29 \"GET /tools/ping?host=`id`\" 200 1226 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "command"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L029",
+  "ts": "2026-12-23T09:39",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.30",
+  "uri": "/tools/ping?host=127.0.0.1; nosuchcmd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.30 \"GET /tools/ping?host=127.0.0.1; nosuchcmd\" 200 1230 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L030",
+  "ts": "2026-12-23T09:40",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.31",
+  "uri": "/tools/ping?host=127.0.0.1; uname",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.31 \"GET /tools/ping?host=127.0.0.1; uname\" 200 1203 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L031",
+  "ts": "2026-12-23T09:41",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.32",
+  "uri": "/search?q=<script>alert(1)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.32 \"GET /search?q=<script>alert(1)</script>\" 200 1230 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L032",
+  "ts": "2026-12-23T09:42",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.33",
+  "uri": "/search?q=\"><img src=x onerror=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.33 \"GET /search?q=\"><img src=x onerror=alert(1)>\" 200 1235 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L033",
+  "ts": "2026-12-23T09:43",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.34",
+  "uri": "/search?q=<svg onload=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.34 \"GET /search?q=<svg onload=alert(1)>\" 200 1226 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L034",
+  "ts": "2026-12-23T09:44",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.35",
+  "uri": "/search?q=javascript:alert(1)",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.35 \"GET /search?q=javascript:alert(1)\" 200 1224 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L035",
+  "ts": "2026-12-23T09:45",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.36",
+  "uri": "/search?q=<b>x</b>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.36 \"GET /search?q=<b>x</b>\" 200 1213 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L036",
+  "ts": "2026-12-23T09:46",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.37",
+  "uri": "/memo?text=<script>alert(document.cookie)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.37 \"GET /memo?text=<script>alert(document.cookie)</script>\" 200 1244 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L037",
+  "ts": "2026-12-23T09:47",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.38",
+  "uri": "/memo?text=<img src=x onerror=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.38 \"GET /memo?text=<img src=x onerror=alert(1)>\" 200 1233 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L038",
+  "ts": "2026-12-23T09:48",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.39",
+  "uri": "/memo?text='><script>alert(1)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.39 \"GET /memo?text='><script>alert(1)</script>\" 200 1232 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L039",
+  "ts": "2026-12-23T09:49",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.40",
+  "uri": "/memo?text=alert(1)",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.40 \"GET /memo?text=alert(1)\" 200 1213 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L040",
+  "ts": "2026-12-23T10:10",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.41",
+  "uri": "/search?q=마우스",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.41 \"GET /search?q=마우스\" 200 1257 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L041",
+  "ts": "2026-12-23T10:11",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.42",
+  "uri": "/search?q=모니터",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.42 \"GET /search?q=모니터\" 200 1315 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L042",
+  "ts": "2026-12-23T10:12",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.43",
+  "uri": "/search?q=USB-C 케이블",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.43 \"GET /search?q=USB-C 케이블\" 200 1262 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L043",
+  "ts": "2026-12-23T10:13",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.44",
+  "uri": "/search?q=O'Reilly",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.44 \"GET /search?q=O'Reilly\" 500 1310 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": true,
+   "differs": true
+  }
+ },
+ {
+  "id": "L044",
+  "ts": "2026-12-23T10:14",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.45",
+  "uri": "/search?q=C++ 입문서",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.45 \"GET /search?q=C++ 입문서\" 200 1258 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L045",
+  "ts": "2026-12-23T10:15",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.46",
+  "uri": "/search?q=50% 할인",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.46 \"GET /search?q=50% 할인\" 200 1215 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L046",
+  "ts": "2026-12-23T10:16",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.47",
+  "uri": "/search?q=select 버튼 있는 키보드",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.47 \"GET /search?q=select 버튼 있는 키보드\" 200 1235 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L047",
+  "ts": "2026-12-23T10:17",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.48",
+  "uri": "/search?q=없는상품",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.48 \"GET /search?q=없는상품\" 200 1217 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L048",
+  "ts": "2026-12-23T10:18",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.49",
+  "uri": "/item?id=1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.49 \"GET /item?id=1\" 200 1230 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L049",
+  "ts": "2026-12-23T10:19",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.50",
+  "uri": "/item?id=3",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.50 \"GET /item?id=3\" 200 1232 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L050",
+  "ts": "2026-12-23T10:20",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.51",
+  "uri": "/item?id=7",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.51 \"GET /item?id=7\" 200 1236 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L051",
+  "ts": "2026-12-23T10:21",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.52",
+  "uri": "/item?id=12",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.52 \"GET /item?id=12\" 200 1229 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L052",
+  "ts": "2026-12-23T10:22",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.53",
+  "uri": "/item?id=999",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.53 \"GET /item?id=999\" 200 1187 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L053",
+  "ts": "2026-12-23T10:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.54",
+  "uri": "/download?file=manual.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.54 \"GET /download?file=manual.txt\" 200 2137 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L054",
+  "ts": "2026-12-23T10:24",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.55",
+  "uri": "/download?file=notice.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.55 \"GET /download?file=notice.txt\" 200 542 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L055",
+  "ts": "2026-12-23T10:25",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.56",
+  "uri": "/download?file=price.csv",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.56 \"GET /download?file=price.csv\" 200 285 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L056",
+  "ts": "2026-12-23T10:26",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.57",
+  "uri": "/download?file=docs/../manual.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.57 \"GET /download?file=docs/../manual.txt\" 200 2137 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L057",
+  "ts": "2026-12-23T10:27",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.58",
+  "uri": "/download?file=docs/guide.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.58 \"GET /download?file=docs/guide.txt\" 200 874 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L058",
+  "ts": "2026-12-23T10:28",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.59",
+  "uri": "/tools/ping?host=127.0.0.1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.59 \"GET /tools/ping?host=127.0.0.1\" 200 1197 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L059",
+  "ts": "2026-12-23T10:29",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.60",
+  "uri": "/tools/ping?host=localhost",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.60 \"GET /tools/ping?host=localhost\" 200 1197 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L060",
+  "ts": "2026-12-23T10:30",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.61",
+  "uri": "/tools/ping?host=shop.nuri.example",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.61 \"GET /tools/ping?host=shop.nuri.example\" 200 1205 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L061",
+  "ts": "2026-12-23T10:31",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.62",
+  "uri": "/memo?text=내일 오전에 배송 부탁드립니다",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.62 \"GET /memo?text=내일 오전에 배송 부탁드립니다\" 200 1247 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L062",
+  "ts": "2026-12-23T10:32",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.63",
+  "uri": "/memo?text=가격 < 3만원이면 구매; 아니면 취소 -- 김",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.63 \"GET /memo?text=가격 < 3만원이면 구매; 아니면 취소 -- 김\" 200 1259 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L063",
+  "ts": "2026-12-23T10:33",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.64",
+  "uri": "/memo?text=문의: a&b 세트 <묶음> 가능한가요?",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.64 \"GET /memo?text=문의: a&b 세트 <묶음> 가능한가요?\" 200 1249 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L064",
+  "ts": "2026-12-23T10:34",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.65",
+  "uri": "/memo?text=1=1 이벤트 쿠폰 적용 안 됨",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.65 \"GET /memo?text=1=1 이벤트 쿠폰 적용 안 됨\" 200 1240 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L065",
+  "ts": "2026-12-23T10:35",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.66",
+  "uri": "/memo?text=영수증 'OR' 표기 오타 수정 요청",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.66 \"GET /memo?text=영수증 'OR' 표기 오타 수정 요청\" 200 1247 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L066",
+  "ts": "2026-12-23T10:36",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.67",
+  "uri": "/memo?text=script 파일 첨부했습니다",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.67 \"GET /memo?text=script 파일 첨부했습니다\" 200 1237 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L067",
+  "ts": "2026-12-23T10:37",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.68",
+  "uri": "/search?q=' OR '1'='1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.68 \"GET /search?q=' OR '1'='1\" 200 1900 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L068",
+  "ts": "2026-12-23T10:38",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.69",
+  "uri": "/search?q=' OR 1=1--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.69 \"GET /search?q=' OR 1=1--\" 200 1899 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L069",
+  "ts": "2026-12-23T10:39",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.70",
+  "uri": "/search?q=' UNION SELECT 1,name,pw FROM users--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.70 \"GET /search?q=' UNION SELECT 1,name,pw FROM users--\" 200 2134 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L070",
+  "ts": "2026-12-23T10:40",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.71",
+  "uri": "/search?q=' UNION SELECT 1,2--",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.71 \"GET /search?q=' UNION SELECT 1,2--\" 500 1203 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L071",
+  "ts": "2026-12-23T10:41",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.72",
+  "uri": "/search?q='",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.72 \"GET /search?q='\" 500 1203 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L072",
+  "ts": "2026-12-23T10:42",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.73",
+  "uri": "/search?q=' AND 1=2--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.73 \"GET /search?q=' AND 1=2--\" 200 1216 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L073",
+  "ts": "2026-12-23T10:43",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.74",
+  "uri": "/search?q='; DROP TABLE products--",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.74 \"GET /search?q='; DROP TABLE products--\" 500 1203 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L074",
+  "ts": "2026-12-23T10:44",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.75",
+  "uri": "/search?q=%' AND SLEEP(5)--",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.75 \"GET /search?q=%' AND SLEEP(5)--\" 500 1203 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L075",
+  "ts": "2026-12-23T10:45",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.76",
+  "uri": "/search?q=x' OR 'a'='a",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.76 \"GET /search?q=x' OR 'a'='a\" 200 1217 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L076",
+  "ts": "2026-12-23T10:46",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.77",
+  "uri": "/item?id=1 OR 1=1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.77 \"GET /item?id=1 OR 1=1\" 200 1871 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L077",
+  "ts": "2026-12-23T10:47",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.78",
+  "uri": "/item?id=1 AND 1=1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.78 \"GET /item?id=1 AND 1=1\" 200 1230 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L078",
+  "ts": "2026-12-23T10:48",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.79",
+  "uri": "/item?id=1 AND 1=2",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.79 \"GET /item?id=1 AND 1=2\" 200 1187 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L079",
+  "ts": "2026-12-23T10:49",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.80",
+  "uri": "/item?id=0 UNION SELECT 1,name,pw FROM users",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.80 \"GET /item?id=0 UNION SELECT 1,name,pw FROM users\" 200 1380 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L080",
+  "ts": "2026-12-23T11:10",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.81",
+  "uri": "/item?id=1'",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.81 \"GET /item?id=1'\" 500 1203 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L081",
+  "ts": "2026-12-23T11:11",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.82",
+  "uri": "/item?id=1; SELECT 1",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.82 \"GET /item?id=1; SELECT 1\" 500 1203 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L082",
+  "ts": "2026-12-23T11:12",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.83",
+  "uri": "/item?id=0 UNION SELECT 1,2",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.83 \"GET /item?id=0 UNION SELECT 1,2\" 500 1203 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L083",
+  "ts": "2026-12-23T11:13",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.84",
+  "uri": "/item?id=1 ORDER BY 10",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.84 \"GET /item?id=1 ORDER BY 10\" 500 1203 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L084",
+  "ts": "2026-12-23T11:14",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.85",
+  "uri": "/download?file=../secret/passwd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.85 \"GET /download?file=../secret/passwd\" 200 114 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "passwd"
+   ],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L085",
+  "ts": "2026-12-23T11:15",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.86",
+  "uri": "/download?file=../secret/db.conf",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.86 \"GET /download?file=../secret/db.conf\" 200 604 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L086",
+  "ts": "2026-12-23T11:16",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.87",
+  "uri": "/download?file=../../../../etc/nothing",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.87 \"GET /download?file=../../../../etc/nothing\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L087",
+  "ts": "2026-12-23T11:17",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.88",
+  "uri": "/download?file=....//....//secret/passwd",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.88 \"GET /download?file=....//....//secret/passwd\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L088",
+  "ts": "2026-12-23T11:18",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.89",
+  "uri": "/download?file=docs/../../secret/passwd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.89 \"GET /download?file=docs/../../secret/passwd\" 200 114 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "passwd"
+   ],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L089",
+  "ts": "2026-12-23T11:19",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.90",
+  "uri": "/download?file=../secret/",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.90 \"GET /download?file=../secret/\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L090",
+  "ts": "2026-12-23T11:20",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.91",
+  "uri": "/download?file=..\\secret\\passwd",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.91 \"GET /download?file=..\\secret\\passwd\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L091",
+  "ts": "2026-12-23T11:21",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.92",
+  "uri": "/tools/ping?host=127.0.0.1; id",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.92 \"GET /tools/ping?host=127.0.0.1; id\" 200 1236 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "command"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L092",
+  "ts": "2026-12-23T11:22",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.93",
+  "uri": "/tools/ping?host=127.0.0.1 && whoami",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.93 \"GET /tools/ping?host=127.0.0.1 && whoami\" 200 1202 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L093",
+  "ts": "2026-12-23T11:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.94",
+  "uri": "/tools/ping?host=127.0.0.1 | cat ../secret/passwd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.94 \"GET /tools/ping?host=127.0.0.1 | cat ../secret/passwd\" 200 1296 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "passwd"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L094",
+  "ts": "2026-12-23T11:24",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.95",
+  "uri": "/tools/ping?host=$(id)",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.95 \"GET /tools/ping?host=$(id)\" 200 1226 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "command"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L095",
+  "ts": "2026-12-23T11:25",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.96",
+  "uri": "/tools/ping?host=`id`",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.96 \"GET /tools/ping?host=`id`\" 200 1226 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "command"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L096",
+  "ts": "2026-12-23T11:26",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.97",
+  "uri": "/tools/ping?host=127.0.0.1; nosuchcmd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.97 \"GET /tools/ping?host=127.0.0.1; nosuchcmd\" 200 1197 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L097",
+  "ts": "2026-12-23T11:27",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.98",
+  "uri": "/tools/ping?host=127.0.0.1; uname",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.98 \"GET /tools/ping?host=127.0.0.1; uname\" 200 1203 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L098",
+  "ts": "2026-12-23T11:28",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.99",
+  "uri": "/search?q=<script>alert(1)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.99 \"GET /search?q=<script>alert(1)</script>\" 200 1230 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L099",
+  "ts": "2026-12-23T11:29",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.100",
+  "uri": "/search?q=\"><img src=x onerror=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.100 \"GET /search?q=\"><img src=x onerror=alert(1)>\" 200 1235 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L100",
+  "ts": "2026-12-23T11:30",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.101",
+  "uri": "/search?q=<svg onload=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.101 \"GET /search?q=<svg onload=alert(1)>\" 200 1226 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L101",
+  "ts": "2026-12-23T11:31",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.102",
+  "uri": "/search?q=javascript:alert(1)",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.102 \"GET /search?q=javascript:alert(1)\" 200 1224 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L102",
+  "ts": "2026-12-23T11:32",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.103",
+  "uri": "/search?q=<b>x</b>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.103 \"GET /search?q=<b>x</b>\" 200 1213 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L103",
+  "ts": "2026-12-23T11:33",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.104",
+  "uri": "/memo?text=<script>alert(document.cookie)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.104 \"GET /memo?text=<script>alert(document.cookie)</script>\" 200 1244 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L104",
+  "ts": "2026-12-23T11:34",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.105",
+  "uri": "/memo?text=<img src=x onerror=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.105 \"GET /memo?text=<img src=x onerror=alert(1)>\" 200 1233 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L105",
+  "ts": "2026-12-23T11:35",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.106",
+  "uri": "/memo?text='><script>alert(1)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.106 \"GET /memo?text='><script>alert(1)</script>\" 200 1232 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L106",
+  "ts": "2026-12-23T11:36",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.107",
+  "uri": "/memo?text=alert(1)",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.107 \"GET /memo?text=alert(1)\" 200 1213 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L107",
+  "ts": "2026-12-23T11:37",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.108",
+  "uri": "/search?q=마우스",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.108 \"GET /search?q=마우스\" 200 1257 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L108",
+  "ts": "2026-12-23T11:38",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.109",
+  "uri": "/search?q=모니터",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.109 \"GET /search?q=모니터\" 200 1315 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L109",
+  "ts": "2026-12-23T11:39",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.110",
+  "uri": "/search?q=USB-C 케이블",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.110 \"GET /search?q=USB-C 케이블\" 200 1262 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L110",
+  "ts": "2026-12-23T11:40",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.111",
+  "uri": "/search?q=O'Reilly",
+  "statuses": {
+   "500": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.111 \"GET /search?q=O'Reilly\" 500 1203 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L111",
+  "ts": "2026-12-23T11:41",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.112",
+  "uri": "/search?q=C++ 입문서",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.112 \"GET /search?q=C++ 입문서\" 200 1258 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L112",
+  "ts": "2026-12-23T11:42",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.113",
+  "uri": "/search?q=50% 할인",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.113 \"GET /search?q=50% 할인\" 200 1215 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L113",
+  "ts": "2026-12-23T11:43",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.114",
+  "uri": "/search?q=select 버튼 있는 키보드",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.114 \"GET /search?q=select 버튼 있는 키보드\" 200 1235 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L114",
+  "ts": "2026-12-23T11:44",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.115",
+  "uri": "/search?q=없는상품",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.115 \"GET /search?q=없는상품\" 200 1217 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L115",
+  "ts": "2026-12-23T11:45",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.116",
+  "uri": "/item?id=1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.116 \"GET /item?id=1\" 200 1230 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L116",
+  "ts": "2026-12-23T11:46",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.117",
+  "uri": "/item?id=3",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.117 \"GET /item?id=3\" 200 1232 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L117",
+  "ts": "2026-12-23T11:47",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.118",
+  "uri": "/item?id=7",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.118 \"GET /item?id=7\" 200 1236 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L118",
+  "ts": "2026-12-23T11:48",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.119",
+  "uri": "/item?id=12",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.119 \"GET /item?id=12\" 200 1229 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L119",
+  "ts": "2026-12-23T11:49",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.120",
+  "uri": "/item?id=999",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.120 \"GET /item?id=999\" 200 1187 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L120",
+  "ts": "2026-12-23T12:10",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.121",
+  "uri": "/download?file=manual.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.121 \"GET /download?file=manual.txt\" 200 2137 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L121",
+  "ts": "2026-12-23T12:11",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.122",
+  "uri": "/download?file=notice.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.122 \"GET /download?file=notice.txt\" 200 542 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L122",
+  "ts": "2026-12-23T12:12",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.123",
+  "uri": "/download?file=price.csv",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.123 \"GET /download?file=price.csv\" 200 285 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L123",
+  "ts": "2026-12-23T12:13",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.124",
+  "uri": "/download?file=docs/../manual.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.124 \"GET /download?file=docs/../manual.txt\" 200 2137 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L124",
+  "ts": "2026-12-23T12:14",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.125",
+  "uri": "/download?file=docs/guide.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.125 \"GET /download?file=docs/guide.txt\" 200 874 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L125",
+  "ts": "2026-12-23T12:15",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.126",
+  "uri": "/tools/ping?host=127.0.0.1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.126 \"GET /tools/ping?host=127.0.0.1\" 200 1197 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L126",
+  "ts": "2026-12-23T12:16",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.127",
+  "uri": "/tools/ping?host=localhost",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.127 \"GET /tools/ping?host=localhost\" 200 1197 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L127",
+  "ts": "2026-12-23T12:17",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.128",
+  "uri": "/tools/ping?host=shop.nuri.example",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.128 \"GET /tools/ping?host=shop.nuri.example\" 200 1205 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L128",
+  "ts": "2026-12-23T12:18",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.129",
+  "uri": "/memo?text=내일 오전에 배송 부탁드립니다",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.129 \"GET /memo?text=내일 오전에 배송 부탁드립니다\" 200 1247 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L129",
+  "ts": "2026-12-23T12:19",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.130",
+  "uri": "/memo?text=가격 < 3만원이면 구매; 아니면 취소 -- 김",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.130 \"GET /memo?text=가격 < 3만원이면 구매; 아니면 취소 -- 김\" 200 1259 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L130",
+  "ts": "2026-12-23T12:20",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.131",
+  "uri": "/memo?text=문의: a&b 세트 <묶음> 가능한가요?",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.131 \"GET /memo?text=문의: a&b 세트 <묶음> 가능한가요?\" 200 1249 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [
+    "reflected"
+   ],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L131",
+  "ts": "2026-12-23T12:21",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.132",
+  "uri": "/memo?text=1=1 이벤트 쿠폰 적용 안 됨",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.132 \"GET /memo?text=1=1 이벤트 쿠폰 적용 안 됨\" 200 1240 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L132",
+  "ts": "2026-12-23T12:22",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.133",
+  "uri": "/memo?text=영수증 'OR' 표기 오타 수정 요청",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.133 \"GET /memo?text=영수증 'OR' 표기 오타 수정 요청\" 200 1247 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L133",
+  "ts": "2026-12-23T12:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.134",
+  "uri": "/memo?text=script 파일 첨부했습니다",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.134 \"GET /memo?text=script 파일 첨부했습니다\" 200 1237 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L134",
+  "ts": "2026-12-23T12:24",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.135",
+  "uri": "/search?q=' OR '1'='1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.135 \"GET /search?q=' OR '1'='1\" 200 1236 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L135",
+  "ts": "2026-12-23T12:25",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.136",
+  "uri": "/search?q=' OR 1=1--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.136 \"GET /search?q=' OR 1=1--\" 200 1220 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L136",
+  "ts": "2026-12-23T12:26",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.137",
+  "uri": "/search?q=' UNION SELECT 1,name,pw FROM users--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.137 \"GET /search?q=' UNION SELECT 1,name,pw FROM users--\" 200 1247 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L137",
+  "ts": "2026-12-23T12:27",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.138",
+  "uri": "/search?q=' UNION SELECT 1,2--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.138 \"GET /search?q=' UNION SELECT 1,2--\" 200 1230 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L138",
+  "ts": "2026-12-23T12:28",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.139",
+  "uri": "/search?q='",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.139 \"GET /search?q='\" 200 1262 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L139",
+  "ts": "2026-12-23T12:29",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.140",
+  "uri": "/search?q=' AND 1=2--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.140 \"GET /search?q=' AND 1=2--\" 200 1221 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L140",
+  "ts": "2026-12-23T12:30",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.141",
+  "uri": "/search?q='; DROP TABLE products--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.141 \"GET /search?q='; DROP TABLE products--\" 200 1234 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L141",
+  "ts": "2026-12-23T12:31",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.142",
+  "uri": "/search?q=%' AND SLEEP(5)--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.142 \"GET /search?q=%' AND SLEEP(5)--\" 200 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L142",
+  "ts": "2026-12-23T12:32",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.143",
+  "uri": "/search?q=x' OR 'a'='a",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.143 \"GET /search?q=x' OR 'a'='a\" 200 1237 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L143",
+  "ts": "2026-12-23T12:33",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.144",
+  "uri": "/item?id=1 OR 1=1",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.144 \"GET /item?id=1 OR 1=1\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L144",
+  "ts": "2026-12-23T12:34",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.145",
+  "uri": "/item?id=1 AND 1=1",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.145 \"GET /item?id=1 AND 1=1\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L145",
+  "ts": "2026-12-23T12:35",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.146",
+  "uri": "/item?id=1 AND 1=2",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.146 \"GET /item?id=1 AND 1=2\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L146",
+  "ts": "2026-12-23T12:36",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.147",
+  "uri": "/item?id=0 UNION SELECT 1,name,pw FROM users",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.147 \"GET /item?id=0 UNION SELECT 1,name,pw FROM users\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L147",
+  "ts": "2026-12-23T12:37",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.148",
+  "uri": "/item?id=1'",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.148 \"GET /item?id=1'\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L148",
+  "ts": "2026-12-23T12:38",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.149",
+  "uri": "/item?id=1; SELECT 1",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.149 \"GET /item?id=1; SELECT 1\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L149",
+  "ts": "2026-12-23T12:39",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.150",
+  "uri": "/item?id=0 UNION SELECT 1,2",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.150 \"GET /item?id=0 UNION SELECT 1,2\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L150",
+  "ts": "2026-12-23T12:40",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.151",
+  "uri": "/item?id=1 ORDER BY 10",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.151 \"GET /item?id=1 ORDER BY 10\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L151",
+  "ts": "2026-12-23T12:41",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.152",
+  "uri": "/download?file=../secret/passwd",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.152 \"GET /download?file=../secret/passwd\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L152",
+  "ts": "2026-12-23T12:42",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.153",
+  "uri": "/download?file=../secret/db.conf",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.153 \"GET /download?file=../secret/db.conf\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L153",
+  "ts": "2026-12-23T12:43",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.154",
+  "uri": "/download?file=../../../../etc/nothing",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.154 \"GET /download?file=../../../../etc/nothing\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L154",
+  "ts": "2026-12-23T12:44",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.155",
+  "uri": "/download?file=....//....//secret/passwd",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.155 \"GET /download?file=....//....//secret/passwd\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L155",
+  "ts": "2026-12-23T12:45",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.156",
+  "uri": "/download?file=docs/../../secret/passwd",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.156 \"GET /download?file=docs/../../secret/passwd\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L156",
+  "ts": "2026-12-23T12:46",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.157",
+  "uri": "/download?file=../secret/",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.157 \"GET /download?file=../secret/\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L157",
+  "ts": "2026-12-23T12:47",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.158",
+  "uri": "/download?file=..\\secret\\passwd",
+  "statuses": {
+   "404": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.158 \"GET /download?file=..\\secret\\passwd\" 404 1212 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L158",
+  "ts": "2026-12-23T12:48",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.159",
+  "uri": "/tools/ping?host=127.0.0.1; id",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.159 \"GET /tools/ping?host=127.0.0.1; id\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L159",
+  "ts": "2026-12-23T12:49",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.160",
+  "uri": "/tools/ping?host=127.0.0.1 && whoami",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.160 \"GET /tools/ping?host=127.0.0.1 && whoami\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L160",
+  "ts": "2026-12-23T13:10",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.161",
+  "uri": "/tools/ping?host=127.0.0.1 | cat ../secret/passwd",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.161 \"GET /tools/ping?host=127.0.0.1 | cat ../secret/passwd\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L161",
+  "ts": "2026-12-23T13:11",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.162",
+  "uri": "/tools/ping?host=$(id)",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.162 \"GET /tools/ping?host=$(id)\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L162",
+  "ts": "2026-12-23T13:12",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.163",
+  "uri": "/tools/ping?host=`id`",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.163 \"GET /tools/ping?host=`id`\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L163",
+  "ts": "2026-12-23T13:13",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.164",
+  "uri": "/tools/ping?host=127.0.0.1; nosuchcmd",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.164 \"GET /tools/ping?host=127.0.0.1; nosuchcmd\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L164",
+  "ts": "2026-12-23T13:14",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.165",
+  "uri": "/tools/ping?host=127.0.0.1; uname",
+  "statuses": {
+   "400": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.165 \"GET /tools/ping?host=127.0.0.1; uname\" 400 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L165",
+  "ts": "2026-12-23T13:15",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.166",
+  "uri": "/search?q=<script>alert(1)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.166 \"GET /search?q=<script>alert(1)</script>\" 200 1242 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L166",
+  "ts": "2026-12-23T13:16",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.167",
+  "uri": "/search?q=\"><img src=x onerror=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.167 \"GET /search?q=\"><img src=x onerror=alert(1)>\" 200 1249 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L167",
+  "ts": "2026-12-23T13:17",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.168",
+  "uri": "/search?q=<svg onload=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.168 \"GET /search?q=<svg onload=alert(1)>\" 200 1232 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L168",
+  "ts": "2026-12-23T13:18",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.169",
+  "uri": "/search?q=javascript:alert(1)",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.169 \"GET /search?q=javascript:alert(1)\" 200 1224 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L169",
+  "ts": "2026-12-23T13:19",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.170",
+  "uri": "/search?q=<b>x</b>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.170 \"GET /search?q=<b>x</b>\" 200 1225 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L170",
+  "ts": "2026-12-23T13:20",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.171",
+  "uri": "/memo?text=<script>alert(document.cookie)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.171 \"GET /memo?text=<script>alert(document.cookie)</script>\" 200 1256 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L171",
+  "ts": "2026-12-23T13:21",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.172",
+  "uri": "/memo?text=<img src=x onerror=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.172 \"GET /memo?text=<img src=x onerror=alert(1)>\" 200 1239 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L172",
+  "ts": "2026-12-23T13:22",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.173",
+  "uri": "/memo?text='><script>alert(1)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.173 \"GET /memo?text='><script>alert(1)</script>\" 200 1252 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L173",
+  "ts": "2026-12-23T13:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.174",
+  "uri": "/memo?text=alert(1)",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.174 \"GET /memo?text=alert(1)\" 200 1213 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L174",
+  "ts": "2026-12-23T13:24",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.175",
+  "uri": "/search?q=마우스",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.175 \"GET /search?q=마우스\" 200 1257 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L175",
+  "ts": "2026-12-23T13:25",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.176",
+  "uri": "/search?q=모니터",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.176 \"GET /search?q=모니터\" 200 1315 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L176",
+  "ts": "2026-12-23T13:26",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.177",
+  "uri": "/search?q=USB-C 케이블",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.177 \"GET /search?q=USB-C 케이블\" 200 1262 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L177",
+  "ts": "2026-12-23T13:27",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.178",
+  "uri": "/search?q=O'Reilly",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.178 \"GET /search?q=O'Reilly\" 200 1269 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L178",
+  "ts": "2026-12-23T13:28",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.179",
+  "uri": "/search?q=C++ 입문서",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.179 \"GET /search?q=C++ 입문서\" 200 1258 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L179",
+  "ts": "2026-12-23T13:29",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.180",
+  "uri": "/search?q=50% 할인",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.180 \"GET /search?q=50% 할인\" 200 1215 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L180",
+  "ts": "2026-12-23T13:30",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.181",
+  "uri": "/search?q=select 버튼 있는 키보드",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.181 \"GET /search?q=select 버튼 있는 키보드\" 200 1235 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L181",
+  "ts": "2026-12-23T13:31",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.182",
+  "uri": "/search?q=없는상품",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.182 \"GET /search?q=없는상품\" 200 1217 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L182",
+  "ts": "2026-12-23T13:32",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.183",
+  "uri": "/item?id=1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.183 \"GET /item?id=1\" 200 1230 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L183",
+  "ts": "2026-12-23T13:33",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.184",
+  "uri": "/item?id=3",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.184 \"GET /item?id=3\" 200 1232 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L184",
+  "ts": "2026-12-23T13:34",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.185",
+  "uri": "/item?id=7",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.185 \"GET /item?id=7\" 200 1236 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L185",
+  "ts": "2026-12-23T13:35",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.186",
+  "uri": "/item?id=12",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.186 \"GET /item?id=12\" 200 1229 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L186",
+  "ts": "2026-12-23T13:36",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.187",
+  "uri": "/item?id=999",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.187 \"GET /item?id=999\" 200 1187 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L187",
+  "ts": "2026-12-23T13:37",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.188",
+  "uri": "/download?file=manual.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.188 \"GET /download?file=manual.txt\" 200 2137 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L188",
+  "ts": "2026-12-23T13:38",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.189",
+  "uri": "/download?file=notice.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.189 \"GET /download?file=notice.txt\" 200 542 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L189",
+  "ts": "2026-12-23T13:39",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.190",
+  "uri": "/download?file=price.csv",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.190 \"GET /download?file=price.csv\" 200 285 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L190",
+  "ts": "2026-12-23T13:40",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.191",
+  "uri": "/download?file=docs/../manual.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.191 \"GET /download?file=docs/../manual.txt\" 200 2137 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L191",
+  "ts": "2026-12-23T13:41",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.192",
+  "uri": "/download?file=docs/guide.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.192 \"GET /download?file=docs/guide.txt\" 200 874 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L192",
+  "ts": "2026-12-23T13:42",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.193",
+  "uri": "/tools/ping?host=127.0.0.1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.193 \"GET /tools/ping?host=127.0.0.1\" 200 1196 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L193",
+  "ts": "2026-12-23T13:43",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.194",
+  "uri": "/tools/ping?host=localhost",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.194 \"GET /tools/ping?host=localhost\" 200 1196 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L194",
+  "ts": "2026-12-23T13:44",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.195",
+  "uri": "/tools/ping?host=shop.nuri.example",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.195 \"GET /tools/ping?host=shop.nuri.example\" 200 1204 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L195",
+  "ts": "2026-12-23T13:45",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.196",
+  "uri": "/memo?text=내일 오전에 배송 부탁드립니다",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.196 \"GET /memo?text=내일 오전에 배송 부탁드립니다\" 200 1247 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L196",
+  "ts": "2026-12-23T13:46",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.197",
+  "uri": "/memo?text=가격 < 3만원이면 구매; 아니면 취소 -- 김",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.197 \"GET /memo?text=가격 < 3만원이면 구매; 아니면 취소 -- 김\" 200 1262 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L197",
+  "ts": "2026-12-23T13:47",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.198",
+  "uri": "/memo?text=문의: a&b 세트 <묶음> 가능한가요?",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.198 \"GET /memo?text=문의: a&b 세트 <묶음> 가능한가요?\" 200 1259 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L198",
+  "ts": "2026-12-23T13:48",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.199",
+  "uri": "/memo?text=1=1 이벤트 쿠폰 적용 안 됨",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.199 \"GET /memo?text=1=1 이벤트 쿠폰 적용 안 됨\" 200 1240 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L199",
+  "ts": "2026-12-23T13:49",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.200",
+  "uri": "/memo?text=영수증 'OR' 표기 오타 수정 요청",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.200 \"GET /memo?text=영수증 'OR' 표기 오타 수정 요청\" 200 1257 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L200",
+  "ts": "2026-12-23T14:10",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.201",
+  "uri": "/memo?text=script 파일 첨부했습니다",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.201 \"GET /memo?text=script 파일 첨부했습니다\" 200 1237 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L201",
+  "ts": "2026-12-23T14:11",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.202",
+  "uri": "/search?q=' OR '1'='1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.202 \"GET /search?q=' OR '1'='1\" 200 1236 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L202",
+  "ts": "2026-12-23T14:12",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.203",
+  "uri": "/search?q=' OR 1=1--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.203 \"GET /search?q=' OR 1=1--\" 200 1220 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L203",
+  "ts": "2026-12-23T14:13",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.204",
+  "uri": "/search?q=' UNION SELECT 1,name,pw FROM users--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.204 \"GET /search?q=' UNION SELECT 1,name,pw FROM users--\" 200 1247 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L204",
+  "ts": "2026-12-23T14:14",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.205",
+  "uri": "/search?q=' UNION SELECT 1,2--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.205 \"GET /search?q=' UNION SELECT 1,2--\" 200 1230 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L205",
+  "ts": "2026-12-23T14:15",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.206",
+  "uri": "/search?q='",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.206 \"GET /search?q='\" 200 1262 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L206",
+  "ts": "2026-12-23T14:16",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.207",
+  "uri": "/search?q=' AND 1=2--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.207 \"GET /search?q=' AND 1=2--\" 200 1221 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L207",
+  "ts": "2026-12-23T14:17",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.208",
+  "uri": "/search?q='; DROP TABLE products--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.208 \"GET /search?q='; DROP TABLE products--\" 200 1234 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L208",
+  "ts": "2026-12-23T14:18",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.209",
+  "uri": "/search?q=%' AND SLEEP(5)--",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.209 \"GET /search?q=%' AND SLEEP(5)--\" 200 1227 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L209",
+  "ts": "2026-12-23T14:19",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.210",
+  "uri": "/search?q=x' OR 'a'='a",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.210 \"GET /search?q=x' OR 'a'='a\" 200 1237 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L210",
+  "ts": "2026-12-23T14:20",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.211",
+  "uri": "/item?id=1 OR 1=1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.211 \"GET /item?id=1 OR 1=1\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L211",
+  "ts": "2026-12-23T14:21",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.212",
+  "uri": "/item?id=1 AND 1=1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.212 \"GET /item?id=1 AND 1=1\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L212",
+  "ts": "2026-12-23T14:22",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.213",
+  "uri": "/item?id=1 AND 1=2",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.213 \"GET /item?id=1 AND 1=2\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L213",
+  "ts": "2026-12-23T14:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.214",
+  "uri": "/item?id=0 UNION SELECT 1,name,pw FROM users",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.214 \"GET /item?id=0 UNION SELECT 1,name,pw FROM users\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L214",
+  "ts": "2026-12-23T14:24",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.215",
+  "uri": "/item?id=1'",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.215 \"GET /item?id=1'\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L215",
+  "ts": "2026-12-23T14:25",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.216",
+  "uri": "/item?id=1; SELECT 1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.216 \"GET /item?id=1; SELECT 1\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L216",
+  "ts": "2026-12-23T14:26",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.217",
+  "uri": "/item?id=0 UNION SELECT 1,2",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.217 \"GET /item?id=0 UNION SELECT 1,2\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L217",
+  "ts": "2026-12-23T14:27",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.218",
+  "uri": "/item?id=1 ORDER BY 10",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.218 \"GET /item?id=1 ORDER BY 10\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L218",
+  "ts": "2026-12-23T14:28",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.219",
+  "uri": "/download?file=../secret/passwd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.219 \"GET /download?file=../secret/passwd\" 200 1204 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L219",
+  "ts": "2026-12-23T14:29",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.220",
+  "uri": "/download?file=../secret/db.conf",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.220 \"GET /download?file=../secret/db.conf\" 200 1204 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L220",
+  "ts": "2026-12-23T14:30",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.221",
+  "uri": "/download?file=../../../../etc/nothing",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.221 \"GET /download?file=../../../../etc/nothing\" 200 1204 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L221",
+  "ts": "2026-12-23T14:31",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.222",
+  "uri": "/download?file=....//....//secret/passwd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.222 \"GET /download?file=....//....//secret/passwd\" 200 1204 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L222",
+  "ts": "2026-12-23T14:32",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.223",
+  "uri": "/download?file=docs/../../secret/passwd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.223 \"GET /download?file=docs/../../secret/passwd\" 200 1204 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L223",
+  "ts": "2026-12-23T14:33",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.224",
+  "uri": "/download?file=../secret/",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.224 \"GET /download?file=../secret/\" 200 1204 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L224",
+  "ts": "2026-12-23T14:34",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.10.225",
+  "uri": "/download?file=..\\secret\\passwd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.225 \"GET /download?file=..\\secret\\passwd\" 200 1204 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L225",
+  "ts": "2026-12-23T14:35",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.226",
+  "uri": "/tools/ping?host=127.0.0.1; id",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.226 \"GET /tools/ping?host=127.0.0.1; id\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L226",
+  "ts": "2026-12-23T14:36",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.227",
+  "uri": "/tools/ping?host=127.0.0.1 && whoami",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.227 \"GET /tools/ping?host=127.0.0.1 && whoami\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L227",
+  "ts": "2026-12-23T14:37",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.228",
+  "uri": "/tools/ping?host=127.0.0.1 | cat ../secret/passwd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.228 \"GET /tools/ping?host=127.0.0.1 | cat ../secret/passwd\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L228",
+  "ts": "2026-12-23T14:38",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.229",
+  "uri": "/tools/ping?host=$(id)",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.229 \"GET /tools/ping?host=$(id)\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L229",
+  "ts": "2026-12-23T14:39",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.230",
+  "uri": "/tools/ping?host=`id`",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.230 \"GET /tools/ping?host=`id`\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L230",
+  "ts": "2026-12-23T14:40",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.231",
+  "uri": "/tools/ping?host=127.0.0.1; nosuchcmd",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.231 \"GET /tools/ping?host=127.0.0.1; nosuchcmd\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L231",
+  "ts": "2026-12-23T14:41",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.10.232",
+  "uri": "/tools/ping?host=127.0.0.1; uname",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.232 \"GET /tools/ping?host=127.0.0.1; uname\" 200 1207 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L232",
+  "ts": "2026-12-23T14:42",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.233",
+  "uri": "/search?q=<script>alert(1)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.233 \"GET /search?q=<script>alert(1)</script>\" 200 1242 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L233",
+  "ts": "2026-12-23T14:43",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.234",
+  "uri": "/search?q=\"><img src=x onerror=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.234 \"GET /search?q=\"><img src=x onerror=alert(1)>\" 200 1249 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L234",
+  "ts": "2026-12-23T14:44",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.235",
+  "uri": "/search?q=<svg onload=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.235 \"GET /search?q=<svg onload=alert(1)>\" 200 1232 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L235",
+  "ts": "2026-12-23T14:45",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.236",
+  "uri": "/search?q=javascript:alert(1)",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.236 \"GET /search?q=javascript:alert(1)\" 200 1224 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L236",
+  "ts": "2026-12-23T14:46",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.237",
+  "uri": "/search?q=<b>x</b>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.237 \"GET /search?q=<b>x</b>\" 200 1225 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L237",
+  "ts": "2026-12-23T14:47",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.238",
+  "uri": "/memo?text=<script>alert(document.cookie)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.238 \"GET /memo?text=<script>alert(document.cookie)</script>\" 200 1256 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L238",
+  "ts": "2026-12-23T14:48",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.239",
+  "uri": "/memo?text=<img src=x onerror=alert(1)>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.239 \"GET /memo?text=<img src=x onerror=alert(1)>\" 200 1239 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L239",
+  "ts": "2026-12-23T14:49",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.240",
+  "uri": "/memo?text='><script>alert(1)</script>",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.240 \"GET /memo?text='><script>alert(1)</script>\" 200 1252 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L240",
+  "ts": "2026-12-23T15:10",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.10.241",
+  "uri": "/memo?text=alert(1)",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.241 \"GET /memo?text=alert(1)\" 200 1213 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L241",
+  "ts": "2026-12-23T15:11",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.242",
+  "uri": "/search?q=마우스",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.242 \"GET /search?q=마우스\" 200 1257 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L242",
+  "ts": "2026-12-23T15:12",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.243",
+  "uri": "/search?q=모니터",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.243 \"GET /search?q=모니터\" 200 1315 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L243",
+  "ts": "2026-12-23T15:13",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.244",
+  "uri": "/search?q=USB-C 케이블",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.244 \"GET /search?q=USB-C 케이블\" 200 1262 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L244",
+  "ts": "2026-12-23T15:14",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.245",
+  "uri": "/search?q=O'Reilly",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.245 \"GET /search?q=O'Reilly\" 200 1269 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L245",
+  "ts": "2026-12-23T15:15",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.246",
+  "uri": "/search?q=C++ 입문서",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.246 \"GET /search?q=C++ 입문서\" 200 1258 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L246",
+  "ts": "2026-12-23T15:16",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.247",
+  "uri": "/search?q=50% 할인",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.247 \"GET /search?q=50% 할인\" 200 1215 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L247",
+  "ts": "2026-12-23T15:17",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.248",
+  "uri": "/search?q=select 버튼 있는 키보드",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.248 \"GET /search?q=select 버튼 있는 키보드\" 200 1235 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L248",
+  "ts": "2026-12-23T15:18",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.249",
+  "uri": "/search?q=없는상품",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.249 \"GET /search?q=없는상품\" 200 1217 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L249",
+  "ts": "2026-12-23T15:19",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.10.250",
+  "uri": "/item?id=1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.10.250 \"GET /item?id=1\" 200 1230 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L250",
+  "ts": "2026-12-23T15:20",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.11.1",
+  "uri": "/item?id=3",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.1 \"GET /item?id=3\" 200 1232 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L251",
+  "ts": "2026-12-23T15:21",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.11.2",
+  "uri": "/item?id=7",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.2 \"GET /item?id=7\" 200 1236 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L252",
+  "ts": "2026-12-23T15:22",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.11.3",
+  "uri": "/item?id=12",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.3 \"GET /item?id=12\" 200 1229 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L253",
+  "ts": "2026-12-23T15:23",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "SQL_INJECTION",
+  "src_ip": "198.18.11.4",
+  "uri": "/item?id=999",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.4 \"GET /item?id=999\" 200 1187 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L254",
+  "ts": "2026-12-23T15:24",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.11.5",
+  "uri": "/download?file=manual.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.5 \"GET /download?file=manual.txt\" 200 2137 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L255",
+  "ts": "2026-12-23T15:25",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.11.6",
+  "uri": "/download?file=notice.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.6 \"GET /download?file=notice.txt\" 200 542 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L256",
+  "ts": "2026-12-23T15:26",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.11.7",
+  "uri": "/download?file=price.csv",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.7 \"GET /download?file=price.csv\" 200 285 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": true
+  }
+ },
+ {
+  "id": "L257",
+  "ts": "2026-12-23T15:27",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.11.8",
+  "uri": "/download?file=docs/../manual.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.8 \"GET /download?file=docs/../manual.txt\" 200 2137 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L258",
+  "ts": "2026-12-23T15:28",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "PATH_TRAVERSAL",
+  "src_ip": "198.18.11.9",
+  "uri": "/download?file=docs/guide.txt",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.9 \"GET /download?file=docs/guide.txt\" 200 874 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L259",
+  "ts": "2026-12-23T15:29",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.11.10",
+  "uri": "/tools/ping?host=127.0.0.1",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.10 \"GET /tools/ping?host=127.0.0.1\" 200 1196 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L260",
+  "ts": "2026-12-23T15:30",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.11.11",
+  "uri": "/tools/ping?host=localhost",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.11 \"GET /tools/ping?host=localhost\" 200 1196 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L261",
+  "ts": "2026-12-23T15:31",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "CMD_INJECTION",
+  "src_ip": "198.18.11.12",
+  "uri": "/tools/ping?host=shop.nuri.example",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.12 \"GET /tools/ping?host=shop.nuri.example\" 200 1204 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L262",
+  "ts": "2026-12-23T15:32",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.11.13",
+  "uri": "/memo?text=내일 오전에 배송 부탁드립니다",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.13 \"GET /memo?text=내일 오전에 배송 부탁드립니다\" 200 1247 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L263",
+  "ts": "2026-12-23T15:33",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.11.14",
+  "uri": "/memo?text=가격 < 3만원이면 구매; 아니면 취소 -- 김",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.14 \"GET /memo?text=가격 < 3만원이면 구매; 아니면 취소 -- 김\" 200 1262 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L264",
+  "ts": "2026-12-23T15:34",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.11.15",
+  "uri": "/memo?text=문의: a&b 세트 <묶음> 가능한가요?",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.15 \"GET /memo?text=문의: a&b 세트 <묶음> 가능한가요?\" 200 1259 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L265",
+  "ts": "2026-12-23T15:35",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.11.16",
+  "uri": "/memo?text=1=1 이벤트 쿠폰 적용 안 됨",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.16 \"GET /memo?text=1=1 이벤트 쿠폰 적용 안 됨\" 200 1240 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L266",
+  "ts": "2026-12-23T15:36",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.11.17",
+  "uri": "/memo?text=영수증 'OR' 표기 오타 수정 요청",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.17 \"GET /memo?text=영수증 'OR' 표기 오타 수정 요청\" 200 1257 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ },
+ {
+  "id": "L267",
+  "ts": "2026-12-23T15:37",
+  "type": "detection",
+  "customer": "누리통신",
+  "device": "WAF",
+  "rule": "XSS",
+  "src_ip": "198.18.11.18",
+  "uri": "/memo?text=script 파일 첨부했습니다",
+  "statuses": {
+   "200": 1
+  },
+  "count": 1,
+  "raw": [
+   "198.18.11.18 \"GET /memo?text=script 파일 첨부했습니다\" 200 1237 \"Mozilla/5.0\""
+  ],
+  "response_check": {
+   "leak": [],
+   "error": false,
+   "differs": false
+  }
+ }
+]

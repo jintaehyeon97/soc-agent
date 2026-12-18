@@ -399,3 +399,34 @@ def test_large_response_under_a_blocked_verdict_needs_a_look(monkeypatch):
 def test_distributed_notice_is_a_reference_note():
     out = [pipeline.process(det(ip=f"203.0.113.{i}", ts=f"2026-12-20T10:0{i}", id=f"X{i}"), "offline") for i in range(1, 4)]
     assert (out[2]["reason_code"], out[2]["level"]) == ("DISTRIBUTED", "참고")
+
+
+def attack_judge(monkeypatch, action="ask_approval", code="NEW_ATTACK"):
+    says = lambda ev: ({"action": action, "reason_code": code, "evidence": ev["raw"][:1]}, {"llm_calls": 1, "tools": []})
+    monkeypatch.setattr(pipeline, "offline_judge", says)
+
+def test_block_request_without_response_evidence_becomes_a_notice(monkeypatch):
+    attack_judge(monkeypatch)
+    ev = {**sized({"200": 3}, [(200, 1230)]), "response_check": {"leak": [], "error": False, "differs": False}}
+    r = pipeline.process(ev, "offline")
+    assert (r["action"], r["reason_code"], r["verdict"]) == ("notify", "NO_RESPONSE_EVIDENCE", "ATTACK") and "level" not in r
+
+def test_block_request_with_response_evidence_stays_and_says_why(monkeypatch):
+    attack_judge(monkeypatch)
+    ev = {**sized({"200": 3}, [(200, 1230)]), "response_check": {"leak": ["passwd"], "error": False, "differs": False}}
+    r = pipeline.process(ev, "offline")
+    assert r["action"] == "ask_approval" and "passwd" in r["evidence"][-1]
+    ev = {**sized({"200": 3}, [(200, 1230)], ), "id": "X02", "src_ip": "203.0.113.77", "response_check": {"leak": [], "differs": True}}
+    assert pipeline.process(ev, "offline")["action"] == "ask_approval"
+
+def test_events_without_a_response_check_are_handled_as_before(monkeypatch):
+    attack_judge(monkeypatch)
+    assert pipeline.process(sized({"200": 3}, [(200, 1230)]), "offline")["action"] == "ask_approval"
+
+def test_leak_in_the_response_is_raised_even_under_a_benign_verdict(monkeypatch):
+    attack_judge(monkeypatch, "silent", "BENIGN")
+    ev = {**sized({"200": 3}, [(200, 1230)]), "response_check": {"leak": ["reflected"], "differs": False}}
+    r = pipeline.process(ev, "offline")
+    assert (r["action"], r["reason_code"], r["verdict"]) == ("notify", "RESPONSE_EVIDENCE", "BENIGN")
+    quiet = {**sized({"200": 3}, [(200, 1230)]), "id": "X02", "src_ip": "203.0.113.77", "response_check": {"leak": [], "differs": True}}
+    assert pipeline.process(quiet, "offline")["action"] == "silent"      # 크기만 다른 것으로는 정상 판단을 뒤집지 않는다

@@ -180,6 +180,22 @@ def _process(ev, judge="offline", human=None):
             # 경로와 파라미터 이름만 같다. 값이 다르면 공격일 수 있으므로 요청은 그대로 올리고 참고할 내용만 붙인다.
             d = {**d, "evidence": d["evidence"] + [f"참고: {like[1]['since'][11:]}에 정상 요청이라고 거절한 {like[1]['source']}와 경로와 파라미터가 같음 ({like[1]['shape']}). 값은 다름"]}
             meta["similar_to"] = like[1]["source"]
+        rc = ev.get("response_check")
+        if rc is not None and ev["rule"] != "BRUTE_FORCE":
+            # 장비가 응답까지 검사해서 결과를 준 경우에만 쓴다. 이 항목이 없는 이벤트는 지금까지와 똑같이 처리된다.
+            # leak은 응답 본문에서 찾은 유출 흔적, differs는 같은 주소의 정상 응답과 코드나 크기가 달랐는가이다.
+            proof = list(rc.get("leak", [])) + (["정상 응답과 코드나 크기가 다름"] if rc.get("differs") else [])
+            if d["action"] == "ask_approval" and not proof:
+                # 공격 구문은 맞지만 응답에 통했다는 근거가 없다. 차단 요청은 내리고 확인이 필요한 알림으로 남긴다.
+                if judge == "agent": resume(ev, False, "응답에 통한 흔적이 없어 차단 요청을 내림")
+                d = {"action": "notify", "reason_code": "NO_RESPONSE_EVIDENCE",
+                     "evidence": d["evidence"] + ["응답 검사에서 유출 흔적이 없고 정상 응답과 코드와 크기가 같음. 차단 요청 대신 확인이 필요한 알림으로 올림"]}
+            elif d["action"] == "ask_approval":
+                d = {**d, "evidence": d["evidence"] + [f"응답 검사: {', '.join(proof)}"]}
+            elif rc.get("leak") and d["reason_code"] in ("BENIGN", "BLOCKED_BY_DEVICE"):
+                # 판단은 정상이나 막힘이었지만 응답 본문에 흔적이 있다. 조용히 넘기지 않는다.
+                d = {"action": "notify", "reason_code": "RESPONSE_EVIDENCE",
+                     "evidence": d["evidence"] + [f"판단은 {meta['verdict']}였지만 응답 본문에 흔적이 있음: {', '.join(rc['leak'])}"]}
         pref = store.load("profile")["preference"]
         odd = [f"{k} {v}건" for k, v in rules.passed(ev).items()]
         lf = rules.login_fails(ev)

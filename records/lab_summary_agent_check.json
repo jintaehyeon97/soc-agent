@@ -1,0 +1,49 @@
+{
+ "judge": "agent",
+ "response_check": true,
+ "events": 268,
+ "llm_calls": 728,
+ "action_by_group": {
+  "통한 공격": {
+   "기록만": 1,
+   "차단 요청": 26,
+   "확인 알림": 19
+  },
+  "오류만 난 공격": {
+   "확인 알림": 14,
+   "차단 요청": 2
+  },
+  "통하지 않은 공격": {
+   "확인 알림": 60,
+   "기록만": 38
+  },
+  "정상 요청": {
+   "기록만": 103,
+   "확인 알림": 5
+  }
+ },
+ "verdict_by_group": {
+  "통한 공격": {
+   "BENIGN": 5,
+   "ATTACK": 33,
+   "BLOCKED_BY_DEVICE": 7,
+   "UNSURE": 1
+  },
+  "오류만 난 공격": {
+   "BLOCKED_BY_DEVICE": 14,
+   "ATTACK": 2
+  },
+  "통하지 않은 공격": {
+   "BLOCKED_BY_DEVICE": 47,
+   "ATTACK": 41,
+   "BENIGN": 8,
+   "UNSURE": 2
+  },
+  "정상 요청": {
+   "BENIGN": 105,
+   "UNSURE": 1,
+   "BLOCKED_BY_DEVICE": 1,
+   "ATTACK": 1
+  }
+ }
+}
