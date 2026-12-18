@@ -534,6 +534,24 @@ PowerShell에서 `set`을 쓰면 환경 변수가 설정되지 않습니다. 이
 8. Sureda Riera 외, "A new multi-label dataset for Web attacks CAPEC classification using machine learning techniques", Computers & Security 120 (2022). 데이터는 Harvard Dataverse의 "SR-BH 2020 multi-label dataset" (버전 1.2, CC0 1.0)
 9. Kruegel, Robertson, Vigna, "Using Alert Verification to Identify Successful Intrusion Attempts", PIK 27 (2004)
 10. OWASP CRS 문서, [What's In The Rules](https://coreruleset.org/docs/3-about-rules/rules/) (RESPONSE-950부터 955까지가 응답 본문의 유출 흔적을 본다)
+11. Splunk 문서, [Use a webhook alert action](https://docs.splunk.com/Documentation/Splunk/latest/Alert/Webhooks)
+12. Splunk Enterprise Security 문서, [Notable Event API reference](https://docs.splunk.com/Documentation/ES/latest/API/NotableEventAPIreference)
+13. IBM QRadar API 문서, [GET /siem/offenses](https://ibmsecuritydocs.github.io/qradar_api_20.0/20.0--siem-offenses-GET.html). 오펜스의 이벤트를 Ariel 검색으로 가져오는 순서는 [Swimlane의 QRadar 연동 문서](https://docs.swimlane.com/connectors/ibm-qradar)에서 확인했다
+
+## 실제 장비에 붙이려면
+
+지금은 이벤트를 파일로 넣습니다. 실제 관제 장비에 붙여 보지는 못했습니다. 다만 근무할 때 Splunk의 이벤트 티켓 화면에서 보던 것이 출발지, 대상, 탐지 로그였고, 이 작품의 이벤트도 같은 항목으로 되어 있습니다. 그래서 붙인다면 무엇을 어디서 받아야 하는지를 공식 문서에서 확인해 적어 둡니다.
+
+| 이벤트 항목 | Splunk | QRadar |
+|---|---|---|
+| 탐지 규칙, 고객사, 장비 (`rule`, `customer`, `device`) | 알림을 낸 검색의 이름과 결과 필드. 알림에 웹훅을 걸면 검색 이름, 검색 ID, 첫 결과 행이 JSON으로 온다 [11] | 오펜스 목록 조회(`GET /api/siem/offenses`)의 규칙과 로그 소스 [13] |
+| 출발지, 대상 (`src_ip`, `uri`) | 결과 행의 필드 | 오펜스에 묶인 이벤트의 필드 |
+| 응답 코드별 건수, 원본 로그 줄 (`statuses`, `raw`) | 웹훅에는 첫 행만 오므로 검색 ID로 결과 전체를 다시 조회한다 | 오펜스의 이벤트를 AQL 검색(`POST /api/ariel/searches`)으로 가져온다 [13] |
+| 응답 검사 결과 (`response_check`) | WAF가 응답 규칙을 켜 두었을 때 그 탐지 로그 | 같음 |
+
+Splunk Enterprise Security를 쓰는 곳이라면 티켓에 해당하는 것이 notable 이벤트입니다. 이것을 한 건씩 가져오는 조회 API는 없고 검색으로 읽어야 하며, 상태와 담당자는 `/services/notable_update`로 바꿉니다 [12].
+
+받는 쪽만이 아니라 내보내는 쪽도 남아 있습니다. 지금은 승인된 차단 요청을 차단 목록 파일에 적고 끝납니다. 실제로는 방화벽이나 티켓 시스템으로 보내야 하고, 처리 결과를 장비의 티켓 상태에도 반영해야 합니다. 요원이 승인한 뒤에만 나간다는 순서는 그대로 두어야 합니다.
 
 ## 한계
 
