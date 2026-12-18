@@ -5,8 +5,8 @@
     python run.py sim --set sim2 --judge agent --votes 4        시험용 (기준선을 정할 때 보지 않는다)
     python calibrate.py --calib sim1 --test sim2 --alpha 0.1
 
-대상은 모델이 '공격이 통하지 않았다'(BENIGN, BLOCKED_BY_DEVICE)고 분류한 건이다.
-실제로는 통한 공격이었다면 그 건은 틀린 것이다. 통했다고 분류한 건은 어차피 요원이 승인 단계에서 본다.
+대상은 모델이 침해가 아니라고(BENIGN, BLOCKED_BY_DEVICE) 분류한 건이다.
+실제로는 침해로 이어진 공격이었다면 그 건은 틀린 것이다. 침해됐다고 분류한 건은 어차피 요원이 승인 단계에서 본다.
 """
 import argparse, json, pathlib
 from soc import confidence
@@ -30,7 +30,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     cal = load(a.calib, a.judge, a.votes)
     lam, table = confidence.calibrate([(s, bad) for s, bad, _ in cal], a.alpha, a.delta)
-    print(f"보정 세트 {a.calib}: 통하지 않았다고 분류한 {len(cal)}건, 그중 실제로는 통한 공격 {sum(b for _, b, _ in cal)}건")
+    print(f"보정 세트 {a.calib}: 침해가 아니라고 분류한 {len(cal)}건, 그중 실제로는 침해로 이어진 공격 {sum(b for _, b, _ in cal)}건")
     print(f"목표: 모델에 맡긴 건의 오류율 {a.alpha:.0%} 이하 (이 보장이 틀릴 확률 {a.delta:.0%} 이하)")
     for t in table: print("  ", t)
     out = {"calib": a.calib, "alpha": a.alpha, "delta": a.delta, "votes": a.votes, "table": table, "min_agreement": lam}
@@ -42,7 +42,7 @@ if __name__ == "__main__":
         out["다시 묻지 않을 때(보정 세트)"] = show(cal, 0, "다시 묻지 않을 때")
         if a.test:
             te = load(a.test, a.judge, a.votes)
-            print(f"시험 세트 {a.test}: 통하지 않았다고 분류한 {len(te)}건, 그중 실제로는 통한 공격 {sum(b for _, b, _ in te)}건")
+            print(f"시험 세트 {a.test}: 침해가 아니라고 분류한 {len(te)}건, 그중 실제로는 침해로 이어진 공격 {sum(b for _, b, _ in te)}건")
             out["시험 세트"] = show(te, lam, "시험 세트")
             out["다시 묻지 않을 때(시험 세트)"] = show(te, 0, "다시 묻지 않을 때")
             n, e = out["시험 세트"]["맡긴 건"], out["시험 세트"]["오류"]

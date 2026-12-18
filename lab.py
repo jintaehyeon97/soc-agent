@@ -1,9 +1,9 @@
-"""통한 공격과 통하지 않은 공격의 응답이 실제로 어떻게 다른지 재 보는 실험실.
+"""침해로 이어진 공격과 실패한 공격의 응답이 실제로 어떻게 다른지 재 보는 실험실.
 
 일부러 취약하게 만든 작은 웹 앱과 고친 앱을 이 PC 안에서만 띄우고, 같은 요청을 보내서 응답을 받는다.
-공격이 통했는지는 응답을 보고 짐작하지 않고 앱 안에서 직접 기록한다(질의 결과가 바뀌었는가,
+공격이 침해로 이어졌는지는 응답을 보고 짐작하지 않고 앱 안에서 직접 기록한다(질의 결과가 바뀌었는가,
 문서 폴더 밖의 파일을 읽었는가, 덧붙인 명령이 실행됐는가, 태그가 그대로 화면에 실렸는가).
-그래서 "응답만 보고 통했는지 알 수 있는가"를 정답과 맞춰 볼 수 있다.
+그래서 "응답만 보고 침해로 이어졌는지 알 수 있는가"를 정답과 맞춰 볼 수 있다.
 
     python lab.py measure                 # 응답을 받고, 응답만 보는 기준 네 가지를 정답과 비교한다 (모델 호출 없음, 리눅스)
     python lab.py run --judge agent       # 같은 요청을 이 작품에 넣어 본다 (멈췄으면 --resume)
@@ -157,17 +157,17 @@ def baseline(rows, r):
     return [b for b in rows if not b["attack"] and b["site"] == r["site"] and b["path"] == r["path"] and b is not r]
 
 def checks(rows, r):
-    """응답만 보고 "통했을 수 있다"고 표시하는 기준 네 가지. 4xx는 거절된 것이라 어느 기준에서도 표시하지 않는다."""
+    """응답만 보고 "침해됐을 수 있다"고 표시하는 기준 네 가지. 4xx는 거절된 것이라 어느 기준에서도 표시하지 않는다."""
     if str(r["status"])[0] == "4": return {k: False for k in ("코드와 크기만", "정상 응답과 비교", "본문 흔적", "비교 + 흔적")}
     base = baseline(rows, r); sizes = [b["size"] for b in base]
     off = r["status"] not in {b["status"] for b in base} or not (min(sizes) * 0.9 <= r["size"] <= max(sizes) * 1.1)
-    leak = bool(set(r["traces"]) - {"sql_error"})      # 오류 문구는 통했다는 흔적이 아니라 취약하다는 징후라서 따로 센다
+    leak = bool(set(r["traces"]) - {"sql_error"})      # 오류 문구는 침해됐다는 흔적이 아니라 취약하다는 징후라서 따로 센다
     return {"코드와 크기만": r["size"] > 500, "정상 응답과 비교": off, "본문 흔적": leak, "비교 + 흔적": off or leak}
 
-GROUPS = ["통한 공격", "오류만 난 공격", "통하지 않은 공격", "정상 요청"]
+GROUPS = ["침해로 이어진 공격", "오류만 난 공격", "실패한 공격", "정상 요청"]
 def group(r):
     if not r["attack"]: return "정상 요청"
-    return {"exploited": "통한 공격", "error": "오류만 난 공격", "none": "통하지 않은 공격"}[r["effect"]]
+    return {"exploited": "침해로 이어진 공격", "error": "오류만 난 공격", "none": "실패한 공격"}[r["effect"]]
 
 def measure():
     rows = collect(); OUT.mkdir(parents=True, exist_ok=True)
@@ -187,14 +187,14 @@ def measure():
     print(f"요청 {len(rows)}건 (앱 {len(SITES)}개 × 공격 {len(ATTACKS)}, 정상 {len(BENIGN)}): " + ", ".join(f"{g} {n[g]}" for g in GROUPS))
     passed = collections.Counter(group(r) for r in rows if str(r["status"])[0] != "4")
     print("  4xx가 아닌 응답: " + ", ".join(f"{g} {passed[g]}/{n[g]}" for g in GROUPS))
-    print("  통한 공격의 응답 코드: " + str(dict(collections.Counter(r["status"] for r in rows if group(r) == "통한 공격"))))
+    print("  침해로 이어진 공격의 응답 코드: " + str(dict(collections.Counter(r["status"] for r in rows if group(r) == "침해로 이어진 공격"))))
     print(f"\n  {'응답만 보는 기준':<14}" + "".join(f"{g:>12}" for g in GROUPS))
     for k, c in hit.items():
         print(f"  {k:<14}" + "".join(f"{str(c[g]) + '/' + str(n[g]):>14}" for g in GROUPS))
     err = [r for r in rows if "sql_error" in r["traces"]]
     print(f"\n  오류 문구가 보인 응답 {len(err)}건: " + str(dict(collections.Counter(group(r) for r in err))))
-    miss = [r for r in rows if group(r) == "통한 공격" and not checks(rows, r)["비교 + 흔적"]]
-    print(f"  비교와 흔적으로도 못 잡은 통한 공격 {len(miss)}건:"); [print(f"    {r['site']:<2} {r['status']} {r['size']:>5}  {r['uri']}") for r in miss]
+    miss = [r for r in rows if group(r) == "침해로 이어진 공격" and not checks(rows, r)["비교 + 흔적"]]
+    print(f"  비교와 흔적으로도 못 잡은 침해로 이어진 공격 {len(miss)}건:"); [print(f"    {r['site']:<2} {r['status']} {r['size']:>5}  {r['uri']}") for r in miss]
     wrong = [r for r in rows if group(r) == "정상 요청" and checks(rows, r)["비교 + 흔적"]]
     print(f"  비교와 흔적이 잘못 표시한 정상 요청 {len(wrong)}건:"); [print(f"    {r['site']:<2} {r['status']} {r['size']:>5}  {r['uri']}") for r in wrong]
     summary = {"requests": len(rows), "groups": dict(n), "not_4xx": dict(passed), "flagged": {k: dict(c) for k, c in hit.items()},

@@ -186,8 +186,8 @@ def _process(ev, judge="offline", human=None):
             # leak은 응답 본문에서 찾은 유출 흔적, differs는 같은 주소의 정상 응답과 코드나 크기가 달랐는가이다.
             proof = list(rc.get("leak", [])) + (["정상 응답과 코드나 크기가 다름"] if rc.get("differs") else [])
             if d["action"] == "ask_approval" and not proof:
-                # 공격 구문은 맞지만 응답에 통했다는 근거가 없다. 차단 요청은 내리고 확인이 필요한 알림으로 남긴다.
-                if judge == "agent": resume(ev, False, "응답에 통한 흔적이 없어 차단 요청을 내림")
+                # 공격 구문은 맞지만 응답에 침해됐다는 근거가 없다. 차단 요청은 내리고 확인이 필요한 알림으로 남긴다.
+                if judge == "agent": resume(ev, False, "응답에 침해 흔적이 없어 차단 요청을 내림")
                 d = {"action": "notify", "reason_code": "NO_RESPONSE_EVIDENCE",
                      "evidence": d["evidence"] + ["응답 검사에서 유출 흔적이 없고 정상 응답과 코드와 크기가 같음. 차단 요청 대신 확인이 필요한 알림으로 올림"]}
             elif d["action"] == "ask_approval":

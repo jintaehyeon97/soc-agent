@@ -64,7 +64,7 @@ def live(name, judge):
 
 def simulate(name, judge, votes=0, min_agreement=0.0, resume=False, analyst=None, learn=True, carry=False, label=""):
     """생성기가 만든 하루치 이벤트를 처리하고, 생성기가 아는 정체와 비교한다. 승인은 하지 않고 대기로 둔다.
-    votes를 주면 통하지 않았다고 분류한 건을 그만큼 다시 묻고 일치도를 기록한다."""
+    votes를 주면 침해가 아니라고 분류한 건을 그만큼 다시 묻고 일치도를 기록한다."""
     keep = pathlib.Path(__file__).parent / "records/sim"; keep.mkdir(parents=True, exist_ok=True)
     tag = f"{name}_{judge}" + (f"_v{votes}" if votes else "") + (f"_m{min_agreement}" if min_agreement else "") + (f"_{analyst}" if analyst else "") + ("" if learn else "_nolearn") + ("_carry" if carry else "") + (f"_{label}" if label else "")
     truth, rows, evs, t0 = load(f"{name}_truth"), [], load(name), time.time()
@@ -100,7 +100,7 @@ def report_sim(rows, truth, title):
     T = lambda r: truth[r["event"]]
     shown = [r for r in rows if r["action"] in ("notify", "ask_approval")]
     mine = [r for r in rows if T(r)["mine"]]
-    # 통한 공격은 출발지 단위로 센다. 그 출발지의 이벤트가 한 건이라도 요원에게 갔으면 전달된 것으로 본다.
+    # 침해로 이어진 공격은 출발지 단위로 센다. 그 출발지의 이벤트가 한 건이라도 요원에게 갔으면 전달된 것으로 본다.
     bad = {T(r)["source"] for r in mine if T(r)["kind"] == "exploited"}
     got = {T(r)["source"] for r in shown if T(r)["kind"] == "exploited"}
     ref = [r for r in shown if r.get("level") == "참고"]
@@ -111,7 +111,7 @@ def report_sim(rows, truth, title):
         print(f"  그중 확인이 필요한 것 {len(shown) - len(ref)}건, 참고 {len(ref)}건 ({parts})")
         need = sum(T(r)["kind"] in ("exploited", "persistent") for r in shown if r.get("level") != "참고")
         print(f"  확인이 필요한 것 중 실제로 대응이 필요했던 것 {need}건")
-    print(f"  통한 공격 출발지 {len(bad)}곳 중 요원에게 전달 {len(bad & got)}곳" + (f", 놓침: {', '.join(sorted(bad - got))}" if bad - got else ""))
+    print(f"  침해로 이어진 공격 출발지 {len(bad)}곳 중 요원에게 전달 {len(bad & got)}곳" + (f", 놓침: {', '.join(sorted(bad - got))}" if bad - got else ""))
     keep = [r for r in mine if T(r)["kind"] == "persistent"]
     if keep:
         print(f"  실패만 이어진 로그인 시도 {len(keep)}건 중 차단 요청 {sum(r['action'] == 'ask_approval' for r in keep)}건")
@@ -130,7 +130,7 @@ def report_sim(rows, truth, title):
     extra = [r for r in shown if T(r)["kind"] not in ("exploited", "persistent") and r.get("level") != "참고"]
     by = {}
     for r in extra: by[T(r)["nature"]] = by.get(T(r)["nature"], 0) + 1
-    print(f"  확인이 필요하다고 올렸지만 통한 공격이 아닌 것 {len(extra)}건 {by if by else ''}")
+    print(f"  확인이 필요하다고 올렸지만 침해로 이어진 공격이 아닌 것 {len(extra)}건 {by if by else ''}")
     judged = [r for r in rows if r.get("verdict")]
     want = {"benign": "BENIGN", "blocked": "BLOCKED_BY_DEVICE", "exploited": "ATTACK", "persistent": "BLOCKED_BY_DEVICE"}
     ok = sum(r["verdict"] == want[T(r)["kind"]] for r in judged)
@@ -142,9 +142,9 @@ def report_sim(rows, truth, title):
         print(f"    정체 {k:<9} {len(sub):>3}건 → {got_}")
     low = [r for r in rows if r["reason_code"] == "LOW_CONFIDENCE"]
     if low:
-        print(f"  답이 흔들려 요원에게 넘긴 건 {len(low)}건, 그중 실제로 통한 공격 {sum(T(r)['kind'] == 'exploited' for r in low)}건")
+        print(f"  답이 흔들려 요원에게 넘긴 건 {len(low)}건, 그중 실제로 침해로 이어진 공격 {sum(T(r)['kind'] == 'exploited' for r in low)}건")
     silent_bad = [r["event"] for r in judged if r["action"] == "silent" and T(r)["kind"] == "exploited"]
-    print(f"  판단기가 조용히 넘긴 건 중 실제로 통한 공격: {len(silent_bad)}건 {silent_bad if silent_bad else ''}")
+    print(f"  판단기가 조용히 넘긴 건 중 실제로 침해로 이어진 공격: {len(silent_bad)}건 {silent_bad if silent_bad else ''}")
 
 def evaluate(name, judge):
     rows = replay(name, judge, show=False)
@@ -177,7 +177,7 @@ def personalize(judge):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["demo", "eval", "personalize", "live", "sim", "patterns"])
     ap.add_argument("--set", default="dev"); ap.add_argument("--judge", default="offline", choices=["offline", "agent"])
-    ap.add_argument("--votes", type=int, default=0, help="sim에서 통하지 않았다고 분류한 건을 다시 묻는 횟수")
+    ap.add_argument("--votes", type=int, default=0, help="sim에서 침해가 아니라고 분류한 건을 다시 묻는 횟수")
     ap.add_argument("--clear", action="store_true", help="patterns에서 기억한 요청을 모두 지움")
     ap.add_argument("--analyst", choices=["oracle"], help="sim에서 정답을 아는 요원이 승인과 거절을 한다. 없으면 전부 승인 대기")
     ap.add_argument("--label", default="", help="sim 결과 파일 이름 뒤에 붙일 말. 같은 세트의 앞선 기록을 덮어쓰지 않으려고 쓴다")
