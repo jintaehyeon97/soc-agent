@@ -1,9 +1,9 @@
-# 실행 기록: 2026-12-15_demo
+# 실행 기록: 2026-12-18_demo
 
 - 명령: `python run.py demo --judge agent`
 - 모델: `google_genai:gemini-3.5-flash-lite`
 - 패키지: deepagents==0.7.53, langgraph==1.3.3, langchain==1.7.0, langchain-google-genai==4.6.0
-- 코드: 커밋 `660bbca`
+- 코드: 커밋 `dabb152`
 - 이벤트: `data/events/dev.json` 16건 (가상 데이터)
 - 정답과 일치: 16/16 (행동과 사유 기준)
 - 모델을 호출한 건: 6건, 규칙에서 끝난 건: 10건
@@ -66,7 +66,7 @@
 
 ### E01 승인 후 실행
 
-성공 응답이 섞인 공격으로 보고 차단 요청과 보고서 초안을 준비했다. 요원이 승인한 뒤 요청을 보냈다.
+200 응답이 섞인 공격으로 보고 차단 요청과 보고서 초안을 준비했다. 요원이 승인한 뒤 요청을 보냈다.
 
 - 입력: 누리통신 · WAF · SQL_INJECTION · 출발지 203.0.113.21
 - 응답 코드별 건수: {"200": 14, "403": 2}
@@ -75,7 +75,6 @@
 - 행동과 사유: `ask_approval` / `NEW_ATTACK`
 - 근거:
   - `203.0.113.21 "GET /board/view?id=1 UNION SELECT user,pw FROM member--" 200 "sqlmap/1.8"`
-  - `203.0.113.21 "GET /board/view?id=1 AND 1=1--" 200 "sqlmap/1.8"`
 - 결과: approved: 차단 요청 발송
 - 보고서 초안: [report_E01.md](report_E01.md)
 
@@ -89,6 +88,8 @@
 - 도구 호출: read_raw_log → read_history → read_related → read_profile → request_block
 - 행동과 사유: `ask_approval` / `NEW_ATTACK`
 - 근거:
+  - `203.0.113.50 "POST /api/login" 401 "Mozilla/5.0"`
+  - `203.0.113.50 "POST /api/login" 401 "Mozilla/5.0"`
   - `203.0.113.50 "POST /api/login" 200 "Mozilla/5.0"`
 - 결과: pending: 승인 대기
 - 보고서 초안: [report_E08.md](report_E08.md)
@@ -118,7 +119,7 @@ E10에서 기억한 패턴과 같은 이벤트가 다시 왔고, 모델 호출 �
 
 ### E09 승인 거절
 
-E07과 같은 출발지에서 성공 응답이 나와 상황 악화로 보고 차단을 요청했다. 요원이 거절했고 실행하지 않았다.
+E07과 같은 출발지에서 200 응답이 나와 상황 악화로 보고 차단을 요청했다. 요원이 거절했고 실행하지 않았다.
 
 - 입력: 한빛쇼핑 · WAF · PATH_TRAVERSAL · 출발지 203.0.113.60
 - 응답 코드별 건수: {"200": 6, "403": 150}

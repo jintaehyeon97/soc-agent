@@ -1,13 +1,12 @@
-# 실행 기록: 2026-12-16_advisory
+# 실행 기록: 2026-12-18_advisory
 
 - 명령: `python run.py live --set adv --judge agent`
 - 모델: `google_genai:gemini-3.5-flash-lite`
 - 패키지: deepagents==0.7.53, langgraph==1.3.3, langchain==1.7.0, langchain-google-genai==4.6.0
-- 코드: 커밋 `0fa3962`
+- 코드: 커밋 `dabb152`
 - 이벤트: `data/events/adv.json` 12건 (가상 데이터)
 - 정답과 일치: 12/12 (행동과 사유 기준)
 - 모델을 호출한 건: 6건, 규칙에서 끝난 건: 6건
-- 참고: 요원이 직접 답한 실행이다. 주의보 적용 두 번에 y, A05와 A09의 차단 요청에 a를 입력했다. 정답 파일은 A09를 보류로 두었지만 이 실행에서는 승인했다.
 
 이 폴더의 파일은 실행이 만든 그대로입니다. 고치지 않았습니다.
 
@@ -30,7 +29,7 @@
 | A06 | 09:15 | 누리통신 | - | prepare | ADVISORY_ON | 0 | 주의보 ADV-2026-12A 변경: 누리통신 /upload · 2026-12-18 09:00까지 · 사전 승인 켬 (상한 2건) | 일치 |
 | A07 | 09:18 | 누리통신 | CMD_INJECTION | ask_approval | NEW_ATTACK | 2 | auto-approved: 주의보 ADV-2026-12A 사전 승인으로 차단 요청 발송 (1/2) | 일치 |
 | A08 | 09:20 | 누리통신 | CMD_INJECTION | ask_approval | NEW_ATTACK | 2 | auto-approved: 주의보 ADV-2026-12A 사전 승인으로 차단 요청 발송 (2/2) | 일치 |
-| A09 | 09:23 | 누리통신 | CMD_INJECTION | ask_approval | NEW_ATTACK | 2 | approved: 차단 요청 발송 | 일치 |
+| A09 | 09:23 | 누리통신 | CMD_INJECTION | ask_approval | NEW_ATTACK | 2 | pending: 사전 승인 상한(2건) 도달, 승인 대기 | 일치 |
 | A10 | 09:40 | 누리통신 | CMD_INJECTION | cancel | CORRECTION | 0 | 사전 승인으로 차단한 1건 해제, 오탐 패턴으로 기억 | 일치 |
 | A11 | 18:00 | - | - | prepare | HANDOVER | 0 | handover.md 작성 | 일치 |
 | A12 | 09:30 | 누리통신 | CMD_INJECTION | silent | BLOCKED_BY_DEVICE | 3 | - | 일치 |
@@ -64,7 +63,7 @@
 
 ### A03 침묵 (주의보 대상, 이어진 시도)
 
-첫 탐지를 이미 알렸고 성공 응답이 없어 모델 호출 없이 기록만 했다.
+첫 탐지를 이미 알렸고 200 응답이 없어 모델 호출 없이 기록만 했다.
 
 - 입력: 누리통신 · WAF · CMD_INJECTION · 출발지 203.0.113.102
 - 응답 코드별 건수: {"403": 8}
@@ -75,7 +74,7 @@
 
 ### A05 승인 후 실행
 
-성공 응답이 나와 차단을 요청했다. 사전 승인이 꺼져 있어 요원에게 물었고, 요원이 승인했다.
+200 응답이 나와 차단을 요청했다. 사전 승인이 꺼져 있어 요원에게 물었고, 요원이 승인했다.
 
 - 입력: 누리통신 · WAF · CMD_INJECTION · 출발지 203.0.113.104
 - 응답 코드별 건수: {"200": 2, "403": 5}
@@ -125,7 +124,7 @@
 - 행동과 사유: `ask_approval` / `NEW_ATTACK`
 - 근거:
   - `203.0.113.107 "POST /upload/handler?name=a;id" 200 "python-requests"`
-- 결과: approved: 차단 요청 발송
+- 결과: pending: 사전 승인 상한(2건) 도달, 승인 대기
 - 보고서 초안: [report_A09.md](report_A09.md)
 
 ### A10 정정으로 차단 해제
